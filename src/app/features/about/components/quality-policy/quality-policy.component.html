@@ -1,0 +1,48 @@
+<div class="main-container py-4" *ngIf="data">
+    <div class="container">
+        <div class="row">
+            <h2 class="pb-3">{{data[0].sec_title}}</h2>
+
+            <div class="text d-flex align-items-start text-white" *ngFor="let value of data[0].ioip_list">
+                <img class="me-3" src="assets/images/icons/o-checkmark.svg" alt="checkmark">
+                <p>{{value.list_text}}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="main-container " *ngIf="conflictData">
+    <div class="container">
+        <div class="row">
+            <h2 class="pb-3">{{conflictData[0].title}}</h2>
+            <p style="color: white;">{{conflictData[0].desc}}</p>
+            <div class="text d-flex align-items-start text-white" *ngFor="let value of conflictData[0].impartialityconflict_lists">
+                <img class="me-3" src="assets/images/icons/o-checkmark.svg" alt="checkmark">
+                <p>{{value.list_text}}</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="main-container " *ngIf="conflictExtraData">
+    <div class="container">
+        <div class="row">
+            <h3 class="pb-1">{{conflictExtraData[0].title}}</h3>
+            <h3 class="pb-3">{{conflictExtraData[0].sub_text}}</h3>
+            <p style="color: white;">{{conflictExtraData[0].desc}}</p>
+            <p style="color: white;">{{conflictExtraData[0].desc1}}</p>
+            <div class="text d-flex align-items-start text-white" *ngFor="let value of conflictExtraData[0].impartialityconflict_addition">
+                <img class="me-3" src="assets/images/icons/o-checkmark.svg" alt="checkmark">
+                <p>{{value.list_text}}</p>
+            </div>
+            <h3 class="pb-3">{{conflictExtraData[0].extra_detail}}</h3>
+            <div class="text d-flex align-items-start text-white" *ngFor="let value of conflictExtraData[0].impartialityconflict_extra_addition">
+                <img class="me-3" src="assets/images/icons/o-checkmark.svg" alt="checkmark">
+                <p>{{value.list_text}}</p>
+            </div>
+            <p style="color: white;">{{conflictExtraData[0].desc2}}</p>
+        </div>
+    </div>
+</div>

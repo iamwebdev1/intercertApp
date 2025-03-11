@@ -1,0 +1,23 @@
+.main-container {
+    background-image: url("^/assets/images/bg-img/about-bg1.png");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: top right;
+    background-color: rgba(231, 229, 229, 1);
+}
+
+h1 {
+    font-family: 'poppins' !important;
+    color: var(--ic-primary-font-color);
+    font-size: 34px;
+}
+
+h4 {
+    color: var(--ic-primary-font-color);
+    font-size: 22px;
+    font-weight: 600;
+}
+
+p{
+    font-size: 18px !important;
+}

@@ -1,0 +1,21 @@
+<div class="main" *ngIf="secTwo">
+    <div class="main-container py-4">
+        <div class="container">
+            <div class="row">
+                <div>
+                    <h4>{{secTwo.section_title}}</h4>
+                    <p>{{secTwo.desc}}</p>
+                </div>
+                <div *ngFor="let item of secTwo.grc_sec_two_list">
+                    <div class="d-flex align-items-start">
+                        <img class="me-3 mt-2" src="assets/images/icons/right.svg" alt="checkmark">
+                        <div>
+                            <h5 *ngIf="item.title">{{item.title}}</h5>
+                            <p>{{item.desc}}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,76 @@
+.main-container {
+    background-color: rgba(231, 229, 229, 1);
+}
+
+h1 {
+    color: var(--ic-primary-font-color);
+    font-weight: 600;
+    font-size: 34px;
+    font-family: 'poppins' !important;
+}
+.levels {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.cards {
+    margin: 0 15px;
+    flex: 30%;
+    transition: transform 0.3s ease-in-out;
+}
+
+.cards:hover {
+    transform: translateY(-10px);
+}
+.content {
+    background-color: var(--ic-accent-font-color1);
+    border-radius: 18px;
+    padding: 28px 20px;
+    width: 100%;
+}
+
+h4 {
+    background-color: var(--ic-primary-font-color);
+    color: var(--ic-secondary-font-color);
+    border-radius: 18px 18px 0 0;
+}
+
+img{
+    width: 90px;
+    height: 90px;
+}
+
+.images{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+p{
+    font-size: 24px;
+    font-family: 'poppins' !important;
+}
+
+
+.hover-eff:hover{
+    background-color: #091c69;
+    color: #fff;
+}
+
+
+@media (max-width: 768px){
+    .cards{
+        flex: 100%;
+        margin: 10px 0;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 992px){
+    .cards{
+        flex: 30%;
+        margin: 10px 10px;
+    }
+
+    .content {
+        height: 240px;
+    }
+}

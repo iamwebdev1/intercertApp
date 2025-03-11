@@ -1,0 +1,10 @@
+<div class="main-container pb-3" *ngIf="secTwo">
+    <div class="container">
+        <div class="row">
+            <div *ngFor="let data of secTwo.stcmain_sec_two_list">
+                <h2>{{data.list_title}}</h2>
+                <p>{{data.list_desc}}</p>
+            </div>
+        </div>
+    </div>
+</div>

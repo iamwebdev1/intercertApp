@@ -1,0 +1,18 @@
+<div class="main-container py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 col-xl-12">
+                <div class="blog-list">
+                    <div class="content" *ngFor="let blog of originalData">
+                        <img (click)="onClickBlog(blog.url)" class="img-fluid blog-img"
+                        [src]=" blog.service_image" alt="">
+                        <h4 class="pt-3">{{blog.title}}</h4>
+                        <p class="date mb-2">Posted At: {{blog.posted_date}}</p>
+                        <p class="mb-2 desc">{{blog.short_description}}</p>
+                        <a (click)="onClickBlog(blog.url)"><button>Read More</button></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

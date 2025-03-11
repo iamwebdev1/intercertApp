@@ -1,0 +1,5 @@
+<div class="component-wrapper">
+    <app-banner  *ngIf="mainTrainingData" [banner]="mainTrainingData"></app-banner>
+    <app-training-list *ngIf="mainTrainingData" [secOne]="mainTrainingData"></app-training-list>
+    <app-other-services  *ngIf="mainTrainingData" [secTwo]="mainTrainingData"></app-other-services>
+</div>

@@ -1,0 +1,66 @@
+.main-container {
+    background-color: rgba(231, 229, 229, 1);
+}
+
+h2 {
+    color: var(--ic-primary-font-color);
+    font-family: 'poppins' !important;
+}
+
+.content {
+    position: relative;
+}
+
+.carousel2 {
+    height: 420px;
+    overflow: hidden;
+}
+
+.client-img {
+    border-radius: 50%;
+    padding: 8px;
+    background-color: rgba(255, 128, 12, 0.24);
+    height: 45px;
+}
+
+.item {
+    margin: 8px;
+    background-color: var(--ic-accent-font-color1);
+    border-radius: 26px;
+    padding: 15px 25px;
+}
+
+h5 {
+    color: var(--ic-tertiary-font-color);
+    font-size: 19px;
+    font-family: 'poppins' !important;
+}
+
+.company{
+    color: var(--ic-tertiary-font-color);
+    font-size: 15px;
+}
+
+p {
+    font-size: 16px;
+}
+
+.slick-slide {
+    opacity: .3;
+    transition: all .4s ease-in-out;
+    transform: scale(.8);
+}
+
+.slick-center {
+    opacity: 1;
+    transform: scale(1);
+
+}
+@media (max-width: 767px){
+    .carousel2{
+        height: 500px;
+    }
+    .item{
+        padding: 12px;
+    }
+}

@@ -1,0 +1,37 @@
+.main {
+    background-color: #E7E5E5;
+}
+
+h1 {
+    font-family: 'poppins' !important;
+    color: var(--ic-primary-font-color);
+    font-size: 34px;
+}
+
+.image-container {
+    background-color: #fff;
+    border-radius: 30px !important;
+    background-image: url("^/assets/images/resources/xcvzx 8 (1).png");
+    background-repeat: no-repeat;
+    background-position: bottom right;
+    background-size: contain;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.heading h2 {
+    color: var(--ic-primary-font-color);
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 0 !important;
+}
+
+.imageStyle {
+    max-height: 700px;
+    height: auto;
+}
+
+p{
+    font-size: 18px;
+}

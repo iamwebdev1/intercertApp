@@ -1,0 +1,17 @@
+<div class="main-container" *ngIf="secThree">
+    <div class="container">
+        <div class="row align-items-center">
+            <h2>{{secThree.section_title}}</h2>
+            <p>{{secThree.desc}}</p>
+
+            <div class="content">
+                <div *ngFor="let data of secThree.stcmain_sec_three_list" class="col-sm-12 col-md-4 solution-card text">
+                    <div class="card py-5">
+                        <h3 class="text-center">{{ data.list_title }}</h3>
+                        <p class="text-center">{{ data.list_text }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

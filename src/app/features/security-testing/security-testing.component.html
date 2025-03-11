@@ -1,0 +1,10 @@
+<div class="component-wrapper">
+    <app-banner *ngIf="securityData" [banner]="securityData"></app-banner>
+    <app-security-about *ngIf="securityData" [secOne]="securityData[0].stcmain_sec_one"></app-security-about>
+    <app-methadology  *ngIf="securityData" [secTwo]="securityData[0].stcmain_sec_two"></app-methadology>
+    <app-static-testing  *ngIf="securityData" [secThree]="securityData[0].stcmain_sec_three"></app-static-testing>
+    <app-dynamic-testing  *ngIf="securityData" [secFour]="securityData[0].stcmain_sec_four"></app-dynamic-testing>
+    <app-reporting-and-remediation  *ngIf="securityData" [secFive]="securityData[0].stcmain_sec_five"></app-reporting-and-remediation>
+    <app-training-standards></app-training-standards>
+    <app-other-services  *ngIf="securityData" [secSix]="securityData[0].stcmain_sec_six"></app-other-services>
+</div>

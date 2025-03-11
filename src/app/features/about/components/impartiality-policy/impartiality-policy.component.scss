@@ -1,0 +1,48 @@
+h1 {
+    font-family: 'poppins' !important;
+    color: var(--ic-primary-font-color);
+    font-size: 34px;
+}
+
+.main-container {
+    background-color: rgba(231, 229, 229, 1);
+}
+
+.content {
+    background-color: var(--ic-accent-font-color1);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+}
+
+h4 {
+    color: var(--ic-tertiary-font-color);
+    font-weight: 600;
+    font-size: 24px;
+}
+p{
+    font-size: 18px;
+}   
+
+img.qia-img {
+    height: 320px;
+}
+
+p.sub-text {
+    color: var(--ic-primary-font-color);
+    font-weight: 600;
+    font-size: 17px;
+}
+
+@media (max-width: 767px) {
+    img.qia-img {
+        height: auto;
+    }
+    .datav{
+        margin-left: 0 !important;
+    }
+}
+
+.datav{
+    margin-left: 20px;
+}

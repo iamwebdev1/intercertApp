@@ -1,0 +1,15 @@
+<div class="component-wrapper">
+    <app-banner *ngIf="filterSubservice" [banner]="filterSubservice"></app-banner>
+    <app-information-security *ngIf="filterSubservice"
+        [secOne]="filterSubservice.grc_sec_one"></app-information-security>
+    <app-principles *ngIf="filterSubservice" [secTwo]="filterSubservice.grc_sec_two"></app-principles>
+    <app-compliances-levels *ngIf="filterSubservice"
+        [secThree]="filterSubservice.grc_sec_three"></app-compliances-levels>
+    <app-compliances-services *ngIf="filterSubservice"
+        [secFour]="filterSubservice.grc_sec_four"></app-compliances-services>
+    <app-sub-images *ngIf="filterSubservice" [image]="filterSubservice.grc_sec_five"></app-sub-images>
+    <app-guidance *ngIf="filterSubservice" [guidance]="filterSubservice.grc_sec_six"></app-guidance>
+    <app-benfits *ngIf="filterSubservice" [benefit]="filterSubservice.grc_sec_seven"></app-benfits>
+    <app-offerings *ngIf="filterSubservice && grcId" [offer]="filterSubservice.grc_sec_eight"
+        [subServiceId]="grcId"></app-offerings>
+</div>

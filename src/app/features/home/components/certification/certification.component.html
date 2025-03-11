@@ -1,0 +1,39 @@
+<div class="main-container py-5">
+    <div class="top text-center">
+        <h2 class="">Explore Our Top-Rated Certifications and Cutting Edge GRC Solutions</h2>
+    </div>
+    <div class="content web">
+        <ngx-slick-carousel class="carousel2" #slickModal="slick-carousel" [config]="slideconfig">
+            <div ngxSlickItem class="item" *ngFor="let item of certificationData">
+                <div class="slick-heading">
+                    <h3 class="spantag text">{{item.tagline}}</h3>
+                </div>
+                <div class="py-3 allImages" (click)="onClickImage(item.url)">
+                    <img class="client-img" [src]=" item.image" alt="">
+                    <div class="overlay">
+                        <div class="texts">
+                            <h5>{{item.title}}</h5>
+                            <p class="mx-3">{{item.description}}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </ngx-slick-carousel>
+    </div>
+    <div class="mob">
+        <div class="mob-container mt-3">
+            <div class="mob-item" *ngFor="let item of certificationData">
+                <p class="sub"> <span>{{item.tagline}}</span></p>
+                <div (click)="onClickImage(item.url)">
+                    <img class="client-img" [src]=" item.image" alt="">
+                    <div class="overlay">
+                        <div class="texts">
+                            <h5>{{item.title}}</h5>
+                            <p class="mx-3">{{item.description}}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

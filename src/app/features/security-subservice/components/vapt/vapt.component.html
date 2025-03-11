@@ -1,0 +1,24 @@
+<div class="main-container py-5" *ngIf="vapt">
+    <div class="container">
+        <div class="row">
+            <h1>{{vapt.section_title}}</h1>
+            <div class="py-4">
+                <img class="img-fluid" [src]=" vapt.img" />
+            </div>
+            <p>{{vapt.sub_text}}
+            </p>
+            <p>{{vapt.desc1}}
+            </p>
+            <p>{{vapt.desc2}}
+            </p>
+            <div class="content pb-3">
+                <div *ngFor="let value of vapt.stc_sec_two_list" class="col-sm-12 col-md-4 solution-card text">
+                    <div class="card py-5">
+                        <h3 class="text-center">{{ value.list_title }}</h3>
+                        <p class="text-center">{{ value.list_text }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

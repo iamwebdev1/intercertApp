@@ -1,0 +1,107 @@
+.main-container {
+    background-color: rgba(231, 229, 229, 1);
+    background-image: url("^/assets/images/bg-img/about-bg1.png");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: top right;
+}
+
+h1 {
+    font-family: 'poppins' !important;
+    color: var(--ic-primary-font-color);
+    font-size: 34px;
+}
+
+.contact-form p {
+    color: var(--ic-primary-font-color);
+}
+
+.contact-form {
+    padding-right: 40px;
+}
+
+.button:hover {
+    font-weight: 600;
+    background: linear-gradient(to right, #11C7D3 0%, #23CBD6 68%, #FFFFFF 100%);
+}
+
+
+.details {
+    background-color: var(--ic-primary-font-color);
+    color: var(--ic-accent-font-color1);
+    border-radius: 22px;
+
+    img {
+        background-color: var(--ic-tertiary-font-color);
+        border-radius: 50%;
+        padding: 5px 7px;
+        height: 35px;
+        margin-right: 10px;
+    }
+
+    a {
+        color: var(--ic-accent-font-color1);
+        text-decoration: none;
+    }
+
+    div {
+        margin: 12px 0;
+    }
+}
+
+.details>div {
+    padding: 5px 30px 0;
+}
+
+p.sub {
+    font-size: 19px;
+}
+
+iframe {
+    width: 100%;
+    border-radius: 22px;
+    height: 393px;
+    position: relative;
+    top: 1%;
+}
+
+.form-content {
+    margin: 20px 0;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--ic-primary-font-color);
+    border-radius: 7px;
+    outline: none;
+    resize: none;
+}
+
+
+select {
+    border: 1px solid var(--ic-primary-font-color);
+    width: 100%;
+    padding: 10px;
+    outline: none;
+    resize: none;
+}
+
+
+
+.form-error {
+    color: red
+}
+
+.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+@media (max-width: 767px) {
+    .contact-form {
+        padding: 10px !important;
+    }
+}

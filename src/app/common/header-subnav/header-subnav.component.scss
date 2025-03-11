@@ -1,0 +1,124 @@
+section {
+    height: 320px;
+    overflow: hidden;
+    margin-top: 4px;
+}
+
+.row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    height: 100%;
+}
+
+.hide-img {
+    display: none;
+}
+
+
+.content1 {
+    height: 100%;
+    background-color: var(--ic-primary-font-color);
+    color: var(--ic-accent-font-color1);
+}
+
+
+.sec2 ul li {
+    list-style: none;
+    padding: 10px 0
+}
+
+// .sec2 {
+//     cursor: pointer;
+// }
+
+.sec2 ul li a {
+    cursor: pointer;
+}
+
+.subData {
+    height: 320px;
+    overflow-y: auto;
+    padding: 0 0;
+}
+
+.subData ul li {
+    list-style: none;
+    padding: 10px 0 !important;
+    cursor: pointer;
+    margin: 0 auto;
+}
+
+
+.subData ul li:hover {
+    font-weight: 600;
+}
+
+a img {
+    float: right;
+}
+
+
+.sec2 ul li a {
+    font-weight: 600;
+}
+
+.subData::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.subData::-webkit-scrollbar-thumb {
+    background: var(--ic-primary-font-color);
+}
+
+.subData::-webkit-scrollbar {
+    margin: 10px 0;
+    width: 6px;
+    border-radius: 20px !important;
+}
+
+.hovered {
+    background-color: var(--ic-primary-font-color) !important;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.subData li:hover {
+    background-color: var(--ic-primary-font-color) !important;
+    cursor: pointer;
+    color: #FFF !important
+}
+
+
+.hovered {
+    background-color: var(--ic-primary-font-color);
+    color: #ffffff;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+
+    .qa {
+        filter: brightness(0) invert(1) !important;
+    }
+}
+
+
+.subData ul li {
+    color: var( --ic-primary-font-color);
+    font-weight: 600;
+    padding: 10px 10px !important;
+}
+
+
+ul li.hovered a {
+    color: #ffffff;
+}
+
+
+@media (min-width: 1441px) and (max-width: 1920px){
+    section {
+        height: 400px;
+        overflow: hidden;
+        margin-top: 4px;
+    }
+}

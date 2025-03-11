@@ -1,0 +1,30 @@
+<!-- <div class="main-container" *ngIf="types">
+    <div class="container">
+        <div class="row">
+            <h2 >{{types.section_title}}</h2>
+            <p>{{types.desc}}</p>
+            <div *ngFor="let value of types.stc_sec_seven_list" class="row my-1">
+                <h3>{{value.list_text}}</h3>
+                <p>{{value.desc}}</p>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+<div class="main-container py-3" *ngIf="types">
+    <div class="container">
+        <div class="row">
+            <h2 class="pb-3">{{types.section_title}}</h2>
+            <p>{{types.desc}}</p>
+            <div *ngFor="let value of types.stc_sec_seven_list" class="row mb-3">
+                <div class="col-sm-12 col-md-4 d-flex align-items-start">
+                    <img class="me-3 checkmark" src="assets/images/icons/right.svg" alt="checkmark">
+                    <h3>{{value.list_text}}</h3>
+                </div>
+                <div class="col-sm-12 col-md-8">
+                    <p>{{value.desc}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

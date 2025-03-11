@@ -1,0 +1,58 @@
+.main-container {
+    background-color: rgba(231, 229, 229, 1);
+}
+
+.breadcrumbs {
+    z-index: 2;
+
+    ul {
+        display: flex;
+
+    }
+
+    li {
+        list-style: none;
+        color: var(--ic-tertiary-font-color);
+        font-size: 19px;
+    }
+
+    a {
+        color: var(--ic-primary-font-color);
+        text-decoration: none;
+    }
+
+}
+
+
+.main {
+    position: relative;
+    background-image: url("^assets/images/blogs/Group111.png");
+    background-size: contain;
+    background-position: center;
+    width: 100%;
+    padding: 60px;
+    color: white;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.25);
+    z-index: 1;
+}
+
+
+img{
+    width: 100%;
+}
+
+.dd{
+    background-color: transparent !important;
+
+    img{
+        width: 100% !important;
+    }
+}

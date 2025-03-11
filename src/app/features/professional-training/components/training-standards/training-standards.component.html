@@ -1,0 +1,40 @@
+<div class="main-container pb-4">
+    <div class="container">
+        <div class="row">
+            <div class="mt-3">
+                <h1>Advanced Professional Training</h1>
+                <div class="main-container py-2" *ngIf="secOne">
+                    <div class="row">
+                        <div>
+                            <h5 class="mb-3">{{secOne.sub_text}}</h5>
+                            <p>{{secOne.desc}}</p>
+                        </div>
+                        <div class="py-3">
+                            <h5 class="mb-3">{{secOne.level_heading}}</h5>
+                            <p  class="mb-3">{{secOne.section_title}}</p>
+
+                            <div class="levels mt-3">
+                                <div class="cards" *ngFor="let item of secOne.prf_trn_sec_five_category">
+                                    <div class="content">
+                                        <h4 class="mb-0 p-3 text-center"><strong>{{item.title}}</strong></h4>
+                                        <div *ngFor="let value of item.prf_trn_sec_five_list">
+                                            <p>{{value.title}}</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="py-3">
+                            <div class="py-1" *ngFor="let data of listData">
+                                <h5>{{data.section_title}}</h5>
+                                <p>{{data.desc}}</p>
+                                <p>{{data.paragraph}}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

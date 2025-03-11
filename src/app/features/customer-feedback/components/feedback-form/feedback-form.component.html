@@ -1,0 +1,166 @@
+<div class="main py-5">
+    <div class="container ">
+        <div class="row">
+            <h1 class="mb-4">Customer Feedback</h1>
+            <div class="formContainer">
+                <form [formGroup]="feedbackForm" (ngSubmit)="onSubmit()">
+                    <div class="form-group row pb-3">
+                        <div class="col-md-6 col-12">
+                            <label for="company_name">Company Name *</label>
+                            <input type="text" class="form-control" formControlName="company_name" id="company_name">
+                            <span class="form-error"
+                                *ngIf="feedbackForm.controls['company_name'].hasError('required') && feedbackForm.controls['company_name'].touched">
+                                Company Name
+                                is required</span>
+                        </div>
+                        <div class="col-md-6 col-12">
+                            <label for="contact_name">Contact Name *</label>
+                            <input type="text" class="form-control" formControlName="contact_name" id="contact_name">
+                            <span class="form-error"
+                            *ngIf="feedbackForm.controls['contact_name'].hasError('required') && feedbackForm.controls['contact_name'].touched">
+                                Contact Name
+                                is required</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group pb-3">
+                        <label for="address">Address *</label>
+                        <textarea class="form-control" formControlName="address" placeholder="Leave a comment here"
+                            id="address" style="height: 100px"></textarea>
+                        <span class="form-error"
+                        *ngIf="feedbackForm.controls['address'].hasError('required') && feedbackForm.controls['address'].touched">
+                            Address
+                            is required</span>
+                    </div>
+
+                    <div class="form-group row pb-3">
+                        <div class="col-md-6 col-12">
+                            <label for="email">Email</label>
+                            <input type="email" class="form-control" formControlName="email" id="email">
+                            <span class="form-error"
+                            *ngIf="feedbackForm.controls['email'].hasError('required') && feedbackForm.controls['email'].touched">
+                                Email is required</span>
+                            <span class="form-error" *ngIf="feedbackForm.hasError('email', 'email')">Email is
+                                invalid</span>
+                        </div>
+                        <div class="col-md-6 col-12">
+                            <label for="phone">Contact Number *</label>
+                            <input type="text" id="mobile_code" class="form-control" formControlName="phone" maxlength="10" minlength="10">
+                            <span class="form-error"
+                            *ngIf="feedbackForm.controls['phone'].hasError('required') && feedbackForm.controls['phone'].touched">
+                                Phone Number is required
+                            </span>
+                            <!-- <span class="form-error"
+                                *ngIf="feedbackForm.hasError('pattern', 'phone') && feedbackForm.controls['phone'].dirty">
+                                Phone Number must contain only digits
+                            </span> -->
+                        </div>
+                    </div>
+
+                    <div class="form-group row pb-3">
+                        <div class="col-md-6 col-12">
+                            <label for="date">Assessment Date *</label>
+                            <input type="date" class="form-control" formControlName="assessment_date" id="date">
+                            <span class="form-error"
+                            *ngIf="feedbackForm.controls['assessment_date'].hasError('required') && feedbackForm.controls['assessment_date'].touched">
+                                Assessment Date
+                                is required</span>
+                        </div>
+                        <div class="col-md-6 col-12">
+                            <label for="audit_standard">Assessment Standards</label>
+                            <input type="text" class="form-control" formControlName="assessment_standard"
+                                id="audit_standard">
+                            <span class="form-error"
+                            *ngIf="feedbackForm.controls['assessment_standard'].hasError('required') && feedbackForm.controls['assessment_standard'].touched">
+                                Assessment Standards
+                                is required</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group row pb-3">
+                        <div class="col-md-6 col-12">
+                            <label for="company_activities">Business activities *</label>
+                            <input type="text" class="form-control" formControlName="business_activities"
+                                id="company_activities">
+                            <span class="form-error"
+                            *ngIf="feedbackForm.controls['business_activities'].hasError('required') && feedbackForm.controls['business_activities'].touched">
+                                Business activities
+                                is required</span>
+                        </div>
+                        <div class="col-md-6 col-12">
+                            <label for="auditType">Assessment Type *</label>
+                            <select class="form-select" formControlName="assessment_type" id="audit_type" placeholder="Select Assessment Type">
+                                <option selected disabled value="undefined">Select Assessment Type</option>
+                                <option value="Certification audit">Certification audit</option>
+                                <option value="Surveillance audit">Surveillance audit</option>
+                                <option value="Recertification audit">Recertification audit</option>
+                                <option value="Compliance assessment">Compliance assessment</option>
+                            </select>
+                            <span class="form-error"
+                            *ngIf="feedbackForm.controls['assessment_type'].hasError('required') && feedbackForm.controls['assessment_type'].touched">
+                                Assessment Type
+                                is required</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group row pb-3">
+                        <div class="col-md-6 col-12">
+                            <label for="lead_auditor_name">Lead Assessor Name *</label>
+                            <input type="text" class="form-control" formControlName="lead_assessor_name"
+                                id="lead_auditor_name">
+                            <span class="form-error"
+                            *ngIf="feedbackForm.controls['lead_assessor_name'].hasError('required') && feedbackForm.controls['lead_assessor_name'].touched">
+                                Lead Assessor Name
+                                is required</span>
+                        </div>
+                        <div class="col-md-6 col-12">
+                            <label for="other_audit_team_name">Assessment team members</label>
+                            <input type="text" class="form-control" formControlName="assessment_team_members"
+                                id="other_audit_team_name">
+                            <span class="form-error"
+                            *ngIf="feedbackForm.controls['assessment_team_members'].hasError('required') && feedbackForm.controls['assessment_team_members'].touched">
+                                Assessment team members
+                                is required</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group row pb-3">
+                        <div class="col-md-6 col-12">
+                            <label for="feedback_audit_team">Feedback LA / Assessment Team *</label>
+                            <input type="text" class="form-control" formControlName="feedback_assessment_team"
+                                id="feedback_audit_team">
+                            <span class="form-error"
+                            *ngIf="feedbackForm.controls['feedback_assessment_team'].hasError('required') && feedbackForm.controls['feedback_assessment_team'].touched">
+                                Feedback LA / Assessment Team
+                                is required</span>
+                        </div>
+                        <div class="col-md-6 col-12">
+                            <label for="feedback_for_intercert">Feedback for INTERCERT</label>
+                            <input type="text" class="form-control" formControlName="feedback_for_intercert"
+                                id="feedback_for_intercert">
+                            <span class="form-error"
+                            *ngIf="feedbackForm.controls['feedback_for_intercert'].hasError('required') && feedbackForm.controls['feedback_for_intercert'].touched">
+                                Feedback for INTERCERT
+                                is required</span>
+                        </div>
+                    </div>
+
+                    <div class="form-group pb-3">
+                        <label for="remarks">Remarks/Suggestions *</label>
+                        <textarea class="form-control" formControlName="remarks" placeholder="Leave a comment here"
+                            id="remarks" style="height: 100px"></textarea>
+                        <span class="form-error"
+                            *ngIf="feedbackForm.controls['remarks'].hasError('required') && feedbackForm.controls['remarks'].touched">
+                            Remarks/Suggestions
+                            is required</span>
+                    </div>
+
+                    <div class="buttons">
+                        <button class="button mt-2">Submit</button>
+                        <img class="img-fluid feedback-image" src="assets/images/resources/feedback-image.png" />
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,176 @@
+.mainProduct {
+    border: 1px solid #FFF !important;
+    width: 100%;
+}
+
+.title {
+    font-style: normal !important;
+    font-size: 16px !important;
+    line-height: 36px !important;
+    color: #000000 !important;
+    font-weight: 300 !important;
+}
+
+a:hover {
+    text-decoration: none;
+    color: #3559E8;
+    cursor: pointer;
+}
+
+mat-expansion-panel-header {
+    padding: 0.6em;
+}
+
+a {
+    font-weight: 400 !important;
+}
+
+::ng-deep.mat-expansion-panel {
+    background: #FFF !important;
+    // border-radius: 10px;
+    margin: 0 !important
+}
+
+::ng-deep.mat-expansion-panel-body {
+    padding: 0 0px 0px !important;
+}
+
+::ng-deep.mat-expansion-panel-header-description {
+    display: block !important;
+}
+
+
+
+
+.paintImage {
+    text-align: center;
+    margin: 0 0 0 54px;
+}
+
+::ng-deep .mat-panel-description {
+    flex-direction: column !important;
+}
+
+
+h3 {
+    display: flex;
+    justify-content: flex-end;
+    color: #E83C7F;
+    font-size: 1.3em;
+    line-height: 120%;
+    margin: 4% 10% 0 0;
+    cursor: pointer;
+}
+
+div {
+    width: 326px;
+    background-color: #FFF;
+}
+
+h4 {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 20px;
+    color: #FFFFFF;
+    text-align: center;
+    padding-top: 20px;
+}
+
+button {
+    padding: 1.2em !important;
+    color: #FFFFFF;
+    background-color: #E83C7F;
+    text-decoration: none;
+    border-radius: 0.4em;
+    cursor: pointer;
+    font-size: 0.9em;
+    letter-spacing: 0.1em;
+    color: #FFFFFF;
+    border: none;
+    transition: all 0.3s ease-out;
+}
+
+
+// button:hover {
+//     background-color: #007bff; 
+//     color: #fff; 
+//     transform: translateY(10px);
+//   }
+
+button:hover {
+    background: radial-gradient(92.09% 85.42% at 86.3% 87.5%, rgba(0, 0, 0, 0.23) 0%, rgba(0, 0, 0, 0) 86.18%), radial-gradient(65.28% 65.28% at 26.39% 20.83%, rgba(255, 255, 255, 0.213) 0%, rgba(255, 255, 255, 0) 69.79%, rgba(255, 255, 255, 0) 100%), #222;
+    color: #fff;
+    border-radius: 15px;
+    box-shadow: 0px 10px 10px #f6a20c;
+}
+
+p {
+    margin: 10px 0 0 0%;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px !important;
+    line-height: 20px;
+    color: #FFFFFF;
+    padding: 10px !important
+}
+
+h5 {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 10px;
+}
+
+@media (min-width: 320px) {
+    .mainProduct {
+        border: 1px solid #FFF;
+        width: 100%;
+    }
+
+}
+
+
+@media (max-width: 991px) {
+
+    div {
+        width: 100% !important;
+        background-color: #fff;
+    }
+
+    .mainProduct {
+        border: 1px solid #485F97;
+        width: 100%;
+        background-color: #FFF !important;
+    }
+
+    .product_name {
+        background: #FFF !important;
+        overflow-x: hidden;
+    }
+
+    .subsubnav{
+        padding-top: 30px;
+    }
+
+    .data{
+        margin-left: 30px;
+        overflow-x: hidden;
+    }
+
+
+}
+
+// ::ng-deep .mat-expansion-panel-body{
+//     height: 500px;
+//     overflow-y: scroll;
+// }
+
+.service_body {
+    max-height: 500px;
+    overflow-y: scroll;
+}
+
+.product_name{
+    padding: 10px;
+}

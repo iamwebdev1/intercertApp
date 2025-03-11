@@ -1,0 +1,22 @@
+<div class="main-container py-4" *ngIf="listData">
+    <div class="container">
+        <div class="row">
+            <h1 class="pt-3">{{secOne.section_title}}</h1>
+            <p>{{secOne.desc}}
+            </p>
+        </div>
+        <div class="row pt-4" >
+            <h2 class="text-center">{{secTwo.section_title}}
+            </h2>
+            <div class="career-list py-5">
+                <div class="content text-center" *ngFor="let item of secTwo.careerpage_sec_two_list">
+                    <h4>{{item.list_title}}</h4>
+                    <div class="text">
+                        <p>{{item.list_text}}</p>
+                        <button class="button" (click)="onClickApply(item.url)">Apply</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

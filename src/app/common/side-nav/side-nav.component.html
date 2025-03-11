@@ -1,0 +1,46 @@
+<section>
+    <div class="navheader">
+        <a (click)="sidenavService.closeSideNav()"><img src="assets/images/home/image 20.png" class="logo"
+                alt="logo"></a>
+        <a (click)="sidenavService.closeSideNav()"><img src="assets/images/icons/cross.svg" class="cross"></a>
+    </div>
+    <header>
+        <nav>
+            <ul>
+                <li (click)="onClicksubnav('about')">
+                    <a>About</a>
+                </li>
+                <li (click)="onClickProduct()">
+                    <mat-accordion class="sidenav">
+                        <mat-expansion-panel class="panel">
+                            <mat-expansion-panel-header class="prod_header">
+                                <mat-panel-title class="products">
+                                    <a>Services</a>
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <app-sidenav-submenu></app-sidenav-submenu>
+                        </mat-expansion-panel>
+                    </mat-accordion>
+                </li>
+                <li>
+                    <mat-accordion class="sidenav">
+                        <mat-expansion-panel class="panel">
+                            <mat-expansion-panel-header class="prod_header">
+                                <mat-panel-title class="products pt-3">
+                                    <a>Customer Resources</a>
+                                </mat-panel-title>
+                            </mat-expansion-panel-header>
+                            <div *ngFor="let data of resourcesMenu">
+                                <p (click)="onClickResource(data.path)">{{data.name}}</p>
+                            </div>
+                        </mat-expansion-panel>
+                    </mat-accordion>
+                </li>
+                <li (click)="onClicksubnav('contact')"><i class="fa fa-shopping-bag" aria-hidden="true"></i><a>
+                        Contact Us</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+</section>

@@ -1,0 +1,90 @@
+.main-container {
+    background-color: rgba(231, 229, 229, 1);
+}
+
+h1 {
+    font-family: 'poppins' !important;
+    color: var(--ic-secondary-font-color);
+    font-size: 34px;
+}
+
+h2 {
+    color: var(--ic-primary-font-color);
+    font-size: 20px;
+    // font-weight: 600;
+    font-family: 'poppins' !important;
+}
+
+h3 {
+    color: #000;
+    font-size: 17px;
+    font-family: 'poppins' !important;
+}
+
+
+
+hr {
+    // margin-bottom: 1rem !important;
+    opacity: 1;
+}
+
+
+
+.row>div {
+    margin: 40px 0;
+}
+
+.location_details {
+    background-color: var(--ic-accent-font-color1);
+    border-radius: 20px;
+    height: 420px;
+    overflow-y: scroll;
+    padding: 20px 25px;
+    cursor: pointer;
+}
+
+.location_details>div {}
+
+
+.location_details::-webkit-scrollbar {
+    margin: 10px 0;
+    width: 8px;
+    border-radius: 20px;
+}
+
+.location_details::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.location_details::-webkit-scrollbar-thumb {
+    background: var(--ic-primary-font-color);
+}
+
+
+iframe {
+    width: 100%;
+    border-radius: 22px;
+    height: 410px !important;
+}
+
+@media (max-width: 767px) {
+    .row>div {
+        margin: 10px 0;
+    }
+}
+
+.location_details :last-child hr {
+    display: none;
+}
+
+.email-decor{
+    text-decoration: none !important;
+    color: #000000 !important;
+}
+
+.hover-eff:hover{
+    background-color:#ff810cc5;
+    padding: 15px;
+    border-radius: 15px;
+}
+

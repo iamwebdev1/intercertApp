@@ -1,0 +1,65 @@
+.main-container {
+  background-color: rgba(231, 229, 229, 1);
+  background-image: url("^/assets/images/resources/xcvzx 8 (1).png");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: bottom right;
+}
+
+.details {
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+}
+
+.solution-card {
+  margin: 12px 0;
+}
+
+.solution-card:nth-child(2) {
+  margin-top: 10% !important;
+}
+
+
+.solution-card:nth-child(3) {
+  margin-top: 20% !important;
+}
+
+
+h3 {
+  color: var(--ic-secondary-font-color);
+  margin-bottom: 0 !important;
+  font-size: 24px !important;
+}
+
+.card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease-in-out;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+.card-header {
+  background-color: #04295E;
+  color: white;
+  padding: 10px;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+@media (max-width: 767px) {
+
+  .solution-card:nth-child(2),
+  .solution-card:nth-child(3) {
+    margin-top: 0 !important;
+  }
+}

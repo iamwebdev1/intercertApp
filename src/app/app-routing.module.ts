@@ -1,0 +1,127 @@
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { BlogInnerComponent } from './features/blog/components/blog-inner/blog-inner.component';
+import { CareerFormComponent } from './features/career/components/career-form/career-form.component';
+
+const routes: Routes = [
+  {
+    path: 'home',
+    loadChildren: () => import('./features/home/home.module').then(m => m.HomeModule)
+  },
+  {
+    path: 'about',
+    loadChildren: () => import('./features/about/about.module').then(m => m.AboutModule)
+  },
+  {
+    path: 'resources/certification-process',
+    loadChildren: () => import('./features/certification-process/certification-process.module').then(m => m.CertificationProcessModule)
+  },
+  {
+    path: 'resources/suspended-clients',
+    loadChildren: () => import('./features/suspended-clients/suspended-clients.module').then(m => m.SuspendedClientsModule)
+  },
+  {
+    path: 'resources/certification-guideline',
+    loadChildren: () => import('./features/certification-guideline/certification-guideline.module').then(m => m.CertificationGuidelineModule)
+  },
+  {
+    path: 'resources/appeal-handling-and-grievances',
+    loadChildren: () => import('./features/appeal-handling/appeal-handling.module').then(m => m.AppealHandlingModule)
+  },
+  {
+    path: 'resources/complaint-handling-process',
+    loadChildren: () => import('./features/complaint-hadling/complaint-hadling.module').then(m => m.ComplaintHadlingModule)
+  },
+  {
+    path: 'resources/certification-verification',
+    loadChildren: () => import('./features/cerification-verification/cerification-verification.module').then(m => m.CerificationVerificationModule)
+  },
+  {
+    path: 'resources/customer-feedback',
+    loadChildren: () => import('./features/customer-feedback/customer-feedback.module').then(m => m.CustomerFeedbackModule)
+  },
+  {
+    path: 'services/governance-risk-compliance',
+    loadChildren: () => import('./features/grc/grc.module').then(m => m.GrcModule)
+  },
+  {
+    path: 'services/governance-risk-compliance/:id',
+    loadChildren: () => import('./features/grc-subservice/grc-subservice.module').then(m => m.GrcSubserviceModule)
+  },
+  {
+    path: 'services/audit-and-assessment',
+    loadChildren: () => import('./features/audit-assessment/audit-assessment.module').then(m => m.AuditAssessmentModule)
+  },
+  {
+    path: 'services/audit-and-assessment/:id',
+    loadChildren: () => import('./features/audit-subservice/audit-subservice.module').then(m => m.AuditSubserviceModule)
+  },
+  {
+    path: 'services/training/management-system-training',
+    loadChildren: () => import('./features/management-system-training/management-system-training.module').then(m => m.ManagementSystemTrainingModule)
+  },
+  {
+    path: 'services/training/management-system-training/:id',
+    loadChildren: () => import('./features/training-subservice/training-subservice.module').then(m => m.TrainingSubserviceModule)
+  },
+  {
+    path: 'services/training/professional-training/:id',
+    loadChildren: () => import('./features/professional-sub-training/professional-sub-training.module').then(m => m.ProfessionalSubTrainingModule)
+  },
+  {
+    path: 'services/training/professional-training',
+    loadChildren: () => import('./features/professional-training/professional-training.module').then(m => m.ProfessionalTrainingModule)
+  },
+  {
+    path: 'services/training',
+    loadChildren: () => import('./features/training/training.module').then(m => m.TrainingModule)
+  },
+  {
+    path: 'services/security-testing-compliance',
+    loadChildren: () => import('./features/security-testing/security-testing.module').then(m => m.SecurityTestingModule)
+  },
+  {
+    path: 'services/security-testing-compliance/:id',
+    loadChildren: () => import('./features/security-subservice/security-subservice.module').then(m => m.SecuritySubserviceModule)
+  },
+  {
+    path: 'blogs',
+    loadChildren: () => import('./features/blog/blog.module').then(m => m.BlogModule)
+  },
+  {
+    path: 'blogs',
+    children: [
+      {
+        path: ':url',
+        component: BlogInnerComponent
+      }
+    ]
+  },
+  {
+    path: 'contactus',
+    loadChildren: () => import('./features/contact/contact.module').then(m => m.ContactModule)
+  },
+  {
+    path: 'privacy-policy',
+    loadChildren: () => import('./features/privacy-policy/privacy-policy.module').then(m => m.PrivacyPolicyModule)
+  },
+  {
+    path: 'careers',
+    loadChildren: () => import('./features/career/career.module').then(m => m.CareerModule)
+  },
+  {
+    path: 'careers/career-form/:id',
+    component: CareerFormComponent
+  },
+  {
+    path: '',
+    redirectTo: 'home',
+    pathMatch: 'full'
+  }
+];
+
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule]
+})
+export class AppRoutingModule { }

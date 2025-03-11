@@ -1,0 +1,35 @@
+<section>
+    <div class="row">
+        <div class="col-xl-3 col-lg-3 content1">
+            <div class="sec1 py-5 px-3">
+                <h2 class="me-3">Services</h2>
+                <p class="me-3 pt-3">Discover our Services – constantly evolving to keep pace with the ever-changing
+                    needs of our
+                    clients.</p>
+            </div>
+        </div>
+        <div class="col-xl-3 col-lg-3 ">
+            <div class="sec2">
+                <ul>
+                    <li *ngFor="let item of navCategoryData; let i = index" (mouseenter)="onMouseEnter(item.id, i)"
+                        [ngClass]="{'hovered': hoveredIndex === i || selectedIndex === i}" (click)="onSubMenuClick(item.url)">
+                        <a >
+                            {{ item.title_text }}
+                            <img class="mt-2 qa" src="assets/images/icons/right-arrow.svg" />
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-xl-3 col-lg-3 subData">
+            <ul *ngFor="let data of filteredData; let i = index"  (click)="onClickHoveredData(data, i)">
+                <li [ngClass]="{'selected': selectedIndex === i}">
+                    {{ data.title_text }}
+                </li>
+            </ul>
+        </div>
+        <div class="col-xl-3 col-lg-3 p-4">
+            <img class="img-fluid" src="assets/images/home/image.png" alt="">
+        </div>
+    </div>
+</section>

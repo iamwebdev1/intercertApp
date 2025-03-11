@@ -1,0 +1,24 @@
+<div class="main-container py-4" *ngIf="benefit">
+    <div class="container">
+        <div class="row d-flex align-items-center">
+            <div class="col-lg-7 col-xl-7 col-sm-12 col-md-7">
+                <div>
+                    <h1>{{benefit.section_title}}</h1>
+                    <!-- <div class="line"></div> -->
+                    <p class="text-white">{{benefit.desc}}</p>
+                </div>
+                <hr>
+                <div class="content text-white" *ngFor="let item of benefit.grc_sec_seven_list">
+                    <div class="d-flex align-items-start">
+                        <img class="me-3 mt-2" src="assets/images/icons/right.svg" alt="checkmark">
+                        <p>{{item.desc}}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5 col-xl-5 col-sm-12 col-md-5">
+                <img class="img-fluid" [src]=" benefit.img" alt="">
+            </div>
+        </div>
+    </div>
+</div>

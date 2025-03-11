@@ -1,0 +1,15 @@
+<div class="main-container py-5">
+    <div class="contentx">
+        <h1 class="text-center pb-4">Related Blogs</h1>
+        <div class="scrollx" #scrollContainer>
+            <div class="item" *ngFor="let item of blogData">
+                <div class="text p-2">
+                    <img class="img-fluid" [src]=" item.blog_image" alt="">
+                    <h4 class="pt-3">{{item.title}}</h4>
+                    <p class="desc">{{item.desc}}</p>
+                    <button>Read More</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

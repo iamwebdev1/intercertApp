@@ -1,0 +1,13 @@
+<div class="main-container pt-5" *ngIf="secThree">
+    <div class="container">
+        <div class="row">
+            <h1 class="pb-2">{{secThree.section_title}}</h1>
+            <div class="content">
+                <div class="text1 d-flex align-items-start" *ngFor="let data of secThree.trn_sec_three_list">
+                    <img class="me-3 mt-2" src="assets/images/icons/right.svg" alt="checkmark">
+                    <p class="mb-0">{{data.list_text}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,13 @@
+<app-banner *ngIf="blogData" [bannerName]="blogData.title"></app-banner>
+<div class="main-container">
+    <div class="container">
+        <div class="row">
+            <div class="section-one py-4" *ngIf="blogData">
+                <h1 class="text-center">{{blogData.title}}</h1>
+                <img class="img-fluid py-4" [src]=" blogData.service_image" />
+                <p>{{blogData.short_description}}</p>
+                <div class="dd" [innerHTML]="longData"></div>
+            </div>
+        </div>     
+    </div>
+</div>

@@ -1,0 +1,28 @@
+<div class="main-container py-4">
+    <div class="container">
+        <div class="row">
+            <div *ngIf="data">
+                <h1 class="mb-3">{{data[0].heading}}</h1>
+                <h5 class="mb-3">{{data[0].sub_heading}}</h5>
+                <p>{{data[0].desc}}</p>
+            </div>
+            <div class="py-3">
+                <h5>Certification Levels</h5>
+
+                <div class="levels mt-3" *ngIf="level">
+                    <div class="cards" *ngFor="let item of level">
+                        <div class="content">
+                            <h4 class="mb-0 p-3 text-center"><strong>{{item.title}}</strong></h4>
+                            <p>{{item.desc}}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="py-2" *ngFor="let item of classification">
+                <h3>{{item.title}}</h3>
+                <p>{{item.desc}}</p>
+                <p>{{item.desc1}}</p>
+            </div>
+        </div>
+    </div>
+</div>

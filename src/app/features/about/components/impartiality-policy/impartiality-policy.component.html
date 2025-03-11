@@ -1,0 +1,27 @@
+<div class="main-container py-4" *ngIf="data">
+    <div class="container">
+        <div class="row">
+            <h1 class="mb-3">{{data[0].sec_title}}</h1>
+            <h4 class="pb-2">{{data[0].sub_text}}</h4>
+            <p>
+                {{data[0].desc1}}
+            </p>
+            <div class="datav">
+                <ul  *ngFor="let vv of data[0].qp_lists">
+                    <li>{{vv.list_text}}</li>
+                </ul>
+            </div>
+          
+            <h5><strong>{{data[0].desc}}</strong></h5>
+            <div class="content my-4">
+                <img class="img-fluid qia-img" [src]="data[0].img" alt="qia-img">
+            </div>
+
+            <p>
+                {{data[0].desc2}}
+            </p>
+            <p class="sub-text">{{data[0].text_extra}}
+            </p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,125 @@
+<div class="main">
+    <div class="row">
+        <div class="overlay"></div>
+        <div class="breadcrumbs">
+            <ul>
+                <li class="px-1"><a href="/home">Home &nbsp;/</a></li>
+                <li class="px-1"><a href="/careers">Careers &nbsp;/</a></li>
+                <li class="px-1">Careers form</li>
+            </ul>
+        </div>
+        <div class="content py-5">
+            <h1>Careers</h1>
+        </div>
+    </div>
+</div>
+
+
+<div class="main-container1 py-5">
+    <div class="container">
+        <div class="row">
+            <h2>Profile Upload</h2>
+            <p>Please enter all relevant personal information in the fields below</p>
+        </div>
+        <div class="row col-lg-10 col-xl-10 col-md-10 col-sm-12 m-auto py-5">
+            <h4 class="text-center"><strong>Upload Resume</strong></h4>
+
+            <p class="text-center">Uploading your resume will make filling out a job application easier.</p>
+
+            <p class="text-center">Upload PDF file only (2 MB max)</p>
+
+            <div class="form-container pt-4">
+                <form [formGroup]="careerForm" (ngSubmit)="onSubmit()">
+                    <div class="form-content">
+                        <div class="upload-container">
+                            <input id="file" type="file" (change)="onFileChange($event)" class="file-input" name="file" formControlName="file"/>
+                            <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
+                        </div>
+                    </div>
+                    <br>
+                    <div class="form-content">
+                        <label for="first_name">First Name</label>
+                        <input type="text" name="first_name" formControlName="first_name" autocomplete="off" />
+                        <div *ngIf="careerForm.get('first_name')?.touched && careerForm.get('first_name')?.invalid" class="error-message">
+                            First name is required.
+                        </div>
+                    </div>
+                    <br>
+                    <div class="form-content">
+                        <label for="last_name">Last Name</label>
+                        <input type="text" name="last_name" formControlName="last_name" autocomplete="off" />
+                        <div *ngIf="careerForm.get('last_name')?.touched && careerForm.get('last_name')?.invalid" class="error-message">
+                            Last name is required.
+                        </div>
+                    </div>
+                    <br>
+                    <div class="form-content">
+                        <label for="email">Email Address</label>
+                        <input type="email" name="email" formControlName="email" autocomplete="off" />
+                        <div *ngIf="careerForm.get('email')?.touched && careerForm.get('email')?.invalid" class="error-message">
+                            Enter a valid email address.
+                        </div>
+                    </div>
+                    <br>
+                    <div class="form-content">
+                        <label for="phone">Phone Number</label>
+                        <input type="text" name="phone" formControlName="phone" autocomplete="off" />
+                        <div *ngIf="careerForm.get('phone')?.touched && careerForm.get('phone')?.invalid" class="error-message">
+                            Enter a valid phone number (10 digits).
+                        </div>
+                    </div>
+                    <br>
+                    <div class="form-content">
+                        <label for="address">Address</label>
+                        <input type="text" name="address" formControlName="address" autocomplete="off" />
+                        <div *ngIf="careerForm.get('address')?.touched && careerForm.get('address')?.invalid" class="error-message">
+                            Address is required.
+                        </div>
+                    </div>
+                    <br>
+                    <div class="form-content">
+                        <label for="residentaddress1">Resident Address 1</label>
+                        <input type="text" name="residentaddress1" formControlName="residentaddress1" autocomplete="off" />
+                        <div *ngIf="careerForm.get('residentaddress1')?.touched && careerForm.get('residentaddress1')?.invalid" class="error-message">
+                            Resident Address 1 is required.
+                        </div>
+                    </div>
+                    <br>
+                    <div class="form-content">
+                        <label for="residentaddress2">Resident Address 2</label>
+                        <input type="text" name="residentaddress2" formControlName="residentaddress2" autocomplete="off" />
+                        <div *ngIf="careerForm.get('residentaddress2')?.touched && careerForm.get('residentaddress2')?.invalid" class="error-message">
+                            Resident Address 2 is required.
+                        </div>
+                    </div>
+                    <br>
+                    <div class="form-content">
+                        <label for="job_title">Job Title</label>
+                        <input type="text" name="job_title" formControlName="job_title" autocomplete="off" />
+                        <div *ngIf="careerForm.get('job_title')?.touched && careerForm.get('job_title')?.invalid" class="error-message">
+                            Job title is required.
+                        </div>
+                    </div>
+                    <br>
+                    <div class="form-content">
+                        <label for="qualification">Select Your Qualifications</label>
+                        <select name="qualification" formControlName="qualification">
+                            <option disabled selected>Select Your Qualifications</option>
+                            <option value="Post Graduate">Post Graduate</option>
+                            <option value="Graduate">Graduate</option>
+                            <option value="Under Graduate">Under Graduate</option>
+                            <option value="Diploma">Diploma</option>
+                        </select>
+                        <div *ngIf="careerForm.get('qualification')?.touched && careerForm.get('qualification')?.invalid" class="error-message">
+                            Qualification is required.
+                        </div>
+                    </div>
+                    <br>
+                    <div class="sendButton">
+                        <button class="submit button mt-4">Apply</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

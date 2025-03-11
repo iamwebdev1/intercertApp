@@ -1,0 +1,135 @@
+.main-container {
+    background-image: url("^/assets/images/bg-img/about-bg1.png");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: top right;
+    background-color: rgba(231, 229, 229, 1);
+}
+
+h1 {
+    font-family: 'poppins' !important;
+    color: var(--ic-primary-font-color);
+    font-size: 34px;
+}
+
+.clients {
+    background-color: var(--ic-accent-font-color1);
+    border-radius: 40px;
+    padding: 50px 0;
+}
+
+.text {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    // padding: 20px 10px;
+
+    h5 {
+        color: var(--ic-primary-font-color);
+        font-family: 'poppins' !important;
+        font-size: 16px;
+    }
+}
+
+// .text>div{
+//     flex: 32%;
+
+// }
+
+.text div:nth-child(1) {
+    position: relative;
+    left: 0;
+    flex: 30%;
+}
+
+.text div:nth-child(2) {
+    position: relative;
+    left: -1px;
+    flex: 32%;
+}
+
+.text div:nth-child(3) {
+    position: relative;
+    left: -1px;
+    flex: 32%;
+}
+
+.text div:nth-child(4) {
+    position: relative;
+    left: 0;
+    flex: 32%;
+}
+
+hr {
+    opacity: 1;
+    margin: 0;
+}
+
+.content {
+    display: flex;
+    justify-content: space-between;
+}
+
+.content>p {
+    text-align: center;
+    flex: 31%;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+p.number {
+    color: var(--ic-tertiary-font-color-shade1);
+}
+
+.line {
+    border-left: 1px solid var(--ic-accent-font-color2);
+}
+
+.arrow-img {
+    margin-left: -6px;
+    padding-top: 100px;
+}
+
+.mob {
+    display: none;
+}
+
+@media (min-width: 1440px) and (max-width: 1920px) {
+    .arrow-img {
+        margin-left: -6px;
+        padding-top: 75px;
+    }
+
+}
+
+
+@media (max-width: 1199px) {
+    .content>p {
+        text-align: center;
+        flex: 100%;
+        padding: 12px 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+}
+
+
+@media (max-width: 1199px) {
+    .client-container {
+        display: none;
+    }
+
+    .mob {
+        display: block;
+    }
+    .mob-container{
+        overflow-x: auto;
+    }
+
+    img.suspended-img {
+
+    }
+}

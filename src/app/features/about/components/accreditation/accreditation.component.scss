@@ -1,0 +1,54 @@
+h1 {
+    font-family: 'poppins' !important;
+    color: var(--ic-primary-font-color);
+    font-size: 34px;
+}
+
+.main-container {
+    background-image: url("^/assets/images/bg-img/about-bg4.png");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: top right;
+    background-color: rgba(231, 229, 229, 1);
+}
+
+.content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    background-color: var(--ic-accent-font-color1);
+    padding: 50px;
+    border-radius: 20px;
+    margin: 20px 0;
+
+    img {
+        height: 120px;
+    }
+
+    p {
+        font-size: 18px;
+        font-weight: 600;
+    }
+}
+
+.accrediations {
+    width: 30%;
+    text-align: center;
+    margin: 6px 14px;
+    padding: 10px 20px;
+}
+
+
+@media (max-width: 600px){
+    .accrediations {
+        width: 100%;
+    }
+}
+
+
+@media (min-width: 601px) and (max-width: 992px){
+    .accrediations {
+        width: 47%;
+        margin: 6px 6px;
+    }
+}

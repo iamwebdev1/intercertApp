@@ -1,0 +1,8 @@
+<div class="component-wrapper">
+    <app-banner *ngIf="grcData" [banner]="grcData"></app-banner>
+    <app-grc-about *ngIf="grcData" [secOne]="grcData[0].grcmain_sec_one"></app-grc-about>
+    <app-grc-solutions *ngIf="grcData" [secTwo]="grcData[0].grcmain_sec_two"></app-grc-solutions>
+    <app-grc-benefits *ngIf="grcData" [secThree]="grcData[0].grcmain_sec_three"></app-grc-benefits>
+    <app-grc-offering></app-grc-offering>
+    <app-other-services *ngIf="grcData" [secFive]="grcData[0].grcmain_sec_five"></app-other-services>
+</div>

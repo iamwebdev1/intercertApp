@@ -1,0 +1,193 @@
+header {
+    position: sticky;
+    top: 0px;
+    width: 100%;
+    z-index: 9999;
+}
+
+:host ::ng-deep .p-autocomplete .p-autocomplete-panel {
+    max-height: 600px !important;
+}
+
+:host ::ng-deep .p-autocomplete{
+    background-color: #fff;
+}
+
+.autocomplete-item {
+    margin-bottom: 10px;
+    padding: 0.3em 0;
+    background-color: #fff;
+}
+
+.autocomplete-item:hover{
+    font-weight: 600;
+}
+
+
+.logo {
+    height: 40px;
+    cursor: pointer;
+}
+
+
+.line {
+    display: block;
+}
+
+.menu {
+    display: none;
+}
+
+.first-nav {
+    display: flex;
+    justify-content: flex-end;
+}
+
+nav {
+    width: 100%;
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+li a {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--ic-primary-font-color) !important;
+    padding: 0.4em 0.8em;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+li .chevron-img{
+    transition: transform .2s ease;
+}
+
+li:hover .chevron-img{
+    transform: rotate(180deg);
+}
+
+ul {
+    list-style: none;
+    display: flex;
+    margin-bottom: 0 !important;
+    align-items: center;
+}
+ 
+.second-nav {
+    display: flex;
+    justify-content: space-between;
+    background-color: white !important;
+    padding: 0px 60px 0 25px;
+}
+
+.nav-links li {
+    padding: 0.8em 0.7em;
+}
+
+.navi li a {
+    color: #2946B5 !important;
+}
+
+nav ul li a {
+    color: #2946B5;
+}
+
+.nav-links li a.active {
+    color: white !important;
+}
+
+.nav-links li a.active:hover {
+    border-bottom: 2px solid #ffffff;
+}
+
+.nav-links li:hover div {
+    display: block;
+}
+
+.nav-links li div {
+    display: block;
+}
+
+
+.nav-links li div {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #fff;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    z-index: 1;
+    height: auto;
+    margin-top: -5px;
+}
+
+.subnav {
+    transition: display 0.3s ease-in-out;
+}
+
+.res {
+    display: none;
+}
+
+app-header-subnav {
+    display: flex !important;
+}
+
+
+:host ::ng-deep .p-autocomplete .p-autocomplete-panel {
+    max-height: 400px !important;
+}
+
+:host ::ng-deep .p-autocomplete{
+    background-color: #fff;
+}
+
+
+.autocomplete-item {
+    margin-bottom: 0 !important;
+    padding: 10px 10px;
+    background-color: #fff;
+    width: auto;
+}
+
+.autocomplete-item:hover{
+    font-weight: 600;
+}
+
+
+::ng-deep ul#pn_id_1_list {
+    background: #fff;
+    padding: 20px;
+}
+
+
+// .searchbar{
+//     position: relative;
+//     margin-right: 140px;
+// }
+
+::ng-deep input.p-element.p-autocomplete-input.p-inputtext.p-component {
+    width: 320px;
+    height: 37px;
+    border-radius: 10px;
+    padding-left: 16px;
+}
+
+
+::ng-deep .p-autocomplete .p-autocomplete-panel::-webkit-scrollbar {
+    margin: 10px 0;
+    width: 8px;
+    border-radius: 20px;
+}
+
+::ng-deep .p-autocomplete .p-autocomplete-panel::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::ng-deep .p-autocomplete .p-autocomplete-panel::-webkit-scrollbar-thumb {
+    background: var(--ic-primary-font-color);
+}

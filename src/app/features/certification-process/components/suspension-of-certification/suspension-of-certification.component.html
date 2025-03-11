@@ -1,0 +1,14 @@
+<div class="main py-2" *ngIf="data">
+    <div class="container">
+        <div class="row">
+            <div class="sub_text">
+                <h4>{{data[0].sec_title}}</h4>
+                <p>Suspension of certification may be done in the following cases</p>
+            </div>
+            <div class="text d-flex align-items-start" *ngFor="let value of data[0].soc_list">
+                <img class="me-4 mt-2" src="assets/images/icons/right.svg" alt="checkmark">
+                <p>{{value.list_text}}</p>
+            </div>
+        </div>
+    </div>
+</div>

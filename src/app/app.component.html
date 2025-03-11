@@ -1,0 +1,16 @@
+<div class="component-wrapper">
+  <app-loader></app-loader>
+  <app-header></app-header>
+  <router-outlet></router-outlet>
+  <app-call-to-action></app-call-to-action>
+  <app-footer></app-footer>
+</div>
+<button (click)="scrollToTop()" class="scroll-to-top" *ngIf="isShowScrollButton">
+  <img src="assets/images/icons/upArrow.png" />
+</button>
+
+<div class="overlay" (click)="sidenavService.closeSideNav()" *ngIf="sidenavService.isSideNavOpen | async"></div>
+
+<div class="sidenav" *ngIf="sidenavService.isSideNavOpen | async">
+    <app-side-nav></app-side-nav>
+</div>

@@ -1,0 +1,52 @@
+.main-container {
+    background-color: rgba(231, 229, 229, 1);
+}
+
+h1 {
+    font-family: 'poppins' !important;
+    color: var(--ic-primary-font-color);
+    font-size: 34px;
+}
+
+p {
+    font-size: 18px;
+}
+
+.button:hover {
+    font-weight: 600;
+    background: linear-gradient(to right, #11C7D3 0%, #23CBD6 68%, #FFFFFF 100%);
+}
+
+
+
+h2 {
+    color: var(--ic-primary-font-color);
+    font-size: 32px;
+    width: 90%;
+    margin: 0 auto;
+    font-weight: 600;
+}
+
+.career-list {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.content {
+    flex: 46%;
+    background: var(--ic-accent-font-color1);
+    border-radius: 20px;
+    margin: 25px 16px;
+}
+
+.text {
+    padding: 15px 20px 30px;
+}
+
+h4 {
+    background-color: var(--ic-primary-font-color);
+    color: var(--ic-accent-font-color1);
+    border-radius: 20px 20px 10px 10px;
+    padding: 18px;
+    font-weight: 600;
+}

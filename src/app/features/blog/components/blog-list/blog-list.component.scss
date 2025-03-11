@@ -1,0 +1,133 @@
+.main-container {
+    background-color: rgba(231, 229, 229, 1);
+    background-image: url("^/assets/images/bg-img/about-bg1.png");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: top right;
+}
+
+
+.blog-list {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+
+.desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+
+h3 {
+    font-size: 24px;
+    font-family: 'poppins' !important;
+    color: var(--ic-primary-font-color);
+}
+
+.category {
+    background-color: var(--ic-accent-font-color1);
+    border-radius: 20px;
+    padding: 20px;
+    margin: 20px 0;
+
+    p {
+        font-size: 18px;
+        cursor: pointer;
+    }
+    
+    p:hover{
+        color: var( --ic-primary-font-color);
+        font-weight: 600;
+    }
+
+}
+
+
+img.blog-img{
+    width: 100%;
+    height: 300px;
+    border-radius: 20px;
+}
+
+
+
+.selected-category {
+    color:  var( --ic-primary-font-color);
+    font-weight: bold;
+  }
+
+.catgory{
+    cursor: pointer;
+}
+
+.category hr {
+    margin: 10px 0;
+}
+
+.main-blog {
+    background-color: var(--ic-accent-font-color1);
+    border-radius: 20px;
+    padding: 15px;
+    margin: 20px 0;
+
+    li {
+        font-weight: 600;
+    }
+
+    p {
+        color: var(--ic-tertiary-font-color);
+    }
+}
+
+.content {
+    width: 45%;
+    margin: 15px 20px;
+
+    h4 {
+        font-weight: 600;
+        font-size: 22px;
+    }
+}
+
+p.date {
+    color: var(--ic-tertiary-font-color);
+}
+
+img{
+    cursor: pointer;
+}
+
+@media (max-width: 767px){
+    .content{
+        width: 100%;
+    }
+
+    img.blog-img{
+        width: 100%;
+        height: 200px;
+        border-radius: 20px;
+    }
+    
+}
+@media (min-width: 768px) and (max-width: 1200px){
+    .content{
+        width: 44%;
+    }
+}
+
+.no-data-found{
+    text-align: center;
+    font-size: 22px;
+}
+
+button {
+    color: var(--ic-accent-font-color1);
+    background: linear-gradient(to right, #042871 0%, #0F43AB 100%);
+    border: none;
+    border-radius: 20px;
+    padding: 6px 20px;
+}

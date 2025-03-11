@@ -1,0 +1,15 @@
+<div class="component-wrapper">
+    <app-banner  *ngIf="filterManagementSubservice" [banner]="filterManagementSubservice"></app-banner>
+    <app-information-security *ngIf="filterManagementSubservice"
+        [secOne]="filterManagementSubservice.trn_sec_one"></app-information-security>
+    <app-benfits  *ngIf="filterManagementSubservice" [secTwo]="filterManagementSubservice.trn_sec_two"></app-benfits>
+    <app-who-can-attend *ngIf="filterManagementSubservice" [secThree]="filterManagementSubservice.trn_sec_three"></app-who-can-attend>
+    <app-prerequisites *ngIf="filterManagementSubservice"
+        [secFour]="filterManagementSubservice.trn_sec_four"></app-prerequisites>
+    <app-training-offered *ngIf="filterManagementSubservice"
+        [secFive]="filterManagementSubservice.trn_sec_five"></app-training-offered>
+    <app-download-brochure *ngIf="filterManagementSubservice"
+        [secSix]="filterManagementSubservice.trn_sec_six"></app-download-brochure>
+    <app-offerings *ngIf="filterManagementSubservice && managementId"
+        [secSeven]="filterManagementSubservice.trn_sec_seven" [subServiceId]="managementId"></app-offerings>
+</div>

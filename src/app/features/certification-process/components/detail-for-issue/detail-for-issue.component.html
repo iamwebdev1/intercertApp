@@ -1,0 +1,16 @@
+<div class="main" *ngIf="data">
+    <div class="container">
+        <div class="row">
+            <div class="sub_text py-2">
+                <h4>{{data[0].sec_title}}</h4>
+            </div>
+            <div class="pb-1">
+                <p>{{data[0].sub_text}}</p>
+            </div>
+            <div class="text d-flex align-items-start" *ngFor="let value of data[0].dfi_list">
+                <img class="me-4 mt-2" src="assets/images/icons/right.svg" alt="checkmark">
+                <p>{{value.list_text}}</p>
+            </div>
+        </div>
+    </div>
+</div>

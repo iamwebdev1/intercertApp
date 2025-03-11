@@ -1,0 +1,78 @@
+.main-container {
+    background-color: rgba(231, 229, 229, 1);
+}
+
+h1 {
+    color: var(--ic-primary-font-color);
+    font-weight: 600;
+    font-size: 34px;
+    font-family: 'poppins' !important;
+}
+
+p{
+    font-size: 18px !important;
+}
+
+.levels {
+    display: flex;
+}
+
+.cards {
+    margin: 0 15px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.cards:hover {
+    transform: translateY(-10px);
+  }
+
+.content {
+    background-color: var(--ic-accent-font-color1);
+    border-radius: 22px;
+}
+
+h4 {
+    background-color: var(--ic-primary-font-color);
+    color: var(--ic-secondary-font-color);
+    border-radius: 18px 18px 0 0;
+}
+
+.levels .cards:nth-child(1) {
+    margin-top: 0;
+}
+
+.levels .cards:nth-child(2) {
+    margin-top: 5%;
+}
+
+.levels .cards:nth-child(3) {
+    margin-top: 10%;
+}
+
+.levels .cards:nth-child(4) {
+    margin-top: 15%;
+}
+
+@media (max-width: 767px){
+    .levels {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .levels .cards:nth-child(1) {
+        margin-top: 0;
+    }
+    
+    .levels .cards:nth-child(2) {
+        margin-top: 0%;
+    }
+    
+    .levels .cards:nth-child(3) {
+        margin-top: 0%;
+    }
+    
+    .levels .cards:nth-child(4) {
+        margin-top: 0%;
+    }
+    
+}

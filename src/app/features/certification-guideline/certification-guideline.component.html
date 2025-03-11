@@ -1,0 +1,6 @@
+<div class="component-wrapper">
+    <app-banner></app-banner>
+    <app-mark-guideline *ngIf="certificationData" [about]="certificationData.cmg_sec_one"  [image]="certificationData.cmg_sec_two"></app-mark-guideline>
+    <app-instructions *ngIf="certificationData" [instruction]="certificationData.cmg_sec_three"></app-instructions>
+    <app-guidance-table *ngIf="certificationData" [guidance]="certificationData.cmg_sec_four"></app-guidance-table>
+</div>

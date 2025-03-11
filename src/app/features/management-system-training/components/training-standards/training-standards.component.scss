@@ -1,0 +1,52 @@
+.main-container {
+    background-color: rgba(231, 229, 229, 1);
+}
+
+h1 {
+    color: var(--ic-primary-font-color);
+    font-weight: 600;
+    font-size: 34px;
+    font-family: 'poppins' !important;
+}
+
+h5 {
+    color: var(--ic-tertiary-font-color);
+    font-weight: 600;
+}
+
+.content {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.text {
+    flex: 45%;
+}
+
+p {
+    font-size: 17px;
+}
+
+.lists{
+    cursor: pointer;
+}
+
+.lists:hover{
+    color: var(--ic-primary-font-color);
+    font-weight: 600;
+}
+
+
+@media (max-width: 767px){
+    .text {
+        flex: 100%;
+    }
+    
+}
+
+@media (min-width:768px) and (max-width: 1199px){
+    .text {
+        flex: 43%;
+    }
+    
+}

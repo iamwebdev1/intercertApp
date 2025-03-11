@@ -1,0 +1,7 @@
+<div class="component-wrapper">
+    <app-banner *ngIf="auditData" [banner]="auditData"></app-banner>
+    <app-audit-about *ngIf="auditData" [secOne]="auditData"></app-audit-about>
+    <app-why-get-certified *ngIf="auditData" [secTwo]="auditData"></app-why-get-certified>
+    <app-training-standards></app-training-standards>
+    <app-other-services *ngIf="auditData" [secThree]="auditData"></app-other-services>
+</div>

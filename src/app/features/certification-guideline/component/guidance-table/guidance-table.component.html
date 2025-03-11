@@ -1,0 +1,60 @@
+<div class="main-container py-3" *ngIf="guidance">
+    <div class="container">
+        <div class="row">
+            <h1> Guidance table for proper use of Certification Marks
+            </h1>
+
+            <div class="clients my-4">
+                <table>
+                    <tr class="header">
+                        <th class="text-center">
+                            <img class="img-fluid head-img" src="assets/images/resources/Where to use.png" alt="">
+                            <h5 class="pt-2">Where to Use</h5>
+                        </th>
+                        <th class="text-center">
+                            <img class="img-fluid head-img" src="assets/images/resources/On products.png" alt="">
+                            <h5 class="pt-2">On Products</h5>
+                        </th>
+                        <th class="text-center">
+                            <img class="img-fluid head-img"
+                                src="assets/images/resources/On Larger Boxes, etc used for Transportation of Products.png"
+                                alt="">
+                            <h5 class="pt-2">On Larger Boxes, etc used for Transportation of Products</h5>
+                        </th>
+                        <th class="text-center">
+                            <img class="img-fluid head-img"
+                                src="assets/images/resources/On Letterhead, Pamphlets, etc for advertisement only.png"
+                                alt="">
+                            <h5 class="pt-2">On Letterhead, Pamphlets, etc for advertisement only</h5>
+                        </th>
+                    </tr>
+                    <br>
+                    <tr *ngFor="let data of guidance.cmg_sec_four_list; let i=index" class="pt-4">
+                        <td class="text-center flexData" [ngClass]="{'border-top': i === 0}">
+                            <p class="number p-2" >
+                                {{data.use}}
+                            </p>
+                            <img class="arrow-img1" src="assets/images/icons/arrow.svg" alt="">
+                        </td>
+                        <td class="text-center" [ngClass]="{'border-top': i === 0}">
+                            {{data.products}}
+                            <img class="arrow-img2" src="assets/images/icons/arrow.svg" alt="">
+                        </td>
+                        <td class="text-center" [ngClass]="{'border-top': i === 0}">
+                            {{data.transportation}}
+                            <img class="arrow-img3" src="assets/images/icons/arrow.svg" alt="">
+                        </td>
+                        <td class="text-center" [ngClass]="{'border-top': i === 0}">{{data.advertisement}}</td>
+                    </tr>
+                    
+                </table>
+            </div>
+
+            <div class="mob">
+                <div class="mob-container">
+                    <img class="suspended-img" src="assets/images/resources/guidance_table.png" alt="">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

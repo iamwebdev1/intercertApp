@@ -1,0 +1,22 @@
+<div class="main-container pt-5 pb-2" *ngIf="secOne">
+    <div class="container">
+        <div class="row">
+            <div>
+                <h1>{{secOne.section_title}}</h1>
+                <p>{{secOne.desc}}</p>
+                <p>{{secOne.paragraph_title}}</p>
+                <p>{{secOne.sub_text}}</p>
+            </div>
+            <div *ngFor="let sec of secOne.grc_sec_one_list">
+                <h4>{{sec.title}}</h4>
+                <p>{{sec.desc}}</p>
+                <p>{{sec.paragraph}}</p>
+                <div *ngFor="let data of sec.grc_list_list">
+                    <ul>
+                        <li>{{data.sec_text}}</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

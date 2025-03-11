@@ -1,0 +1,126 @@
+.main-container {
+    background-color: var(--ic-primary-font-color);
+    color: var(--ic-accent-font-color1);
+    background-image: url("^/assets/images/bg-img/bg1.png"), url("^/assets/images/bg-img/about-bg.png");
+    background-repeat: no-repeat, no-repeat;
+    background-position: top left, bottom right;
+    background-size: contain, contain;
+    margin-top: -7px
+}
+
+h1 {
+    color: var(--ic-secondary-font-color);
+    font-weight: 400;
+    font-size: 34px;
+    font-family: 'poppins' !important;
+}
+
+.row-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.content {
+    margin-left: 10%;
+    width: 55%;
+
+    p {
+        font-size: 18px;
+    }
+}
+
+.content1 {
+    margin-left: 40px;
+}
+
+.content-item {
+    display: flex;
+    align-items: center;
+
+    p {
+        font-size: 16px;
+    }
+}
+
+.content-item>div {
+    margin-top: -9%;
+    width: 100%;
+}
+
+.line {
+    border-top: 2px solid var(--ic-tertiary-font-color);
+}
+
+
+h4 {
+    color: var(--ic-accent-font-color1);
+    background-color: var(--ic-tertiary-font-color);
+    border-radius: 50%;
+    height: 75px;
+    width: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.content1:nth-child(1) {
+    margin-left: -40% !important;
+}
+
+.content1:nth-child(2) {
+    margin-left: -18% !important;
+}
+
+.content1:nth-child(3) {
+    margin-left: -16% !important;
+}
+
+.content1:nth-child(4) {
+    margin-left: -40% !important;
+}
+
+.button:hover {
+    font-weight: 600;
+    background: linear-gradient(to right, #11C7D3 0%, #23CBD6 68%, #FFFFFF 100%);
+}
+
+@media(max-width: 767px) {
+    .row-content {
+        display: block;
+    }
+
+    .content {
+        width: 100%;
+        padding: 0 4%;
+        margin: 0;
+    }
+    .content1:nth-child(1){
+        margin-left: 7% !important;
+    }
+    .content1:nth-child(2) {
+        margin-left: 26% !important;
+    }
+    .content1:nth-child(3) {
+        margin-left: 26% !important;
+    }
+    .content1:nth-child(4){
+        margin-left: 7% !important;
+    }
+}
+@media (min-width: 600px) and (max-width: 767px){
+    .content-item>div {
+        margin-top: -6%;
+    }
+}
+@media (min-width: 768px) and (max-width: 1023px){
+    .content {
+        margin-left: 8%;
+    }
+    .content1:nth-child(1), .content1:nth-child(4){
+        margin-left: -10% !important;
+    }
+    .content1:nth-child(2), .content1:nth-child(3)  {
+        margin-left: 20% !important;
+    }
+}

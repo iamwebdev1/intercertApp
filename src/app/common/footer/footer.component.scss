@@ -1,0 +1,47 @@
+img.logo {
+    height: 50px;
+}
+
+.component-wrapper {
+    background-color: var(--ic-primary-font-color-shade1);
+}
+
+h5 {
+    font-size: var(--ic-standard-font-size);
+    font-weight: 600;
+}
+
+a {
+    text-decoration: none;
+    color: var(--ic-accent-font-color1);
+}
+
+
+.tags p {
+    cursor: pointer;
+
+    a:hover{
+        border-bottom: 1px solid #fff;
+    }
+}
+
+.icons img{
+    height: 38px;
+}
+
+.easylinks{
+    a{
+        cursor: pointer;
+       
+    }
+
+    a:hover{
+        border-bottom: 1px solid #fff;
+    }
+}
+
+.needhelp{
+    a:hover{
+        border-bottom: 1px solid #fff;
+    }
+}

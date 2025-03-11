@@ -1,0 +1,13 @@
+<div class="main-container pb-3 pt-5">
+    <div class="container">
+        <div class="row">
+            <h1>Accreditations and Affiliations</h1>
+            <div class="content">
+                <div class="accrediations" *ngFor="let value of data">
+                    <img [src]="value.img" alt="image">
+                    <p>{{value.sec_title}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

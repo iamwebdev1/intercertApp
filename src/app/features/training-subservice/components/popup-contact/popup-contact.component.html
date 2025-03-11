@@ -1,0 +1,54 @@
+<div class="container">
+    <h1 mat-dialog-title>Enter Your Details</h1>
+</div>
+
+<div mat-dialog-content>
+    <form #detailsForm="ngForm">
+        <mat-form-field appearance="fill">
+            <mat-label>First Name</mat-label>
+            <input required matInput name="f_name" [(ngModel)]="data.f_name" #f_name="ngModel">
+            <mat-error *ngIf="f_name.invalid && f_name.touched">
+                First Name is required.
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+            <mat-label>Last Name</mat-label>
+            <input required matInput name="l_name" [(ngModel)]="data.l_name" #l_name="ngModel">
+            <mat-error *ngIf="l_name.invalid && l_name.touched">
+                Last Name is required.
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+            <mat-label>Email</mat-label>
+            <input required matInput type="email" name="email" [(ngModel)]="data.email" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3}$" #email="ngModel">
+            <mat-error *ngIf="email.errors?.['required'] && email.touched">
+                Email is required.
+            </mat-error>
+            <mat-error *ngIf="email.errors?.['email'] && email.touched">
+                Please enter a valid email address.
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+            <mat-label>Phone</mat-label>
+            <input required matInput name="phone" type="tel" pattern="[0-9]{10}" [(ngModel)]="data.phone" #phone="ngModel">
+            <mat-error *ngIf="phone.invalid && phone.touched">
+                Phone number should be 10 digits.
+            </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+            <mat-label>Message</mat-label>
+            <textarea required matInput name="message" [(ngModel)]="data.message" #message="ngModel"></textarea>
+            <mat-error *ngIf="message.invalid && message.touched">
+                Message is required.
+            </mat-error>
+        </mat-form-field>
+    </form>
+</div>
+
+<div mat-dialog-actions>
+    <button [disabled]="detailsForm.invalid" class="button mb-3" [mat-dialog-close]="data" cdkFocusInitial>Submit</button>
+</div>

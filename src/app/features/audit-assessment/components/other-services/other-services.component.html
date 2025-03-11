@@ -1,0 +1,28 @@
+<div class="main-container py-4" *ngIf="secThree">
+    <div class="container">
+        <div class="row">
+            <h1 class="text-center">{{secThree[0].auditmain_sec_three.section_title}}</h1>
+            <div class="discover">
+                <div class="slick-prev3" (click)="goToPrevSlide()">
+                    <span><img src="assets/images/icons/Vector 60.svg" alt="left"></span>
+                </div>
+                <div class="slick-next3" (click)="goToNextSlide()">
+                    <span><img src="assets/images/icons/Vector 61.svg" alt="right"></span>
+                </div>
+                <ngx-slick-carousel class="carousel2 pt-3" #slickModal="slick-carousel" [config]="slideconfig">
+                    <div ngxSlickItem class="item"  *ngFor="let item of secThree[0].auditmain_sec_three.auditmain_sec_three_list">
+                        <div (click)="onSubMenuClick(item.url)">
+                            <img  class="main-img img-fluid" [src]=" item.img" alt="">
+                            <div class="overlay"></div>
+                            <div class="text">
+                                <h5><a class="text-white text-decoration-none" >{{item.list_text}}</a></h5>
+                            </div>
+                        </div>
+                    </div>
+                </ngx-slick-carousel>
+            </div>
+        </div>
+    </div>
+</div>
+
+

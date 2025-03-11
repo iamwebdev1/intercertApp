@@ -1,0 +1,15 @@
+<div class="component-wrapper">
+    <app-banner *ngIf="filterprofessionalSubservice" [banner]="filterprofessionalSubservice"></app-banner>
+    <app-pro-information-security *ngIf="filterprofessionalSubservice"
+        [secOne]="filterprofessionalSubservice.prf_trn_sec_one"></app-pro-information-security>
+    <!-- <app-pro-benfits  *ngIf="filterprofessionalSubservice" [secTwo]="filterprofessionalSubservice.prf_trn_sec_two"></app-pro-benfits> -->
+    <!-- <app-pro-who-can-attend *ngIf="filterprofessionalSubservice" [secThree]="filterprofessionalSubservice.prf_trn_sec_three"></app-pro-who-can-attend> -->
+    <!-- <app-pro-prerequisties *ngIf="filterprofessionalSubservice"
+        [secFour]="filterprofessionalSubservice.prf_trn_sec_four"></app-pro-prerequisties> -->
+    <app-pro-training-offered *ngIf="filterprofessionalSubservice"
+        [secFive]="filterprofessionalSubservice.prf_trn_sec_five"></app-pro-training-offered>
+    <!-- <app-pro-download-brochure *ngIf="filterprofessionalSubservice"
+        [secSix]="filterprofessionalSubservice.prf_trn_sec_six"></app-pro-download-brochure> -->
+    <!-- <app-pro-offerings *ngIf="filterprofessionalSubservice && professionalId"
+        [secSeven]="filterprofessionalSubservice.prf_trn_sec_seven" [subServiceId]="professionalId"></app-pro-offerings> -->
+</div>

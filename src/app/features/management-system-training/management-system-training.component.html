@@ -1,0 +1,10 @@
+<div class="component-wrapper">
+    <app-banner *ngIf="managementData" [banner]="managementData"></app-banner>
+    <app-mst-list *ngIf="managementData" [secOne]="managementData[0].mstmain_sec_one"></app-mst-list>
+    <app-training-img *ngIf="managementData" [secTwo]="managementData[0].mstmain_sec_two"></app-training-img>
+    <app-benfits-mst *ngIf="managementData" [secThree]="managementData[0].mstmain_sec_three"></app-benfits-mst>
+    <app-training-modes *ngIf="managementData" [secFour]="managementData[0].mstmain_sec_four"></app-training-modes>
+    <app-training-standards></app-training-standards>
+    <!-- <app-benfits-pci *ngIf="managementData" [secSix]="managementData[0].mstmain_sec_six"></app-benfits-pci> -->
+    <app-other-services *ngIf="managementData" [secSeven]="managementData[0].mstmain_sec_seven"></app-other-services>
+</div>

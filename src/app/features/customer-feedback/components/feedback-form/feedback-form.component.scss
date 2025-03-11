@@ -1,0 +1,78 @@
+.main {
+    background-image: url("^/assets/images/bg-img/about-bg1.png");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: top right;
+    background-color: rgba(231, 229, 229, 1);
+}
+
+h1 {
+    font-family: 'poppins' !important;
+    color: var(--ic-primary-font-color);
+    font-size: 34px;
+}
+
+
+.formContainer {
+    background-color: var(--ic-primary-font-color);
+    border-radius: 30px;
+    padding: 60px;
+
+    label {
+        color: #fff;
+    }
+
+    input {
+        background-color: #E7E5E5;
+        height: 50px;
+    }
+
+    select {
+        background-color: #E7E5E5;
+        height: 50px;
+    }
+
+    textarea {
+        background-color: #E7E5E5;
+        resize: none;
+    }
+
+    .feedback-image {
+        height: 300px;
+
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+    }
+}
+.button:hover {
+    font-weight: 600;
+    background: linear-gradient(to right, #11C7D3 0%, #23CBD6 68%, #FFFFFF 100%);
+}
+
+@media (max-width: 767px){
+    .buttons {
+        flex-direction: column;
+    }
+
+    .formContainer{
+        padding: 30px;
+    }
+}
+
+.form-error {
+    color: red
+}
+
+.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+
+
+

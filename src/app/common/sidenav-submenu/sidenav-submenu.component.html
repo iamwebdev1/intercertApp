@@ -1,0 +1,41 @@
+<section>
+    <mat-accordion class="example-headers-align">
+        <ng-container *ngFor="let item of navCategoryData; let i = index">
+            <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                    <mat-panel-title (click)="onMouseEnter(item.id, i)">
+                        <a (click)="onSubMenuClick(item.url)">
+                            {{ item.title_text }}
+                        </a>
+                    </mat-panel-title>
+                </mat-expansion-panel-header>
+
+                <ng-container *ngIf="item.title_text === 'Training'">
+                    <div class="service_body" >
+                      <div class="product_name">
+                        <div class="data">
+                          <a (click)="onSubMenuClick('services/training/management-system-training')">
+                            Management System Training
+                          </a>
+                        </div>
+                        <div class="subsubnav data">
+                          <a (click)="onSubMenuClick('services/training/professional-training')">
+                            Professional Training
+                          </a>
+                        </div>
+                       
+                      </div>
+                    </div>
+                  </ng-container>
+
+                <div class="service_body" *ngIf="item.title_text !== 'Training'" >
+                    <div *ngFor="let data of filteredData; let i = index" class="product_name">
+                        <div class="maintitle">
+                            <a (click)="onClickHoveredData(data, i)">{{ data.title_text }}</a>
+                        </div>
+                    </div>
+                </div>
+            </mat-expansion-panel>
+        </ng-container>
+    </mat-accordion>
+</section>

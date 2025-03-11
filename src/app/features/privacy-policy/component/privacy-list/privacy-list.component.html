@@ -1,0 +1,20 @@
+<div class="main-container py-5" *ngIf="policy">
+    <div class="container">
+        <div class="row">
+            <p>{{secOne.desc}}</p>
+            <div class="content">
+                <div class="policy" *ngFor="let item of secTwo.prpolicy_sec_two_list">
+
+                    <h5>{{item.list_title}}</h5>
+                    <p>{{item.list_text}}</p>
+                    <ul>
+                        <li class="d-flex align-items-start" *ngFor="let data of item.subList">
+                            <img class="me-3 mt-2" src="assets/images/icons/right.svg" alt="checkmark">
+                            {{data.sublist_title}}
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

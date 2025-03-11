@@ -1,0 +1,16 @@
+<div class="main-container pb-5" *ngIf="secTwo">
+    <div class="container">
+        <div class="row details">
+            <div *ngFor="let data of secTwo.grcmain_sec_two_list" class="col-sm-12 col-md-4 solution-card">
+                <div class="card">
+                    <div class="card-header py-3">
+                        <h3>{{ data.list_title }}</h3>
+                    </div>
+                    <div class="card-body py-4">
+                        <p>{{ data.list_text }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

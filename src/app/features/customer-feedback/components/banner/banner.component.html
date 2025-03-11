@@ -1,0 +1,15 @@
+<div class="main" *ngIf="data" [ngStyle]="{'background-image': 'url('+ data[0].img + ')'}">
+    <div class="row" >
+        <div class="overlay"></div>
+        <div class="breadcrumbs">
+            <ul>
+                <li class="px-1"><a href="/home">Home &nbsp;/</a></li>
+                <li class="px-1"><a>{{data[0].title_text}} &nbsp;/</a></li>
+                <li class="px-1">{{data[0].name}}</li>
+            </ul>
+        </div>
+        <div class="content py-5">
+            <h1>{{data[0].title_text}}</h1>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,12 @@
+<div class="component-wrapper">
+    <app-banner *ngIf="filterSubservice" [banner]="filterSubservice"></app-banner>
+    <app-firewall-security *ngIf="filterSubservice" [about]="filterSubservice.stc_sec_one"></app-firewall-security>
+    <app-vapt *ngIf="filterSubservice" [vapt]="filterSubservice.stc_sec_two"></app-vapt> 
+    <app-testing *ngIf="filterSubservice" [testing]="filterSubservice.stc_sec_three"></app-testing>
+    <app-essential *ngIf="filterSubservice" [essential]="filterSubservice.stc_sec_four"></app-essential>
+    <app-approach *ngIf="filterSubservice" [approach]="filterSubservice.stc_sec_five"></app-approach>
+    <app-assessment-methods *ngIf="filterSubservice" [methods]="filterSubservice.stc_sec_six"></app-assessment-methods>
+    <app-training-types *ngIf="filterSubservice"  [types]="filterSubservice.stc_sec_seven"></app-training-types>
+    <app-benefits *ngIf="filterSubservice"  [benefits]="filterSubservice.stc_sec_nine"></app-benefits>
+    <app-offerings *ngIf="filterSubservice" [offer]="filterSubservice.stc_sec_eight" [subServiceId]="securityId"></app-offerings> 
+</div>

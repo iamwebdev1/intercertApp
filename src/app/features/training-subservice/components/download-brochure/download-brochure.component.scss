@@ -1,0 +1,19 @@
+.button:hover {
+    font-weight: 600;
+    background: linear-gradient(to right, #11C7D3 0%, #23CBD6 68%, #FFFFFF 100%);
+}
+
+.main-container{
+    background-color: var( --ic-primary-font-color);
+}
+
+h1 {
+    font-family: 'poppins' !important;
+    color: var(--ic-secondary-font-color);
+    font-size: 34px;
+}
+
+p{
+    color: var(--ic-accent-font-color1);
+    font-size: 18px !important;
+}

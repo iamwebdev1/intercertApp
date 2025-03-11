@@ -1,0 +1,8 @@
+<div class="component-wrapper">
+    <app-banner *ngIf="professionalData" [banner]="professionalData"></app-banner>
+    <app-accelerate-growth *ngIf="professionalData" [secOne]="professionalData[0].ptrnmain_sec_one"></app-accelerate-growth>
+    <app-benefits *ngIf="professionalData" [secTwo]="professionalData[0].ptrnmain_sec_two"></app-benefits>
+    <app-delivery-modes *ngIf="professionalData" [secThree]="professionalData[0].ptrnmain_sec_three"></app-delivery-modes>
+    <app-training-standards></app-training-standards>
+    <app-offerings *ngIf="professionalData" [secFour]="professionalData[0].ptrnmain_sec_four"></app-offerings>
+</div>

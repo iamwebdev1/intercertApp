@@ -1,0 +1,118 @@
+// @keyframes slide {
+//   from {
+//     transform: translateX(0%);
+//   }
+//   to {
+//     transform: translateX(-100%);
+//   }
+// }
+
+// @keyframes reverseslide {
+//   from {
+//     transform: translateX(-100%);
+//   }
+//   to {
+//     transform: translateX(0%);
+//   }
+// }
+
+// .logos, .logoss {
+//   overflow: hidden;
+//   padding: 0px 0;
+//   background: rgba(231, 229, 229, 1);
+//   white-space: nowrap;
+//   position: relative;
+// }
+
+// .logos:before, .logos:after, .logoss:before, .logoss:after {
+//   position: absolute;
+//   top: 0;
+//   width: 250px;
+//   height: 100%;
+//   content: "";
+//   z-index: 2;
+// }
+
+// .logos:before {
+//   left: 0;
+//   background: linear-gradient(to left, rgba(255, 255, 255, 0), white);
+// }
+
+// .logoss:before {
+//   left: 0;
+//   background: linear-gradient(to left, rgba(255, 255, 255, 0), white);
+// }
+
+// .logos:after {
+//   right: 0;
+//   background: linear-gradient(to right, rgba(255, 255, 255, 0), white);
+// }
+
+// .logoss:after {
+//   right: 0;
+//   background: linear-gradient(to right, rgba(255, 255, 255, 0), white);
+// }
+
+// .logos-slide {
+//   display: inline-block;
+//   animation: 4s slide infinite linear;
+// }
+
+// .logoss-slide {
+//   display: inline-block;
+//   animation: 4s reverseslide infinite linear;
+// }
+
+// .logos-slide img, .logoss-slide img {
+//   height: 100px;
+//   margin: 5px 40px;
+// }
+
+
+
+.scroll-container {
+  overflow: hidden;
+  width: 100%; 
+  background-color: #E7E5E5;
+}
+
+.image-wrapper {
+  display: flex;
+  gap: 20px; 
+  width: max-content;
+  animation: scroll-left 20s linear infinite;
+}
+
+.image-wrapper img {
+  width: auto; 
+  height: 100px !important;
+}
+
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%); 
+  }
+}
+
+.reverse-scroll .image-wrapper {
+  animation: scroll-right 20s linear infinite; 
+}
+
+
+@keyframes scroll-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0); 
+  }
+}
+
+
+ img {
+  height: auto !important;
+  margin: 5px 20px;
+}

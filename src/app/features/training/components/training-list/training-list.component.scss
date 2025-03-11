@@ -1,0 +1,59 @@
+.main-container {
+    background-image: url("^/assets/images/bg-img/about-bg1.png");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: top right;
+    background-color: rgba(231, 229, 229, 1);
+}
+
+h1 {
+    color: var(--ic-primary-font-color);
+    font-size: 34px;
+    font-weight: 600;
+}
+
+
+p {
+    color: var(--ic-accent-font-color2);
+    font-size: 18px !important;
+}
+
+.border-right:nth-child(1) {
+    border-right: 3px solid var(--ic-tertiary-font-color);
+}
+
+h4{
+    color: var(--ic-primary-font-color);
+    font-size: 24px;
+}
+
+h3{
+    color: var(--ic-tertiary-font-color);
+    font-size: 24px;
+}
+
+.hoveringEffect:hover h3{
+    color: var(--ic-primary-font-color);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+@media (max-width: 767px){
+    .border-right:nth-child(1) {
+        border-right: none;
+    }
+}
+
+.onhover:hover{
+    color: var(--ic-primary-font-color);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+@media (min-width: 1199px) and (max-width: 1920px){
+    .onhover{
+        margin-left: 30px;
+    }
+}

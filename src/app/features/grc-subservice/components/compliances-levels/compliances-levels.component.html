@@ -1,0 +1,17 @@
+<div class="main-container py-4" *ngIf="secThree">
+    <div class="container">
+        <div class="row">
+            <div>
+                <h5>{{secThree.section_title}}</h5>
+            </div>
+            <div class="levels mt-3">
+                <div class="cards" *ngFor="let item of secThree.grc_sec_three_list">
+                    <div class="content">
+                        <h4 class="mb-0 p-3 text-center"><strong>{{item.title}}</strong></h4>
+                        <p>{{item.desc}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

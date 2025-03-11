@@ -1,0 +1,10 @@
+<div class="main-container" *ngIf="testing">
+    <div class="container">
+        <div class="row">
+            <div class="content" *ngFor="let item of testing.stc_sec_three_list">
+                <h4>{{item.list_text}}</h4>
+                <p>{{item.desc}}</p>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,15 @@
+<div class="main-container pt-4" *ngIf="filterdData">
+    <div class="container">
+        <div class="row">
+            <div class="mt-3">
+                <h1 class="pb-3">Our Audit and Assessment Standards</h1>
+                <div class="content">
+                    <div class="text d-flex align-items-start pe-2" *ngFor="let item of filterdData">
+                        <img class="me-2 mt-2" src="assets/images/icons/right.svg" alt="checkmark">
+                        <p class="lists" (click)="onClickData(item.url_string)">{{item.title_text}} - {{item.subtext}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,19 @@
+<div class="main-container py-5" *ngIf="guidance">
+    <div class="container">
+        <div class="row">
+            <div>
+                <h1>{{guidance.section_title}}</h1>
+            </div>
+            <div class="text pt-4">
+                <div class="content" *ngFor="let item of guidance.grc_sec_six_category">
+                    <img class="img-fluid main-img" [src]=" item.img" alt="">
+                    <h5 class="pt-4">{{item.title}}</h5>
+                    <div class="d-flex align-items-start" *ngFor="let data of item.grc_sec_six_list">
+                        <img class="me-2" src="assets/images/icons/right.svg" alt="checkmark">
+                        <p class="mb-2">{{data.title}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

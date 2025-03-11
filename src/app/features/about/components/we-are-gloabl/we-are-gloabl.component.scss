@@ -1,0 +1,19 @@
+h1 {
+    font-family: 'poppins' !important;
+    color: var(--ic-primary-font-color);
+    font-size: 34px;
+}
+
+.main-container {
+    background-color: rgba(231, 229, 229, 1);
+}
+
+.global {
+    background-image: url("^assets/images/about/about-bg3.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+img.global-img {
+    padding: 60px 30px;
+}

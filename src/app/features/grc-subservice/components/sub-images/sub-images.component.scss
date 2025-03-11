@@ -1,0 +1,25 @@
+.main-container{
+    background-color: var(--ic-primary-font-color);
+}
+.container{
+    // background-color: var(--ic-accent-font-color1);
+}
+.content{
+    padding: 3% 0%;
+
+}
+img.image{
+    height: auto;
+    border-radius: 50px;
+}
+
+@media (max-width: 767px) {
+    .content {
+        padding: 4%;
+    }
+
+    img.image{
+        height: auto;
+        border-radius: 6px;
+    }
+}

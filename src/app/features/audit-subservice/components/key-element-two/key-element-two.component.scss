@@ -1,0 +1,42 @@
+.main-container {
+    background-color: rgba(231, 229, 229, 1);
+}
+
+h4 {
+    color: var(--ic-primary-font-color);
+    font-weight: 600;
+    font-size: 24px;
+}
+
+h5 {
+    color: var(--ic-tertiary-font-color);
+    font-weight: 600;
+    font-size: 24px !important;
+}
+
+.content {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.text {
+    flex: 45%;
+}
+
+p.sub {
+    background-color: var(--ic-primary-font-color);
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+p{
+    font-size: 18px !important;
+}
+
+
+@media(max-width: 767px){
+    .text {
+        flex: 100%;
+    }
+}

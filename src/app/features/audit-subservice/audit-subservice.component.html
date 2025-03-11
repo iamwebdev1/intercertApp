@@ -1,0 +1,10 @@
+<div class="component-wrapper">
+    <app-banner *ngIf="filterAuditSubservice" [banner]="filterAuditSubservice"></app-banner>
+    <app-quality-managment *ngIf="filterAuditSubservice" [secOne]="filterAuditSubservice.audit_sec_one"></app-quality-managment>
+    <app-principles *ngIf="filterAuditSubservice" [secTwo]="filterAuditSubservice.audit_sec_two"></app-principles>
+    <app-key-element-one *ngIf="filterAuditSubservice" [secThree]="filterAuditSubservice.audit_sec_three"></app-key-element-one>
+    <app-key-element-two *ngIf="filterAuditSubservice" [secFour]="filterAuditSubservice.audit_sec_four"></app-key-element-two>
+    <app-key-element-three *ngIf="filterAuditSubservice" [secFive]="filterAuditSubservice.audit_sec_five"></app-key-element-three>
+    <app-benfits *ngIf="filterAuditSubservice" [secSix]="filterAuditSubservice.audit_sec_six"></app-benfits>
+    <app-offerings  *ngIf="filterAuditSubservice && subId" [secSeven]="filterAuditSubservice.audit_sec_seven"  [auditmainId]="subId"></app-offerings>
+</div>

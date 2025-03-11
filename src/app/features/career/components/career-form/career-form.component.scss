@@ -1,0 +1,159 @@
+.main {
+    position: relative;
+    background-image: url("^assets/images/privacy-policy/privacy-policy-banner.png");
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+    color: white;
+}
+
+h1 {
+    color: var(--ic-secondary-font-color);
+    font-family: 'poppins' !important;
+    font-size: 56px;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(9, 28, 105, 0.5);
+    z-index: 1;
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+}
+
+.breadcrumbs {
+    z-index: 2;
+
+    ul {
+        display: flex;
+
+    }
+
+    li {
+        list-style: none;
+        color: var(--ic-tertiary-font-color);
+        font-size: 19px;
+    }
+
+    a {
+        color: var(--ic-accent-font-color1);
+        text-decoration: none;
+    }
+
+}
+
+
+.main-container1 {
+    background-color: rgba(231, 229, 229, 1);
+}
+
+.form-container {
+    background-image: url("^/assets/images/banners/Union.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 70%;
+}
+
+input {
+    background: transparent;
+    border: 1px solid var(--ic-accent-font-color2);
+    padding: 12px 20px;
+    border-radius: 8px;
+    background-color: #fff;
+    outline: none;
+    width: 100%;
+}
+
+label {
+    font-size: 19px;
+    margin-bottom: 5px;
+}
+
+.sendButton {
+    display: flex;
+    justify-content: flex-end;
+}
+
+select {
+    width: 100%;
+    border: 1px solid var(--ic-accent-font-color2);
+    padding: 12px 20px;
+    border-radius: 8px;
+    background-color: #fff;
+    resize: none;
+    outline: none;
+}
+
+.upload-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.upload-label {
+    background-color: transparent;
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+::placeholder {
+    color: rgba(0, 0, 0, 0.25);
+}
+
+button {
+    font-size: 18px;
+    width: 120px;
+}
+
+input [type=file] {
+    color: red !important;
+}
+
+.main-container-career {
+    padding-top: 10%;
+    background: linear-gradient(rgba(63, 170, 213, 1) 4%, rgba(106, 228, 231, 0.726) 63%);
+    overflow: hidden;
+}
+
+.contents {
+    background-image: url("^/assets/images/banners/Subtract (4).png");
+    background-repeat: no-repeat;
+    background-position: left;
+    background-size: contain;
+}
+
+h2 {
+    font-size: 32px;
+    font-weight: 600;
+}
+
+p {
+    font-size: 18px;
+}
+
+img {
+    width: 85%;
+    transition: transform .3s ease;
+}
+
+.error-message {
+    color: red; 
+    font-size: 12px; 
+    margin-top: 5px;
+    font-weight: bold; 
+  }
+
+  .button:hover {
+    font-weight: 600;
+    background: linear-gradient(to right, #11C7D3 0%, #23CBD6 68%, #FFFFFF 100%);
+}

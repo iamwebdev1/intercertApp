@@ -1,0 +1,30 @@
+<div class="main-container pt-5 pb-3" *ngIf="about || image">
+    <div class="container">
+        <div class="row" *ngIf="about">
+            <h1>{{about.section_title}}</h1>
+            <p>{{about.desc}}</p>
+        </div>
+        <div class="row" *ngIf="image">
+            <div class="content">
+                <h4>{{image.section_title}}</h4>
+                <div class="image-container">
+                    <div *ngFor="let data of listOne" class="image-item">
+                        <div class="image-wrapperone" (click)="onClickDataOneDownload(data.id)">
+                            <img class="img-fluid" [src]=" data.img" alt="">
+                            <a class="download-btn">Download</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="image-containerTwo pt-2">
+                    <div *ngFor="let data of listTwo" class="image-item">
+                       <div class="image-wrappertwo" (click)="onClickDataTwoDownload(data.id)">
+                            <img class="img-fluid" [src]=" data.img" alt="">
+                            <a class="download-btn">Download</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

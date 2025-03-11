@@ -1,0 +1,106 @@
+<div class="main-container web">
+    <div class="container py-5">
+        <div class="row">
+            <div class="heading text-center">
+                <h1>Our Approach</h1>
+            </div>
+            <div class="body-container pb-3">
+                <div class="arrow">
+                    <div [@rotatedState]="state" class="rotating-bg"></div>
+                </div>
+                <div class="content">
+                    <div class="approach-content" *ngIf="approch1">
+                        <div class="text text-center">
+                            <img class="number-img" [src]=" approch1.image_no" alt="">
+                            <p class="text-white mb-0">{{approch1.title}}</p>
+                            <img class="img-fluid main-img" [src]=" approch1.image" alt=""
+                                data-toggle="tooltip" (mouseover)="onMouseOver(approch1.id)"
+                                (mouseout)="onMouseOut(approch1.id)" data-placement="top auto right">
+                            <div *ngIf="One">
+                                <div class="tooltip-div1">
+                                    <p>{{approch1.tooltip}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="approach-content" *ngIf="approch2">
+                        <div class="text text-center">
+                            <img class="number-img" [src]=" approch2.image_no" alt="">
+                            <p class="text-white mb-0">{{approch2.title}}</p>
+                            <img class="img-fluid main-img"  [src]=" approch2.image" alt=""
+                                data-toggle="tooltip" (mouseover)="onMouseOver(approch2.id)"
+                                (mouseout)="onMouseOut(approch2.id)" data-placement="top auto right">
+                            <div *ngIf="Two">
+                                <div class="tooltip-left1">
+                                    <p>{{approch2.tooltip}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="approach-content" *ngIf="approch4">
+                        <div class="text text-center">
+                            <img class="number-img" [src]=" approch4.image_no" alt="">
+                            <p class="text-white mb-0">{{approch4.title}}</p>
+                            <img class="img-fluid main-img" [src]=" approch4.image" alt=""
+                                data-toggle="tooltip" (mouseover)="onMouseOver(approch4.id)"
+                                (mouseout)="onMouseOut(approch4.id)" data-placement="top auto right">
+                            <div *ngIf="Four">
+                                <div class="tooltip-div2">
+                                    <p>{{approch4.tooltip}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="approach-content" *ngIf="approch3">
+                        <div class="text text-center">
+                            <img class="number-img" [src]=" approch3.image_no" alt="">
+                            <p class="text-white mb-0">{{approch3.title}}</p>
+                            <img class="img-fluid main-img" [src]=" approch3.image" alt=""
+                                data-toggle="tooltip" (mouseover)="onMouseOver(approch3.id)"
+                                (mouseout)="onMouseOut(approch3.id)" data-placement="top auto right">
+                            <div *ngIf="Three">
+                                <div class="tooltip-left2">
+                                    <p>{{approch3.tooltip}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+<div class="main-container mobile">
+    <div class="container py-5">
+        <div class="row">
+            <div class="heading text-center">
+                <h1>Our Approach</h1>
+            </div>
+            <div class="body-container pb-3">
+                <div class="content">
+                    <div class="approach-content" *ngFor="let data of approach">
+                        <div class="text text-center">
+                            <img class="number-img" [src]=" data.image_no" alt="">
+                            <p class="text-white mb-0">{{data.title}}</p>
+                            <img class="img-fluid main-img" [src]=" data.image" alt=""
+                                 data-placement="top auto right">
+                            <div class="text-container">
+                                <p>{{data.tooltip}}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

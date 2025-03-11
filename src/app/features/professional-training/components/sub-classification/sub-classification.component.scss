@@ -1,0 +1,134 @@
+.main-container {
+    background-color: rgba(231, 229, 229, 1);
+}
+
+h1 {
+    font-family: 'poppins' !important;
+    color: var(--ic-primary-font-color);
+    font-size: 34px;
+}
+
+h5 {
+    color: var(--ic-tertiary-font-color);
+    font-weight: 600;
+}
+
+
+.levels {
+    display: flex;
+}
+
+.cards {
+    margin: 0 10px;
+    flex: 20%;
+}
+
+.content {
+    background-color: var(--ic-accent-font-color1);
+    border-radius: 18px;
+    box-shadow: 0px 2px 5px #b8b6b6;
+
+    p {
+        padding: 8px 12px;
+        min-height: 190px;
+        height: auto;
+    }
+}
+
+h4 {
+    background-color: var(--ic-primary-font-color);
+    color: var(--ic-secondary-font-color);
+    border-radius: 18px 18px 0 0;
+}
+
+.levels .cards:nth-child(1) {
+    margin-top: 0;
+}
+
+.levels .cards:nth-child(2) {
+    margin-top: 5%;
+}
+
+.levels .cards:nth-child(3) {
+    margin-top: 10%;
+}
+
+.levels .cards:nth-child(4) {
+    margin-top: 15%;
+}
+
+.levels .cards:nth-child(5) {
+    margin-top: 20%;
+}
+
+h3 {
+    color: var(--ic-tertiary-font-color);
+    font-weight: 600;
+    font-size: 24px;
+}
+
+
+@media(max-width: 767px){
+    .levels {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .content {
+    
+        p {
+            padding: 8px 12px;
+            min-height: auto;
+            height: auto;
+        }
+    }
+
+    .levels .cards:nth-child(1) {
+        margin-top: 0;
+    }
+    
+    .levels .cards:nth-child(2) {
+        margin-top: 0%;
+    }
+    
+    .levels .cards:nth-child(3) {
+        margin-top: 0%;
+    }
+    
+    .levels .cards:nth-child(4) {
+        margin-top: 0%;
+    }
+    
+    .levels .cards:nth-child(5) {
+        margin-top: 0%;
+    }
+    
+}
+
+@media(max-width: 767px) {
+    .levels {
+        display: block;
+    }
+
+    .content p {
+        min-height: auto;
+        padding: 15px;
+    }
+
+    .levels .cards:nth-child(2),
+    .levels .cards:nth-child(3),
+    .levels .cards:nth-child(4),
+    .levels .cards:nth-child(5) {
+        margin-top: 0;
+    }
+
+}
+
+@media (min-width: 767px) and (max-width: 991px) {
+    .cards {
+        margin: 0 6px;
+    }
+    .content p{
+        padding: 12px 8px;
+    }
+}

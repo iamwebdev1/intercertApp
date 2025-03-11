@@ -1,0 +1,18 @@
+<div class="main-container py-5" *ngIf="secOne">
+    <div class="container">
+        <div class="row">
+            <div>
+                <h1>{{secOne.section_title}}</h1>
+                <p>{{secOne.desc}}</p>
+            </div>
+            <div class="levels mt-3">
+                <div class="cards" *ngFor="let item of secOne.mstmain_sec_one_list">
+                    <div class="content">
+                        <h4 class="mb-0 p-3 text-center"><strong>{{item.list_title}}</strong></h4>
+                        <p class="p-4">{{item.list_text}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

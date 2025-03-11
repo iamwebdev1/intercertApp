@@ -1,0 +1,47 @@
+<div class="main-container py-5" *ngIf="client">
+    <div class="container">
+        <div class="row">
+            <h1>Suspended Clients</h1>
+            <div class="client-container">
+                <div class="clients mt-4">
+                    <div class="text">
+                        <div class="text-center">
+                            <img src="assets/images/resources/cert-no.svg" alt="certification-number">
+                            <h5 class="pt-2">Certification Number</h5>
+                        </div>
+                        <div class="text-center">
+                            <img src="assets/images/resources/comp-name.svg" alt="company-name">
+                            <h5 class="pt-2">Company Name</h5>
+                        </div>
+                        <div class="text-center">
+                            <img src="assets/images/resources/scope.svg" alt="scope">
+                            <h5 class="pt-2">Scope</h5>
+                        </div>
+                        <div class="text-center">
+                            <img src="assets/images/resources/standard.svg" alt="standard">
+                            <h5 class="pt-2">Standard</h5>
+                        </div>
+                    </div>
+                    <hr>
+
+                    <div class="content" *ngFor="let data of client">
+                        <p class="number"><strong>{{data.certification_number}}</strong></p>
+                        <div class="line"><img class="arrow-img" src="assets/images/icons/arrow.svg" alt=""></div>
+                        <p>{{data.company_name}}</p>
+                        <div class="line"><img class="arrow-img" src="assets/images/icons/arrow.svg" alt=""></div>
+                        <p>{{data.scope}}</p>
+                        <div class="line"><img class="arrow-img" src="assets/images/icons/arrow.svg" alt=""></div>
+                        <p>{{data.standard}}</p>
+                    </div>
+
+                </div>
+            </div>
+            <div class="mob">
+                <div class="mob-container">
+                    <img class="suspended-img" [src]=" mobile[0].diagram" alt="">
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

@@ -1,0 +1,45 @@
+.main-container {
+    background-color: rgba(231, 229, 229, 1);
+}
+
+h2 {
+    font-family: 'poppins' !important;
+    color: var(--ic-tertiary-font-color) !important;
+    font-size: 28px !important;
+}
+
+h5 {
+    color: var(--ic-tertiary-font-color);
+    font-weight: 600;
+}
+
+.content {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.text {
+    flex: 45%;
+}
+
+p {
+    font-size: 17px;
+}
+
+.lists {
+    cursor: pointer;
+}
+
+.lists:hover {
+    color: var(--ic-primary-font-color);
+    font-weight: 600;
+}
+
+
+@media(max-width: 780px){
+    .text {
+        flex: 100%;
+    }
+}
+
+

@@ -1,0 +1,21 @@
+<div class="main-container py-5" *ngIf="secSix">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-7 col-xl-7 col-sm-12 col-md-7">
+                <div>
+                    <h1>{{secSix.section_title}}</h1>
+                </div>
+                <!-- <hr> -->
+                <div class="content text-white" *ngFor="let item of secSix.mstmain_sec_six_list">
+                    <div class="d-flex align-items-start">
+                        <img class="me-3 mt-2" src="assets/images/icons/right.svg" alt="checkmark">
+                        <p>{{item.list_text}}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5 col-xl-5 col-sm-12 col-md-5">
+                <img class="img-fluid" [src]=" secSix.img" alt="">
+            </div>
+        </div>
+    </div>
+</div>
