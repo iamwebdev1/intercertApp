@@ -1,11 +1,16 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { BlogComponent } from './blog.component';
+import { BlogInnerComponent } from './components/blog-inner/blog-inner.component';
 
 const routes: Routes = [
   {
     path: '',
     component: BlogComponent
+  },
+  {
+    path: ':url',
+    component: BlogInnerComponent
   }
 ];
 

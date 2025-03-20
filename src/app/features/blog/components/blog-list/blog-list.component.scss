@@ -46,14 +46,12 @@ h3 {
 
 }
 
-
 img.blog-img{
     width: 100%;
-    height: 300px;
+    max-height: 250px;
     border-radius: 20px;
+    min-height: 200px;
 }
-
-
 
 .selected-category {
     color:  var( --ic-primary-font-color);

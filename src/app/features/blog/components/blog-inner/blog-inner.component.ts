@@ -37,17 +37,17 @@ export class BlogInnerComponent {
     let url = this.blogUrl + '/' + id;
     this.http.get(url).subscribe(response => {
       this.blogData = response;
+      console.log(this.blogData)
       if (this.blogData) {
+        this.longData = this.sanitizer.bypassSecurityTrustHtml(this.blogData.long_description);
+        console.log(this.longData)
+       }
+      if (this.blogData?.blog_meta?.length > 0) {
         this.updateMetaTags(this.blogData.blog_meta);  
-      }
-      if (this.blogData && this.blogData.long_description) {
-       this.longData = this.sanitizer.bypassSecurityTrustHtml(this.blogData.long_description);
-       console.log(this.longData)
       }
       this.loader.hide();
     })
   }
-
 
 
   updateMetaTags(serviceData: any) {
