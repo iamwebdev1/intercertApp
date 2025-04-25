@@ -8,16 +8,14 @@ import { GlobalLocationComponent } from './components/global-location/global-loc
 import { ContactFormComponent } from './components/contact-form/contact-form.component';
 
 @NgModule({
-  declarations: [
-    ContactComponent,
-    GlobalLocationComponent // ✅ declare here
-  ],
-
+  declarations: [],
   imports: [
     CommonModule,
     ContactRoutingModule,
     SharedModule,
     ReactiveFormsModule,
+    ContactComponent,
+    GlobalLocationComponent,
     ContactFormComponent
   ]
 })
