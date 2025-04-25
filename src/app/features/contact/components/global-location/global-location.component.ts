@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { HttpService } from 'src/app/service/http.service';
 import { LoaderService } from 'src/app/service/loader.service';
@@ -6,7 +7,9 @@ import { LoaderService } from 'src/app/service/loader.service';
 @Component({
   selector: 'app-global-location',
   templateUrl: './global-location.component.html',
-  styleUrls: ['./global-location.component.scss']
+  styleUrls: ['./global-location.component.scss'],
+  standalone: true,
+  imports: [CommonModule]
 })
 export class GlobalLocationComponent {
   safeMapUrl: SafeResourceUrl | undefined;
