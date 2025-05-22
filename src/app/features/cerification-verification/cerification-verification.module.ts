@@ -5,7 +5,8 @@ import { CerificationVerificationRoutingModule } from './cerification-verificati
 import { CerificationVerificationComponent } from './cerification-verification.component';
 import { BannerComponent } from './components/banner/banner.component';
 import { VerificationFormComponent } from './components/verification-form/verification-form.component';
-
+import { SharedModule } from 'primeng/api';
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -15,7 +16,9 @@ import { VerificationFormComponent } from './components/verification-form/verifi
   ],
   imports: [
     CommonModule,
-    CerificationVerificationRoutingModule
+    CerificationVerificationRoutingModule,
+    SharedModule,
+    FormsModule
   ]
 })
 export class CerificationVerificationModule { }

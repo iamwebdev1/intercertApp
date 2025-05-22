@@ -18,6 +18,10 @@ export class ResourceSubnavComponent {
       path: 'resources/certification-verification'
     },
     {
+      name: 'Training Certification Verification',
+      path: 'resources/training-verification'
+    },
+    {
       name: 'Suspended Clients',
       path: 'resources/suspended-clients'
     },

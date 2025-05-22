@@ -170,6 +170,87 @@ app-header-subnav {
 //     margin-right: 140px;
 // }
 
+
+
+@media (max-width: 991px) {
+    .line {
+        display: none;
+    }
+
+    header {
+        // position: fixed;
+        top: 0px;
+        width: 100%;
+        z-index: 3;
+        // background: #3559E8;
+    }
+
+    .res {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 10px;
+    }
+
+    .logo {
+        display: block;
+    }
+
+    .mobile_logo {
+        height: 50px;
+        padding: 0px 5px;
+        position: relative;
+        top: 5px;
+    }
+
+    .menu {
+        display: block;
+        position: relative;
+        font-size: 28px;
+        left: -20px;
+    }
+
+    i {
+        color: #2946B5;
+    }
+
+    .second-nav {
+        display: none;
+    }
+
+    mat-form-field {
+        width: 100%;
+    }
+
+    .first-nav {
+        display: flex;
+        justify-content: flex-end;
+        margin: 0 auto;
+    }
+
+    .nav-links li {
+        padding: 0 !important
+    }
+
+    header {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 3;
+        background: #FFF;
+        height: 70px;
+        padding-top: 5px;
+    }
+}
+
+@media (min-width: 991px) and (max-width: 1199px) {
+    .nav-links li {
+        padding: 0.8em 0.1em !important;
+        font-size: 12px !important;
+    }
+
+}
+
 ::ng-deep input.p-element.p-autocomplete-input.p-inputtext.p-component {
     width: 320px;
     height: 37px;

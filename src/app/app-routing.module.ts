@@ -37,6 +37,10 @@ const routes: Routes = [
     loadChildren: () => import('./features/cerification-verification/cerification-verification.module').then(m => m.CerificationVerificationModule)
   },
   {
+    path: 'resources/training-verification',
+    loadChildren: () => import('./features/training-verfication/training-verfication.module').then(m => m.TrainingVerficationModule)
+  },
+  {
     path: 'resources/customer-feedback',
     loadChildren: () => import('./features/customer-feedback/customer-feedback.module').then(m => m.CustomerFeedbackModule)
   },

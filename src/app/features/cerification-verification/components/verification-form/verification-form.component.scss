@@ -84,3 +84,8 @@ p{
         padding: 40px 20px;
     }
 }
+@media (max-width: 991px){
+    .table{
+        width: 100% !important;
+    }
+}
