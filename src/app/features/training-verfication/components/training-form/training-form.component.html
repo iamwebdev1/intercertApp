@@ -28,28 +28,28 @@
 </form>
                 </div>
  <!-- Vertical Table -->
-<div *ngIf="trainingData && trainingData.length > 0" class="mt-4 innerformContainer">
+<div *ngIf="trainingData" class="mt-4 innerformContainer">
   <table class="table table-bordered w-50">
     <tbody>
       <tr>
         <th>Certificate No</th>
-        <td>{{ trainingData[0].certificate_no }}</td>
+        <td>{{ trainingData.certificate_no }}</td>
       </tr>
       <tr>
         <th>Name</th>
-        <td>{{ trainingData[0].tr_name }}</td>
+        <td>{{ trainingData.tr_name }}</td>
       </tr>
       <tr>
         <th>Qualification</th>
-        <td>{{ trainingData[0].tr_qualification }}</td>
+        <td>{{ trainingData.tr_qualification }}</td>
       </tr>
       <tr>
         <th>Date of Issue</th>
-        <td>{{ trainingData[0].date_issue }}</td>
+        <td>{{ trainingData.date_issue }}</td>
       </tr>
       <tr>
         <th>Status</th>
-        <td>{{ trainingData[0].status }}</td>
+        <td>{{ trainingData.status }}</td>
       </tr>
     </tbody>
   </table>

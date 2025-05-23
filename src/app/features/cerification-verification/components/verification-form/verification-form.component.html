@@ -28,37 +28,39 @@
 </form>
                 </div>
  <!-- Vertical Table -->
-<div *ngIf="trainingData && trainingData.length > 0" class="mt-4 innerformContainer">
+<!-- Show result if data exists -->
+<div *ngIf="trainingData" class="mt-4 innerformContainer">
   <table class="table table-bordered w-50">
     <tbody>
       <tr>
         <th>Certificate No</th>
-        <td>{{ trainingData[0].certificate_no }}</td>
+        <td>{{ trainingData.certificate_no }}</td>
       </tr>
       <tr>
         <th>Company Name</th>
-        <td>{{ trainingData[0].company_name }}</td>
+        <td>{{ trainingData.company_name }}</td>
       </tr>
       <tr>
         <th>Standard</th>
-        <td>{{ trainingData[0].standard }}</td>
+        <td>{{ trainingData.standard }}</td>
       </tr>
       <tr>
         <th>Date of Issue</th>
-        <td>{{ trainingData[0].date_issue }}</td>
+        <td>{{ trainingData.date_issue }}</td>
       </tr>
       <tr>
         <th>Status</th>
-        <td>{{ trainingData[0].status }}</td>
+        <td>{{ trainingData.status }}</td>
       </tr>
     </tbody>
   </table>
 </div>
 
-
-<div *ngIf="trainingData && trainingData.length === 0" class="mt-4 alert alert-warning">
+<!-- Show this only if API returns null (not found) -->
+<div *ngIf="trainingData === null" class="mt-4 alert alert-warning">
   No matching certificate found.
 </div>
+
                 <div class="subSection mt-5">
                     <p>*The search will show the status of certified client with associated standards and scope.</p>
                     <p>*Any discrepancies or missing details can be reported at info@intercert.com for verification and
