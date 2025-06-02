@@ -13,28 +13,25 @@ export class TrainingFormComponent {
   certificateNo: string = '';
 
   constructor(private http: HttpService, private httpClient: HttpClient) {}
-
-  onSubmit() {
-    if (!this.certificateNo) {
-      alert('Please enter a Registration Number');
-      return;
-    }
-    this.httpClient.get(`${this.url}/${this.certificateNo}`).subscribe(
-      (response: any) => {
-        this.trainingData = response;
-        console.log(this.trainingData)
-        if (this.trainingData.length === 0) {
-          console.log('No matching certificate found.');
-        } else {
-          console.log(this.trainingData);
-        }
-      },
-      (error) => {
-        console.error('API error:', error);
-        this.trainingData = [];
-      }
-    );
+onSubmit() {
+  if (!this.certificateNo) {
+    alert('Please enter a Registration Number');
+    return;
   }
+  this.httpClient.get(`${this.url}/${this.certificateNo}`).subscribe(
+    (response: any) => {
+      if (!response || (Array.isArray(response) && response.length === 0)) {
+        this.trainingData = null;  // no data found
+      } else {
+        this.trainingData = response;
+      }
+    },
+    (error) => {
+      console.error('API error:', error);
+      this.trainingData = null;  // error treated as no data found
+    }
+  );
+}
 }
 
 

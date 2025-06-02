@@ -1,3 +1,4 @@
+
 <div class="main-container py-5">
     <div class="container">
         <div class="row">
@@ -30,28 +31,41 @@
  <!-- Vertical Table -->
 <!-- Show result if data exists -->
 <div *ngIf="trainingData" class="mt-4 innerformContainer">
-  <table class="table table-bordered w-50">
+  <table class="table table-bordered w-100">
     <tbody>
+      <tr class="headers">
+        <th class="headersth">#</th>
+        <td class="headersth">Certificate Record</td>
+      </tr>
       <tr>
-        <th>Certificate No</th>
+        <th class="th-fixed-width">Certificate No</th>
         <td>{{ trainingData.certificate_no }}</td>
       </tr>
       <tr>
-        <th>Company Name</th>
+        <th class="th-fixed-width">Company Name</th>
         <td>{{ trainingData.company_name }}</td>
       </tr>
       <tr>
-        <th>Standard</th>
+        <th class="th-fixed-width">Standard</th>
         <td>{{ trainingData.standard }}</td>
       </tr>
+        <tr>
+        <th class="th-fixed-width">Scope</th>
+        <td>{{ trainingData.scope }}</td>
+      </tr>
       <tr>
-        <th>Date of Issue</th>
+        <th class="th-fixed-width">Date of Issue</th>
         <td>{{ trainingData.date_issue }}</td>
       </tr>
-      <tr>
-        <th>Status</th>
-        <td>{{ trainingData.status }}</td>
+         <tr>
+        <th class="th-fixed-width">Date of Valid</th>
+        <td>{{ trainingData.date_valid }}</td>
       </tr>
+    <tr>
+  <th class="th-fixed-width">Status</th>
+  <td>{{ trainingData.status === 'Y' ? 'Valid' : 'Invalid' }}</td>
+</tr>
+
     </tbody>
   </table>
 </div>

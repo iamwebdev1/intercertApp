@@ -12,7 +12,7 @@ import { FormsModule } from '@angular/forms';
   declarations: [
     CerificationVerificationComponent,
     BannerComponent,
-    VerificationFormComponent
+    VerificationFormComponent,
   ],
   imports: [
     CommonModule,

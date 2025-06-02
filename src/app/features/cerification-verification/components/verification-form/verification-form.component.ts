@@ -9,10 +9,14 @@ import { HttpClient } from '@angular/common/http';
 })
 export class VerificationFormComponent {
  url = 'https://intercert-node-git-main-intercert2025s-projects.vercel.app/api/company-verification';
-  trainingData: any;
-  certificateNo: string = '';
+ 
+ 
 
-  constructor(private http: HttpService, private httpClient: HttpClient) {}
+//  https://intercert-node-git-main-intercert2025s-projects.vercel.app
+ 
+ trainingData: any;
+  certificateNo: string = '';
+  constructor(private http: HttpService, private httpClient: HttpClient, ) {}
 
 onSubmit() {
   if (!this.certificateNo) {
@@ -20,10 +24,14 @@ onSubmit() {
     return;
   }
 
+
   this.httpClient.get(`${this.url}/${this.certificateNo}`).subscribe(
     (response: any) => {
+       if (!response || (Array.isArray(response) && response.length === 0)) {
+      this.trainingData = null;
+    } else {
       this.trainingData = response;
-      console.log('trainingData:', this.trainingData);
+    }
     },
     (error) => {
       console.error('API error:', error);
