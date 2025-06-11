@@ -1,0 +1,31 @@
+<div class="iso-section pt-4 pb-1">
+  <div class="container px-0">
+    <h1 class="iso-heading pb-2">Accreditation-Based Certification Standards</h1>
+
+    <div class="iso-card-group">
+      <div
+        class="iso-card"
+        *ngFor="let section of data; let i = index"
+        [ngClass]="{ 'multi-col': i === 0 }"
+      >
+        <div class="card">
+          <div class="card-header">
+            {{ section.title }}
+          </div>
+          <div class="card-body">
+            <p *ngIf="section.desc" class="desc">{{ section.desc }}</p>
+            <div class="item" *ngFor="let item of section.accreditationsCertificate_list">
+              <img
+                src="assets/images/icons/o-checkmark.svg"
+                alt="checkmark"
+                class="icon"
+              />
+              <span class="item-title">{{ item.title }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,112 @@
+
+$blue-dark: #001e5b;
+$hover-blue: #e6efff;
+$bg-light: #f7f8fa;
+
+
+.iso-section {
+  background: rgb(231, 229, 229);
+  background: rgb(231, 229, 229);
+  width: 100vw;
+  margin-left: calc(-50vw + 50%);
+  margin-right: calc(-50vw + 50%);
+  padding: 2rem 1rem; //
+
+  .container {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+
+    @media (min-width: 768px) {
+      padding-left: 1rem !important;
+      padding-right: 1rem !important;
+    }
+  }
+
+  // .row {
+  //   margin-left: 0 !important;
+  //   margin-right: 0 !important;
+  // }
+}
+
+
+.main-container{
+  background-color: rgb(231, 229, 229);
+}
+
+/* Heading style */
+.iso-heading {
+  font-family: 'Poppins', sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+  color: $blue-dark;
+  margin: 0;                 // remove any unexpected top gap
+}
+
+/* ============  Masonry column wrapper  ============= */
+.iso-card-group {
+  /* 2 equal masonry columns on desktop */
+  column-count: 2;
+  column-gap: 2rem;
+
+  /* stack on small screens */
+  @media (max-width: 768px) { column-count: 1; }
+}
+
+/* ============  Each card  ============= */
+.iso-card {
+  break-inside: avoid;       /* never split card across columns */
+  margin-bottom: 2rem;       /* vertical gutter */
+
+  .card {
+    border: none;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 6px rgba(0,0,0,.08);
+    background: #fff;
+  }
+
+  .card-header {
+    background: $blue-dark;
+    color: #fff;
+    font-weight: 600;
+    text-align: center;
+    padding: .9rem 1rem;
+    font-size: 1rem;
+  }
+
+  .card-body {
+    padding: 1rem;
+  }
+
+  /* === single certification pill === */
+  .item {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    background: $bg-light;
+    border-radius: 6px;
+    padding: .45rem .65rem;
+    margin-bottom: .55rem;
+    transition: background-color .2s;
+
+    &:hover { background: $hover-blue; }
+
+    .icon   { width: 16px; height: 16px; flex-shrink: 0; }
+    .item-title { font-size: .92rem; font-weight: 500; }
+  }
+}
+
+/* ============  FIRST card only -> 2-column inner grid  ============= */
+.multi-col .card-body {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);   /* two equal columns */
+  gap: .7rem;
+
+  /* pills already spaced by grid gap */
+  .item { margin-bottom: 0; }
+
+  /* mobile: collapse back to single column */
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
