@@ -13,6 +13,7 @@ import { ImpartialityPolicyComponent } from './components/impartiality-policy/im
 import { ImplementationOfIpComponent } from './components/implementation-of-ip/implementation-of-ip.component';
 import { QualityPolicyComponent } from './components/quality-policy/quality-policy.component';
 import { OurValuesComponent } from './components/our-values/our-values.component';
+import { AccreditationListComponent } from './components/accreditation-list/accreditation-list.component';
 
 
 @NgModule({
@@ -27,7 +28,8 @@ import { OurValuesComponent } from './components/our-values/our-values.component
     ImpartialityPolicyComponent,
     ImplementationOfIpComponent,
     QualityPolicyComponent,
-    OurValuesComponent
+    OurValuesComponent,
+    AccreditationListComponent
   ],
   imports: [
     CommonModule,
