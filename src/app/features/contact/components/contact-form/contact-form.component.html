@@ -112,6 +112,7 @@
                         <span *ngIf="contact.values[0].toLowerCase().includes('info')">General: </span>
                         <span *ngIf="contact.values[0].toLowerCase().includes('sales')">Sales: </span>
                         <span *ngIf="contact.values[0].toLowerCase().includes('support')">Support: </span>
+                        <br>
                         <a [href]="'mailto:' + contact.values[0]">{{ contact.values[0] }}</a>
                       </p>
                     </ng-template>
