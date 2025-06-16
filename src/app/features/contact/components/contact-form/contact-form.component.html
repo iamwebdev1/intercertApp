@@ -109,9 +109,12 @@
                     <ng-template #emailTemplate>
                       <img class="img-fluid" src="assets/images/contact/mail.svg" alt="mail">
                       <p class="mb-0">
+                        <span class="mail-heading">
                         <span *ngIf="contact.values[0].toLowerCase().includes('info')">General: </span>
                         <span *ngIf="contact.values[0].toLowerCase().includes('sales')">Sales: </span>
                         <span *ngIf="contact.values[0].toLowerCase().includes('support')">Support: </span>
+                        </span>
+                        <br> 
                         <a [href]="'mailto:' + contact.values[0]">{{ contact.values[0] }}</a>
                       </p>
                     </ng-template>
