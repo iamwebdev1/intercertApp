@@ -15,5 +15,18 @@ h1 {
 }
 
 img.global-img {
-    padding: 60px 30px;
+  display: block;
+  width: 100vw;  // use the full viewport width
+  height: auto;
+  padding: 0 0; // remove side padding
+  margin: 0 auto;
+  max-width: 100%;  // prevent overflow
+}
+
+.global .container,
+.global .row {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
 }
