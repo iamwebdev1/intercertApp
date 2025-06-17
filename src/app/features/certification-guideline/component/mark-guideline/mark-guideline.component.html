@@ -10,20 +10,23 @@
                 <div class="image-container">
                     <div *ngFor="let data of listOne" class="image-item">
                         <div class="image-wrapperone" (click)="onClickDataOneDownload(data.id)">
+                        <div class="icon-box">
                             <img class="img-fluid" [src]=" data.img" alt="">
                             <a class="download-btn">Download</a>
+                        </div>
                         </div>
                     </div>
                 </div>
                 <div class="image-containerTwo pt-2">
-                    <div *ngFor="let data of listTwo" class="image-item">
-                       <div class="image-wrappertwo" (click)="onClickDataTwoDownload(data.id)">
-                            <img class="img-fluid" [src]=" data.img" alt="">
-                            <a class="download-btn">Download</a>
-                        </div>
+                <div *ngFor="let data of listTwo" class="image-itemtwo">
+                    <div class="icon-box">
+                    <div class="image-wrappertwo" (click)="onClickDataTwoDownload(data.id)">
+                    <img class="img-fluid" [src]=" data.img" alt="">
+                    <a class="download-btn">Download</a>
+                    </div>
                     </div>
                 </div>
-
+                </div>
             </div>
         </div>
     </div>
