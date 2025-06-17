@@ -1,183 +1,135 @@
 .main-container {
-    background-image: url("^/assets/images/bg-img/about-bg1.png");
-    background-repeat: no-repeat;
-    background-size: contain;
-    background-position: top right;
-    background-color: rgba(231, 229, 229, 1);
-    overflow-x: hidden;
+  background-color: rgba(231, 229, 229, 1);
+  background-image: url("^/assets/images/bg-img/about-bg1.png");
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: top right;
+  overflow-x: hidden;
 }
 
 h1 {
-    font-family: 'poppins' !important;
-    color: var(--ic-primary-font-color);
-    font-size: 34px;
+  font-family: 'Poppins' !important;
+  color: var(--ic-primary-font-color);
+  font-size: 34px;
 }
 
 h4 {
-    color: var(--ic-tertiary-font-color);
-    font-weight: 600;
-    font-size: 18px;
-    font-family: 'poppins' !important;
+  color: var(--ic-tertiary-font-color);
+  font-weight: 600;
+  font-size: 18px;
+  font-family: 'Poppins' !important;
 }
 
 p {
-    font-size: 18px;
+  font-size: 18px;
 }
 
-
-.image-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: nowrap;
-    cursor: pointer;
-
-    .image-item {
-        padding: 0 0;
-    }
-
-    .img-fluid {
-        height: auto !important;
-    }
-
-
-    .image-wrapperone {
-        position: relative;
-        display: inline-block;
-    }
-
-    .download-btn {
-        display: none;
-        position: absolute;
-        bottom: 10px;
-        left: 50%;
-        transform: translateX(-50%);
-        padding: 5px 10px;
-        background-color: rgba(0, 0, 0, 0.7);
-        color: white;
-        text-decoration: none;
-        border-radius: 4px;
-        font-size: 12px;
-    }
-
-    .image-wrapperone:hover .download-btn {
-        display: block;
-    }
-}
-
-
-
-
+/* Shared container styles */
+.image-container,
 .image-containerTwo {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: nowrap;
-    position: relative;
-    left: 15%;
-    cursor: pointer;
-
-
-    .image-itemtwo {
-        padding: 0 0;
-    }
-
-    .image-item:last-child {
-        visibility: hidden;
-    }
-
-    .img-fluid {
-        height: auto !important;
-    }
-
-
-    .image-wrappertwo {
-        position: relative;
-        display: inline-block;
-    }
-
-    .download-btn {
-        display: none;
-        position: absolute;
-        bottom: 10px;
-        left: 50%;
-        transform: translateX(-50%);
-        padding: 5px 10px;
-        background-color: rgba(0, 0, 0, 0.7);
-        color: white;
-        text-decoration: none;
-        border-radius: 4px;
-        font-size: 12px;
-    }
-
-    .image-wrappertwo:hover .download-btn {
-        display: block;
-    }
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 20px 10px; /* Row gap: 20px, Column gap: 10px */
+  padding: 0;
+  cursor: pointer;
+  align-items: flex-start;
+  margin-bottom: 0 !important;
 }
 
+/* Each image item box */
+.image-item,
+.image-itemtwo {
+  flex: 0 0 18%;
+  max-width: 18%;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 0 !important;
+}
 
+/* Box that holds the icon */
+.icon-box {
+  width: 140px;
+  height: 140px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
 
+/* Uniform image styling */
+.img-fluid {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto !important;
+}
 
+/* Wrapper for download button */
+.image-wrapperone,
+.image-wrappertwo {
+  position: relative;
+  display: inline-block;
+}
 
-@media (max-width: 767px){
-    .image-container, .image-containerTwo {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: nowrap; /* Keep it as it is for larger screens */
-    }
-    
-    /* Flex items */
-    .image-item {
-        padding: 0 0;
-        flex-basis: 100%; /* Full width initially */
-    }
-    
-    /* Responsive behavior for screens 767px and below */
-    @media (max-width: 767px) {
-        /* Ensure 3 images per row */
-        .image-container, .image-containerTwo {
-            flex-wrap: wrap; /* Allows wrapping to the next line */
-            justify-content: space-between; /* Align properly */
-        }
-    
-        .image-item {
-            flex: 1 1 calc(33.33% - 10px); /* 3 images per row */
-            max-width: calc(33.33% - 10px); /* Adjust max width */
-            margin-bottom: 10px;
-        }
-    
-        .image-wrapperone, .image-wrappertwo {
-            position: relative;
-            display: inline-block;
-        }
-    
-        .img-fluid {
-            width: 100%; /* Images take full width of their containers */
-            height: auto;
-        }
-    
-        .download-btn {
-            display: none;
-            position: absolute;
-            bottom: 10px;
-            left: 50%;
-            transform: translateX(-50%);
-            padding: 5px 10px;
-            background-color: rgba(0, 0, 0, 0.7);
-            color: white;
-            text-decoration: none;
-            border-radius: 4px;
-            font-size: 12px;
-        }
-    
-        .image-wrapperone:hover .download-btn,
-        .image-wrappertwo:hover .download-btn {
-            display: block;
-        }
-    }
+.download-btn {
+  display: none;
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 10px;
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  font-size: 12px;
+}
 
-    .image-containerTwo {
-        left: 0%;
-    }
+.image-wrapperone:hover .download-btn,
+.image-wrappertwo:hover .download-btn {
+  display: block;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .image-item,
+  .image-itemtwo {
+    flex: 0 0 30%;
+    max-width: 30%;
+  }
+
+  .icon-box {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+@media (max-width: 768px) {
+  .image-item,
+  .image-itemtwo {
+    flex: 0 0 45%;
+    max-width: 45%;
+  }
+
+  .icon-box {
+    width: 100px;
+    height: 100px;
+  }
+}
+
+@media (max-width: 480px) {
+  .image-item,
+  .image-itemtwo {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .icon-box {
+    width: 90px;
+    height: 90px;
+  }
 }
