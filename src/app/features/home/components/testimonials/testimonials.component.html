@@ -1,26 +1,37 @@
 <div class="main-container pb-4">
-    <div class="container ">
-        <div class="row">
-            <div class="col-xl-4 col-lg-4">
-                <h2>What Our Clients Say!</h2>
-                <img class="img-fluid" src="assets/images/home/Good team.png" alt="">
-            </div>
-            <div class="col-xl-8 col-lg-8">
-                <div class="content">
-                    <ngx-slick-carousel class="carousel2" #slickModal="slick-carousel" [config]="slideconfig">
-                        <div ngxSlickItem class="item d-flex align-items-center" *ngFor="let item of testimonialData">
-
-                            <img class="client-img" [src]=" item.image" alt="">
-                            <div class="ms-3">
-                                <h5>{{item.title}}</h5>
-                                <p class="company mb-1">{{item.company_name}}</p>
-                                <!-- <p>&rsquo;&rsquo;</p> -->
-                                <p>{{item.description}}</p>
-                            </div>
-                        </div>
-                    </ngx-slick-carousel>
+  <div class="container">
+    <div class="row">
+      <div class="col-xl-4 col-lg-4">
+        <h2>What Our Clients Say!</h2>
+        <img class="img-fluid" src="assets/images/home/Good team.png" alt="">
+      </div>
+      <div class="col-xl-8 col-lg-8">
+        <div class="content">
+          <ngx-slick-carousel
+            class="carousel2"
+            #slickModal="slick-carousel"
+            [config]="slideconfig"
+          >
+            <div
+              ngxSlickItem
+              class="item d-flex flex-column"
+              *ngFor="let item of testimonialData"
+            >
+              <!-- Top Row: Image + Title + Company -->
+              <div class="d-flex align-items-center">
+                <img class="client-img" [src]="item.image" alt="Client Image" />
+                <div class="ms-3">
+                  <h5 class="mb-1">{{ item.title }}</h5>
+                  <p class="company mb-0">{{ item.company_name }}</p>
                 </div>
+              </div>
+
+              <!-- Bottom Row: Description -->
+              <p class="mt-3 mb-0">{{ item.description }}</p>
             </div>
+          </ngx-slick-carousel>
         </div>
+      </div>
     </div>
+  </div>
 </div>

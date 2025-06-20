@@ -28,6 +28,7 @@ h2 {
     background-color: var(--ic-accent-font-color1);
     border-radius: 26px;
     padding: 15px 25px;
+    height:200px;
 }
 
 h5 {
@@ -48,7 +49,7 @@ p {
 .slick-slide {
     opacity: .3;
     transition: all .4s ease-in-out;
-    transform: scale(.8);
+ transform: scale(.8);
 }
 
 .slick-center {
@@ -62,5 +63,6 @@ p {
     }
     .item{
         padding: 12px;
+        height: 350px;
     }
 }
