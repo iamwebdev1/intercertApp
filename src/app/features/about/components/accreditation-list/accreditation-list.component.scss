@@ -28,6 +28,10 @@ $bg-light: #f7f8fa;
   // }
 }
 
+.sub-heading{
+  margin-bottom: 1rem;
+  color: #303744;
+}
 
 .main-container{
   background-color: rgb(231, 229, 229);
@@ -39,7 +43,7 @@ $bg-light: #f7f8fa;
   font-size: 34px;
   font-weight: 700;
   color: $blue-dark;
-  margin: 0;                 // remove any unexpected top gap
+  margin-bottom: 0.7rem;
 }
 
 /* ============  Masonry column wrapper  ============= */
