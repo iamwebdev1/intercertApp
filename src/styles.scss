@@ -62,7 +62,13 @@ h1 {
         padding: 0;
     }
 }
-
 .iti__flag {
-  background-image: url('https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/img/flags.png') !important;
+  background-image: url('/assets/images/intl-tel-input/flags.png') !important;
 }
+
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .iti__flag {
+    background-image: url('/assets/images/intl-tel-input/flags@2x.png') !important;
+  }
+}
+
