@@ -292,3 +292,36 @@ ul li:nth-child(8) {
     }
     
 }
+.item {
+  transition: transform 0.3s ease, left 0.3s ease;
+  z-index: 1;
+}
+
+.item.center {
+  z-index: 3;
+}
+
+.item.left,
+.item.right {
+  z-index: 2;
+}
+
+.btn.left-btn,
+.btn.right-btn {
+  z-index: 1000 !important;
+  pointer-events: auto;
+}
+.carousel-container {
+  position: relative;
+  height: 500px;
+  z-index: 1;
+}
+
+.item--inner {
+  pointer-events: none; /* Prevent inner elements from blocking */
+}
+
+.item--inner * {
+  pointer-events: auto; /* Allow child elements (like image and hover points) to still be clickable */
+}
+
