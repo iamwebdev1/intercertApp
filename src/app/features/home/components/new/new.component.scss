@@ -29,12 +29,12 @@ h1 {
 }
 
 .text {
-    min-height: 440px;
+    min-height: 415px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     width: 500px;
-    height: 500px;
+    height: 415px;
 }
 
 button {
@@ -57,7 +57,7 @@ h4 {
 
 .desc {
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 8;
     -webkit-box-orient: vertical;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -95,4 +95,12 @@ h4 {
         flex-direction: column;
         justify-content: space-between;
     }
+}
+.blog-img {
+  width: 100%;
+  height: auto;
+  max-height: 250px;
+  object-fit: contain;
+  border-radius: 15px;
+  background-color: #fff;
 }
