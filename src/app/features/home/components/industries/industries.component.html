@@ -4,7 +4,7 @@
             <h1 class="text-center">Industries We Serve</h1>
             <section class="section web">
                 <div class="carousel-container mt-5">
-                    <div class="item" *ngFor="let image of industryData; let i = index"
+                    <div  class="item" *ngFor="let image of industryData; let i = index; trackBy: trackByFn"
                         [ngClass]="{'center': currentIndex === i, 'right': currentIndex === (i + 1) % industryData.length, 'left': currentIndex === (i - 1 + industryData.length) % industryData.length}"
                         (mouseenter)="hoveredIndex = i" (mouseleave)="hoveredIndex = null">
                         <div class="item--inner">

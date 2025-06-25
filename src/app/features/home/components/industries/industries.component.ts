@@ -41,6 +41,11 @@ export class IndustriesComponent {
     this.currentIndex = (this.currentIndex + 1) % this.industryData.length;
   }
 
+  trackByFn(index: number, item: any) {
+    return index;
+  }
+
+
 
   onClickList(url: any) {
     this.router.navigate([url]);
