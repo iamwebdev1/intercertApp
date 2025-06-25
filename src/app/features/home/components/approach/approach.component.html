@@ -15,6 +15,8 @@
                             <p class="text-white mb-0">{{approch1.title}}</p>
                             <img class="img-fluid main-img" [src]=" approch1.image" alt=""
                                 data-toggle="tooltip" (mouseover)="onMouseOver(approch1.id)"
+                                (mouseenter)="One = true"
+                                (mouseleave)="One = false"
                                 (mouseout)="onMouseOut(approch1.id)" data-placement="top auto right">
                             <div *ngIf="One">
                                 <div class="tooltip-div1">
@@ -29,6 +31,8 @@
                             <p class="text-white mb-0">{{approch2.title}}</p>
                             <img class="img-fluid main-img"  [src]=" approch2.image" alt=""
                                 data-toggle="tooltip" (mouseover)="onMouseOver(approch2.id)"
+                                (mouseenter)="Two = true"
+                                (mouseleave)="Two = false"
                                 (mouseout)="onMouseOut(approch2.id)" data-placement="top auto right">
                             <div *ngIf="Two">
                                 <div class="tooltip-left1">
@@ -44,6 +48,8 @@
                             <p class="text-white mb-0">{{approch4.title}}</p>
                             <img class="img-fluid main-img" [src]=" approch4.image" alt=""
                                 data-toggle="tooltip" (mouseover)="onMouseOver(approch4.id)"
+                                (mouseenter)="Four = true"
+                                (mouseleave)="Four = false"
                                 (mouseout)="onMouseOut(approch4.id)" data-placement="top auto right">
                             <div *ngIf="Four">
                                 <div class="tooltip-div2">
@@ -59,6 +65,8 @@
                             <p class="text-white mb-0">{{approch3.title}}</p>
                             <img class="img-fluid main-img" [src]=" approch3.image" alt=""
                                 data-toggle="tooltip" (mouseover)="onMouseOver(approch3.id)"
+                                (mouseenter)="Three = true"
+                                (mouseleave)="Three = false"
                                 (mouseout)="onMouseOut(approch3.id)" data-placement="top auto right">
                             <div *ngIf="Three">
                                 <div class="tooltip-left2">
