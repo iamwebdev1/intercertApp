@@ -45,11 +45,25 @@
                         </div>
                         <div class="col-md-6 col-12">
                             <label for="phone">Contact Number *</label>
-                            <input type="text" id="mobile_code" class="form-control" formControlName="phone" maxlength="10" minlength="10">
-                            <span class="form-error"
-                            *ngIf="feedbackForm.controls['phone'].hasError('required') && feedbackForm.controls['phone'].touched">
-                                Phone Number is required
-                            </span>
+                           <!-- Add ngx-mask directive if you want formatted look -->
+<input
+  #phoneInput
+  type="tel"
+  formControlName="phone"
+  mask="000-000-0000"
+  class="form-control"
+  id="phone"
+  autocomplete="off"
+/>
+
+<div
+  *ngIf="feedbackForm.get('phone')?.invalid && feedbackForm.get('phone')?.touched"
+>
+  <small class="text-danger">Phone number is required.</small>
+  <!-- <input type="hidden" formControlName="countryCode"> -->
+
+</div>
+
                             <!-- <span class="form-error"
                                 *ngIf="feedbackForm.hasError('pattern', 'phone') && feedbackForm.controls['phone'].dirty">
                                 Phone Number must contain only digits
