@@ -3,13 +3,19 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { HttpService } from 'src/app/service/http.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import {ElementRef, ViewChild, AfterViewInit } from '@angular/core';
+import intlTelInput from 'intl-tel-input';
+
 
 @Component({
   selector: 'app-career-form',
   templateUrl: './career-form.component.html',
   styleUrls: ['./career-form.component.scss']
 })
-export class CareerFormComponent {
+export class CareerFormComponent implements AfterViewInit{
+  @ViewChild('phoneInput', { static: false }) phoneInput!: ElementRef;
+  iti: any;
+
   careerForm!: FormGroup;
   responseData: any;
   careerFormUrl = '/CareerForm_api'
@@ -22,6 +28,42 @@ export class CareerFormComponent {
   ngOnInit() {
     this.buildForm()
   }
+ngAfterViewInit(): void {
+  const input = this.phoneInput.nativeElement;
+
+  const itiInstance = intlTelInput(input, {
+    initialCountry: 'in',
+    separateDialCode: true,
+    utilsScript:
+      'https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js'
+  });
+
+  itiInstance.promise.then(() => {
+    this.iti = itiInstance;
+
+    // Set initial country code
+    const dialCode = this.iti.getSelectedCountryData()?.dialCode;
+    this.careerForm.patchValue({ phone: '' });
+
+    // Handle country change
+    input.addEventListener('countrychange', () => {
+      this.careerForm.patchValue({ phone: '' });
+    });
+  });
+
+  input.addEventListener('input', () => {
+    const cleaned = input.value.replace(/\D/g, '').slice(0, 10);
+    this.careerForm.patchValue({ phone: cleaned });
+  });
+
+   const wrapper = this.phoneInput.nativeElement.parentElement;
+  if (wrapper?.classList.contains('iti')) {
+    wrapper.style.width = '100%';
+    wrapper.style.display = 'block';
+    wrapper.style.position = 'relative';
+    wrapper.style.marginTop = '0';
+  }
+}
 
   buildForm() {
     this.careerForm = this.formBuild.group({
@@ -60,6 +102,11 @@ export class CareerFormComponent {
       this.careerForm.patchValue({ file: file });
     }
   }
+  onPhoneInput(event: any): void {
+  const input = event.target.value.replace(/\D/g, '');
+  this.careerForm.get('phone')?.setValue(input, { emitEvent: false });
+}
+
 
   onSubmit() {
     if(this.careerForm.status === 'VALID'){
@@ -81,7 +128,11 @@ export class CareerFormComponent {
       const formData = new FormData();
       formData.append('first_name', this.careerForm.value.first_name);
       formData.append('last_name', this.careerForm.value.last_name);
-      formData.append('phone', this.careerForm.value.phone);
+      
+      const dialCode = document.querySelector('.iti__selected-dial-code')?.textContent?.trim() || '';
+      formData.append('phone', `${dialCode} ${this.careerForm.value.phone}`);
+
+
       formData.append('email', this.careerForm.value.email);
       formData.append('address', this.careerForm.value.address);
       formData.append('residentaddress1', this.careerForm.value.residentaddress1);
