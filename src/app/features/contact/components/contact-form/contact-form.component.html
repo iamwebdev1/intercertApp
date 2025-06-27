@@ -48,23 +48,16 @@
             
 <div class="form-content">
 <div class="phone-input-group">
-  <!-- Country Code Selector -->
-  <select class="form-select country-code" 
-          formControlName="countryCode" 
-          (change)="updatePhoneValidation()">
-    <option value="" disabled>Country Code</option>
-    <option *ngFor="let country of countries" 
-            [value]="country.code">
-      {{ country.name }} ({{ country.code }})
-    </option>
-  </select>
 
-  <!-- Phone Number Input -->
-  <input type="tel" 
-         formControlName="phone" 
-         placeholder="Your Phone Number"
-         (input)="onPhoneInput($event)"
-         [maxlength]="selectedCountry?.digits || 15">
+
+<!-- Phone Number -->
+<div class="form-content" style="width: 100%;">
+  <input #phoneInput type="tel" placeholder="Your Phone Number" class="form-control" />
+  <span class="form-error" *ngIf="contactForm.get('phone')?.touched && contactForm.get('phone')?.invalid">
+    Phone Number is required
+  </span>
+</div>
+
 </div>
 
 <span class="form-error" 
@@ -72,9 +65,9 @@
   <span *ngIf="contactForm.get('phone')?.hasError('required')">
     Phone Number is required
   </span>
-  <span *ngIf="contactForm.get('phone')?.hasError('pattern')">
+  <!-- <span *ngIf="contactForm.get('phone')?.hasError('pattern')">
     Please enter a valid {{ selectedCountry?.name }} phone number ({{ selectedCountry?.digits }} digits)
-  </span>
+  </span> -->
 </span>
 </div>
                 

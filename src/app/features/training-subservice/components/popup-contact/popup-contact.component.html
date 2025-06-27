@@ -33,11 +33,23 @@
 
         <mat-form-field appearance="fill">
             <mat-label>Phone</mat-label>
-            <input required matInput name="phone" type="tel" pattern="[0-9]{10}" [(ngModel)]="data.phone" #phone="ngModel">
+                <input
+                    #phoneInput
+                    required
+                    matInput
+                    name="phone"
+                    type="tel"
+                    [(ngModel)]="data.phone"
+                    #phone="ngModel"
+                    maxlength="15"
+                    (input)="onPhoneInput($event)"
+                    autocomplete="off"
+                />
             <mat-error *ngIf="phone.invalid && phone.touched">
-                Phone number should be 10 digits.
+                Phone number is required and must be digits only.
             </mat-error>
         </mat-form-field>
+
 
         <mat-form-field appearance="fill">
             <mat-label>Message</mat-label>
@@ -50,5 +62,13 @@
 </div>
 
 <div mat-dialog-actions>
-    <button [disabled]="detailsForm.invalid" class="button mb-3" [mat-dialog-close]="data" cdkFocusInitial>Submit</button>
+    <button
+        [disabled]="detailsForm.invalid"
+        class="button mb-3"
+        (click)="onSubmit()"
+        cdkFocusInitial
+        >
+        Submit
+    </button>
+
 </div>
