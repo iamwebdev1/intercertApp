@@ -52,7 +52,7 @@
 
 <!-- Phone Number -->
 <div class="form-content" style="width: 100%;">
-  <input #phoneInput type="tel" placeholder="Your Phone Number" class="form-control" />
+  <input #phoneInput type="tel" placeholder="Your Phone Number" class="form-control" maxlength="15" />
   <span class="form-error" *ngIf="contactForm.get('phone')?.touched && contactForm.get('phone')?.invalid">
     Phone Number is required
   </span>
@@ -119,4 +119,7 @@
           </div>
       </div>
   </div>
+</div>
+<div *ngIf="loading" class="loading-overlay">
+  <div class="spinner"></div>
 </div>

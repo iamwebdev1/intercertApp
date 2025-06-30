@@ -1,7 +1,8 @@
 import { Component, HostListener } from '@angular/core';
 import { LoaderService } from './service/loader.service';
-import { Router } from '@angular/router';
+import { Router,NavigationEnd } from '@angular/router';
 import { SidenavService } from './service/sidenav.service';
+import { filter } from 'rxjs/operators';
 
 
 @Component({
@@ -14,8 +15,15 @@ export class AppComponent {
   private hideTimeout: any;
   isShowScrollButton = false;
   topPosToStartShowing = 100;
+  isThankYouPage = false;
 
-  constructor(private loaderService: LoaderService, private router: Router, public sidenavService: SidenavService) {}
+  constructor(private loaderService: LoaderService, private router: Router, public sidenavService: SidenavService) {
+    this.router.events
+      .pipe(filter(event => event instanceof NavigationEnd))
+      .subscribe((event: any) => {
+        this.isThankYouPage = event.urlAfterRedirects.includes('thank-you');
+      });
+  }
 
   ngOnInit() {
     this.loaderService.show();

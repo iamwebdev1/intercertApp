@@ -11,6 +11,8 @@ import { HttpService } from 'src/app/service/http.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import intlTelInput from 'intl-tel-input';
+import { Router } from '@angular/router';
+
 
 @Component({
   selector: 'app-contact-form',
@@ -31,12 +33,14 @@ export class ContactFormComponent implements OnInit, AfterViewInit {
   groupedContacts: { type: string; values: string[] }[] = [];
 
   iti: any;
+  loading = false;
 
   constructor(
     private fb: FormBuilder,
     private http: HttpService,
     private matSnackBar: MatSnackBar,
-    private sanitizer: DomSanitizer
+    private sanitizer: DomSanitizer,
+    private router: Router
   ) {
     this.contactForm = this.fb.group({
       f_name: ['', Validators.required],
@@ -122,32 +126,42 @@ export class ContactFormComponent implements OnInit, AfterViewInit {
   }
 
   onSubmit(): void {
-    if (this.contactForm.invalid) {
-      this.contactForm.markAllAsTouched();
-      this.matSnackBar.open('Please fill all required fields correctly', 'Ok', {
-        horizontalPosition: 'center',
-        duration: 4000,
-      });
-      return;
-    }
-
-    const dialCodeElement = document.querySelector('.iti__selected-dial-code');
-    const dialCode = dialCodeElement ? dialCodeElement.textContent?.trim() : '';
-    const rawPhone = this.contactForm.value.phone;
-    const fullPhone = `${dialCode} ${rawPhone}`;
-
-    const formData = {
-      ...this.contactForm.getRawValue(),
-      phone: fullPhone
-    };
-
-    this.http.post(this.contactFormUrl, formData).subscribe(response => {
-      this.responseData = response;
-      this.matSnackBar.open('Thank you for Enquiring! Our team will contact you shortly', 'Ok', {
-        horizontalPosition: 'center',
-        duration: 4000,
-      });
-      this.contactForm.reset();
+  if (this.contactForm.invalid) {
+    this.contactForm.markAllAsTouched();
+    this.matSnackBar.open('Please fill all required fields correctly', 'Ok', {
+      horizontalPosition: 'center',
+      duration: 4000,
     });
+    return;
   }
+
+  this.loading = true; // Start loader
+
+  const dialCodeElement = document.querySelector('.iti__selected-dial-code');
+  const dialCode = dialCodeElement ? dialCodeElement.textContent?.trim() : '';
+  const rawPhone = this.contactForm.value.phone;
+  const fullPhone = `${dialCode} ${rawPhone}`;
+
+  const formData = {
+    ...this.contactForm.getRawValue(),
+    phone: fullPhone
+  };
+
+  this.http.post(this.contactFormUrl, formData).subscribe({
+    next: response => {
+      this.responseData = response;
+      this.loading = false; // Stop loader
+      this.contactForm.reset();
+      this.router.navigate(['/thank-you']);
+    },
+    error: () => {
+      this.loading = false; // Stop loader on error
+      this.matSnackBar.open('Submission failed. Please try again.', 'Close', {
+        duration: 4000,
+        horizontalPosition: 'center',
+      });
+    }
+  });
+}
+
 }
