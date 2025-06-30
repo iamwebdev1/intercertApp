@@ -170,9 +170,16 @@
                     </div>
 
                     <div class="buttons">
-                        <button class="button mt-2">Submit</button>
-                        <img class="img-fluid feedback-image" src="assets/images/resources/feedback-image.png" />
-                    </div>
+  <button class="button mt-2" [disabled]="isLoading">
+    <span *ngIf="!isLoading">Submit</span>
+    <span *ngIf="isLoading">
+      <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+      Submitting...
+    </span>
+  </button>
+  <img class="img-fluid feedback-image" src="assets/images/resources/feedback-image.png" />
+</div>
+
                 </form>
             </div>
         </div>

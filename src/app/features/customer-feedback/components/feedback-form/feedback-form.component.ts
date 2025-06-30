@@ -24,6 +24,7 @@ export class FeedbackFormComponent implements OnInit, AfterViewInit {
   feedbackForm!: FormGroup;
   responseData: any;
   iti: any; // Using 'any' to safely handle type conflict
+  isLoading = false;
 
   constructor(
     private formBuilder: FormBuilder,
@@ -105,27 +106,45 @@ onSubmit() {
     return;
   }
 
-  // Get dial code dynamically using querySelector
+  // Show loader
+  this.isLoading = true;
+
+  // Get dial code dynamically
   const dialCodeElement = document.querySelector('.iti__selected-dial-code');
   const dialCode = dialCodeElement ? dialCodeElement.textContent?.trim() : '';
 
   const rawPhone = this.feedbackForm.value.phone;
   const fullPhone = `${dialCode} ${rawPhone}`;
-
   this.feedbackForm.patchValue({ phone: fullPhone });
 
-  this.http.post(this.feedbackFormUrl, this.feedbackForm.getRawValue()).subscribe(response => {
-    this.responseData = response;
-    this.matSnackbar.open(
-      'Thank you for your valuable feedback! Our team will work on it.',
-      'Ok',
-      {
+  this.http.post(this.feedbackFormUrl, this.feedbackForm.getRawValue()).subscribe({
+    next: (response) => {
+      this.responseData = response;
+      this.matSnackbar.open(
+        'Thank you for your valuable feedback! Redirecting...',
+        'Ok',
+        {
+          horizontalPosition: 'center',
+          verticalPosition: 'top',
+          duration: 4000,
+        }
+      );
+
+      // ✅ Reset form and navigate
+      this.feedbackForm.reset();
+      setTimeout(() => {
+        this.isLoading = false;
+        window.location.href = '/thank-you'; // ← update this route if your thank-you page has a different route
+      }, 2000);
+    },
+    error: (error) => {
+      this.isLoading = false;
+      this.matSnackbar.open('Submission failed. Please try again.', 'Ok', {
         horizontalPosition: 'center',
         verticalPosition: 'top',
-        duration: 10000,
-      }
-    );
-    this.feedbackForm.reset();
+        duration: 3000,
+      });
+    }
   });
 }
 
