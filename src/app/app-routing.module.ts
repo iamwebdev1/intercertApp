@@ -117,6 +117,13 @@ const routes: Routes = [
     path: 'careers/career-form/:id',
     component: CareerFormComponent
   },
+  
+{
+  path: 'thank-you',
+  loadComponent: () =>
+    import('src/app/features/shared/thank-you/thank-you.component')
+      .then(m => m.ThankYouComponent),
+},
   {
     path: '',
     redirectTo: 'home',
