@@ -1,4 +1,4 @@
-import { NgModule } from '@angular/core';
+import { Component, NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { SharedModule } from '../shared/shared.module';
@@ -15,6 +15,7 @@ import { CertificationComponent } from './components/certification/certification
 import { TestimonialsComponent } from './components/testimonials/testimonials.component';
 import { NewComponent } from './components/new/new.component';
 import { TrainingComponent } from './components/training/training.component';
+import { NewsletterComponent } from './components/newsletter/newsletter.component'
 
 
 @NgModule({
@@ -35,6 +36,7 @@ import { TrainingComponent } from './components/training/training.component';
     CommonModule,
     HomeRoutingModule,
     SharedModule,
+    NewsletterComponent
 
   ]
 })

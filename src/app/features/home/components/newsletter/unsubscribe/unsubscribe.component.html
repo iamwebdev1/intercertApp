@@ -1,0 +1,26 @@
+<div class="unsubscribe-container">
+  <div *ngIf="loading" class="loading-text">🔄 Processing your request...</div>
+
+  <div *ngIf="!loading && statusMessage && statusMessage.includes('successfully')" class="unsubscribe-message">
+    <h2 style="text-align: center;">Unsubscribe</h2>
+    <p class="greeting">Hi there,</p>
+    <p>
+      Changed your mind? We’re sorry to see you go.
+      You’ve been <strong>successfully unsubscribed</strong> from INTERCERT’s email newsletter.
+    </p>
+    <p>
+      If you ever feel like coming back, we’ll be here!
+      You can resubscribe anytime through this link:
+      <a href="/newsletter/subscribe" class="resubscribe-link">Resubscribe</a>
+    </p>
+    <p>
+      and stay updated with the latest insights, tips, and updates.
+    </p>
+    <p class="signature">Team INTERCERT</p>
+  </div>
+
+  <div *ngIf="!loading && statusMessage && (statusMessage.includes('Invalid') || statusMessage.includes('failed'))" class="unsubscribe-message error">
+    <h2>Unsubscribe</h2>
+    <p>The unsubscribe link is invalid or has expired.</p>
+  </div>
+</div>
