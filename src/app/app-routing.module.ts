@@ -124,6 +124,17 @@ const routes: Routes = [
     import('src/app/features/shared/thank-you/thank-you.component')
       .then(m => m.ThankYouComponent),
 },
+{
+  path: 'unsubscribe/:token',
+  loadComponent: () =>
+    import('./features/home/components/newsletter/unsubscribe/unsubscribe.component').then(m => m.UnsubscribeComponent)
+}
+,
+{
+  path: 'newsletter/subscribe',
+  loadComponent: () =>
+    import('./features/home/components/newsletter/newsletter.component').then(m => m.NewsletterComponent)
+},
   {
     path: '',
     redirectTo: 'home',
