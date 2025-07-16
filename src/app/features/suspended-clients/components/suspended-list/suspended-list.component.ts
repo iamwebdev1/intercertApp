@@ -9,7 +9,9 @@ import { HttpClient } from '@angular/common/http';
   styleUrls: ['./suspended-list.component.scss'],
 })
 export class SuspendedListComponent implements OnInit {
-url = 'https://intercert-node-git-main-intercert2025s-projects.vercel.app/api/company-data/invalid';
+  // url = `${environment.baseUrl}/api/training-verification`;
+  url = `${environment.baseUrl}/api/suspended-clients`;
+
   @Input() client: any;
   @Input() mobile:any;
   baseUrl = environment.baseUrl;

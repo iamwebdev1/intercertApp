@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { HttpService } from 'src/app/service/http.service';
 import { HttpClient } from '@angular/common/http';
+import { environment } from 'src/environment/environment';
 
 @Component({
   selector: 'app-verification-form',
@@ -8,7 +9,7 @@ import { HttpClient } from '@angular/common/http';
   styleUrls: ['./verification-form.component.scss']
 })
 export class VerificationFormComponent {
- url = 'https://intercert-node-git-main-intercert2025s-projects.vercel.app/api/company-verification';
+ url = `${environment.baseUrl}/api/company-verification`;
  
  
 
