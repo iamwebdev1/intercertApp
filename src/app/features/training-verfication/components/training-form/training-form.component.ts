@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Component } from '@angular/core';
 import { HttpService } from 'src/app/service/http.service';
+import { environment } from 'src/environment/environment';
 
 @Component({
   selector: 'app-training-form',
@@ -8,7 +9,8 @@ import { HttpService } from 'src/app/service/http.service';
   styleUrls: ['./training-form.component.scss'],
 })
 export class TrainingFormComponent {
-  url = 'https://intercert-node-git-main-intercert2025s-projects.vercel.app/api/training-verification';
+  url = `${environment.baseUrl}/api/training-verification`;
+  
   trainingData: any;
   certificateNo: string = '';
 
