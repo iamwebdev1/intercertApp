@@ -2,8 +2,9 @@
   <app-loader></app-loader>
   <app-header></app-header>
   <router-outlet></router-outlet>
-  <app-call-to-action *ngIf="!isThankYouPage"></app-call-to-action>
-  <app-footer *ngIf="!isThankYouPage" ></app-footer>
+    <app-call-to-action *ngIf="!isHideCallToAction"></app-call-to-action>
+    <app-footer *ngIf="!isHideFooter"></app-footer>
+
 </div>
 <button (click)="scrollToTop()" class="scroll-to-top" *ngIf="isShowScrollButton">
   <img src="assets/images/icons/upArrow.png" />

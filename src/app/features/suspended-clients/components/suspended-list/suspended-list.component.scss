@@ -135,3 +135,15 @@ p.number {
 
     }
 }
+.scroll-container {
+  max-height: 400px; /* adjust as needed */
+  overflow-y: auto;
+  position: relative;
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  background: #fff; /* match your container background */
+  z-index: 2;
+}                                                                                                                                                                               
