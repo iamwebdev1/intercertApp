@@ -15,14 +15,28 @@ export class AppComponent {
   private hideTimeout: any;
   isShowScrollButton = false;
   topPosToStartShowing = 100;
-  isThankYouPage = false;
+  isHideCallToAction = false;
+  isHideFooter = false;
+
 
   constructor(private loaderService: LoaderService, private router: Router, public sidenavService: SidenavService) {
-    this.router.events
-      .pipe(filter(event => event instanceof NavigationEnd))
-      .subscribe((event: any) => {
-        this.isThankYouPage = event.urlAfterRedirects.includes('thank-you');
-      });
+   this.router.events
+  .pipe(filter(event => event instanceof NavigationEnd))
+  .subscribe((event: any) => {
+    const url = event.urlAfterRedirects;
+
+    if (url.includes('thank-you')) {
+      this.isHideCallToAction = true;
+      this.isHideFooter = true;
+    } else if (url.includes('contactus')) {
+      this.isHideCallToAction = true;
+      this.isHideFooter = false;
+    } else {
+      this.isHideCallToAction = false;
+      this.isHideFooter = false;
+    }
+  });
+
   }
 
   ngOnInit() {
