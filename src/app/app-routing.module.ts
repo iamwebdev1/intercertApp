@@ -5,7 +5,7 @@ import { CareerFormComponent } from './features/career/components/career-form/ca
 
 const routes: Routes = [
   {
-    path: 'home',
+    path: '',
     loadChildren: () => import('./features/home/home.module').then(m => m.HomeModule)
   },
   {
@@ -136,8 +136,8 @@ const routes: Routes = [
     import('./features/home/components/newsletter/newsletter.component').then(m => m.NewsletterComponent)
 },
   {
-    path: '',
-    redirectTo: 'home',
+    path: 'home',
+    redirectTo: '/',
     pathMatch: 'full'
   }
 ];

@@ -11,6 +11,8 @@ export class FooterComponent {
   constructor(private router: Router) { }
 
 
+  currentYear: number = new Date().getFullYear();
+
   onClickhome() {
     this.router.navigate(['home'])
     window.scrollTo(0, 0)
