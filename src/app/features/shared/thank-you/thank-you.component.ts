@@ -9,4 +9,8 @@ import { RouterModule } from '@angular/router';
   templateUrl: './thank-you.component.html',
   styleUrls: ['./thank-you.component.scss']
 })
-export class ThankYouComponent {}
+export class ThankYouComponent {
+
+  currentYear: number = new Date().getFullYear();
+
+}
