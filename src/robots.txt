@@ -1,5 +1,5 @@
 User-agent: *
 
 Allow: /
-Sitemap: https://admin.inter-cert.com/sitemap.xml
+Sitemap: https://www.intercert.com/sitemap.xml
 
