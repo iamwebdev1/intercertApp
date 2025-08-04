@@ -3,6 +3,7 @@ import { LoaderService } from './service/loader.service';
 import { Router,NavigationEnd } from '@angular/router';
 import { SidenavService } from './service/sidenav.service';
 import { filter } from 'rxjs/operators';
+import { CanonicalService } from './service/canonical.service';
 
 
 @Component({
@@ -19,11 +20,14 @@ export class AppComponent {
   isHideFooter = false;
 
 
-  constructor(private loaderService: LoaderService, private router: Router, public sidenavService: SidenavService) {
+  constructor(private loaderService: LoaderService, private router: Router, public sidenavService: SidenavService,private canonicalService: CanonicalService) {
    this.router.events
   .pipe(filter(event => event instanceof NavigationEnd))
   .subscribe((event: any) => {
     const url = event.urlAfterRedirects;
+    
+    const fullUrl = 'https://www.intercert.com' + url;
+    this.canonicalService.setCanonicalURL(fullUrl);
 
     if (url.includes('thank-you')) {
       this.isHideCallToAction = true;
