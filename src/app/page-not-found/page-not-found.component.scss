@@ -1,0 +1,99 @@
+@import 'src/styles'; // if you have a central variables file with :root colors and fonts
+
+// Fonts are assumed to be declared globally in styles.scss
+.page-404-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem; // ↓ Reduced from 3rem
+  max-width: 900px;
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0.5rem 1rem; // ↓ Reduced vertical padding
+  margin: 1rem auto; // ↓ Reduced top/bottom margin
+  min-height: auto; // ↓ Removed full viewport height
+  font-family: 'proxima-nova', sans-serif;
+}
+
+
+.left-panel {
+  flex: 1 1 320px;
+  min-width: 280px;
+
+  .error-code {
+    font-weight: 700;
+    font-size: 5rem;
+    color: transparent;
+    -webkit-text-stroke: 2.5px var(--ic-tertiary-font-color);
+    line-height: 1;
+    user-select: none;
+    margin: 0;
+    padding: 0;
+    font-family: 'poppins', sans-serif;
+  }
+
+  .error-title {
+    font-size: 1.75rem;
+    color: var(--ic-primary-font-color);
+    margin: 0.3rem 0 0.8rem 0;
+    user-select: none;
+    font-family: 'poppins', sans-serif !important;
+    font-weight: bold;
+  }
+
+  .error-description {
+    font-weight: 400;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    color: var(--ic-accent-font-color2);
+    user-select: none;
+    max-width: 320px;
+  }
+}
+
+.right-panel {
+  flex: 1 1 320px;
+  max-width: 360px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .icon-wrapper {
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 1 / 1;
+    // background: #f7f9ff;
+    border-radius: 1rem;
+    padding: 1rem;
+    // box-shadow: 0 8px 24px rgba(7, 20, 66, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+
+        img {
+        width: 100%;
+        max-width: 420px; // 🔼 increase max size
+        height: auto;
+        object-fit: contain;
+        transform: scale(1.1); // Optional: slight zoom
+        }
+
+  }
+}
+
+@media (max-width: 720px) {
+  .page-404-container {
+    flex-direction: column;
+  }
+
+  .right-panel {
+    max-width: 280px;
+    margin-top: 2rem;
+  }
+
+  .left-panel {
+    max-width: 320px;
+    text-align: center;
+  }
+}

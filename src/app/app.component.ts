@@ -1,9 +1,10 @@
 import { Component, HostListener } from '@angular/core';
 import { LoaderService } from './service/loader.service';
-import { Router,NavigationEnd } from '@angular/router';
+import { ActivatedRoute, Router,NavigationEnd } from '@angular/router';
 import { SidenavService } from './service/sidenav.service';
 import { filter } from 'rxjs/operators';
 import { CanonicalService } from './service/canonical.service';
+import { PageNotFoundComponent } from './page-not-found/page-not-found.component'; // adjust path
 
 
 @Component({
@@ -21,18 +22,24 @@ export class AppComponent {
 
 
   constructor(private loaderService: LoaderService, private router: Router, public sidenavService: SidenavService,private canonicalService: CanonicalService) {
-   this.router.events
+this.router.events
   .pipe(filter(event => event instanceof NavigationEnd))
-  .subscribe((event: any) => {
-    const url = event.urlAfterRedirects;
-    
-    const fullUrl = 'https://www.intercert.com' + url;
+  .subscribe(() => {
+    const currentRoute = this.getCurrentRoute(this.router.routerState.root);
+    const component = currentRoute.component;
+
+    // Canonical URL
+    const fullUrl = 'https://www.intercert.com' + this.router.url;
     this.canonicalService.setCanonicalURL(fullUrl);
 
-    if (url.includes('thank-you')) {
+    // --- Handle hiding ---
+    if (component === PageNotFoundComponent) {
+      this.isHideCallToAction = true;
+      this.isHideFooter = false; // show footer on 404
+    } else if (this.router.url.includes('thank-you')) {
       this.isHideCallToAction = true;
       this.isHideFooter = true;
-    } else if (url.includes('contactus')) {
+    } else if (this.router.url.includes('contactus')) {
       this.isHideCallToAction = true;
       this.isHideFooter = false;
     } else {
@@ -41,7 +48,15 @@ export class AppComponent {
     }
   });
 
+
+
   }
+getCurrentRoute(route: ActivatedRoute): any {
+  while (route.firstChild) {
+    route = route.firstChild;
+  }
+  return route.snapshot.routeConfig;
+}
 
   ngOnInit() {
     this.loaderService.show();
