@@ -17,6 +17,7 @@ import { SidenavSubmenuComponent } from './common/sidenav-submenu/sidenav-submen
 import { ResourceSubnavComponent } from './common/resource-subnav/resource-subnav.component';
 import { AutocompleteLibModule } from 'angular-ng-autocomplete';
 import { AutoCompleteModule } from 'primeng/autocomplete';
+import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 
 
 
@@ -31,6 +32,7 @@ import { AutoCompleteModule } from 'primeng/autocomplete';
     SideNavComponent,
     SidenavSubmenuComponent,
     ResourceSubnavComponent,
+    PageNotFoundComponent,
   ],
   imports: [
     BrowserModule,

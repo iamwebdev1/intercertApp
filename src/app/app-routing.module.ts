@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { BlogInnerComponent } from './features/blog/components/blog-inner/blog-inner.component';
 import { CareerFormComponent } from './features/career/components/career-form/career-form.component';
+import { PageNotFoundComponent } from './page-not-found/page-not-found.component'
 
 const routes: Routes = [
   {
@@ -139,7 +140,12 @@ const routes: Routes = [
     path: 'home',
     redirectTo: '/',
     pathMatch: 'full'
-  }
+  },
+  {
+  path: '**',
+  component: PageNotFoundComponent
+}
+
 ];
 
 @NgModule({
