@@ -25,7 +25,6 @@
     font-size: 5rem;
     color: transparent;
     -webkit-text-stroke: 2.5px var(--ic-tertiary-font-color);
-    text-stroke: 2.5px var(--ic-tertiary-font-color);
     line-height: 1;
     user-select: none;
     margin: 0;
@@ -34,12 +33,11 @@
   }
 
   .error-title {
-    font-weight: 700;
     font-size: 1.75rem;
     color: var(--ic-primary-font-color);
     margin: 0.3rem 0 0.8rem 0;
     user-select: none;
-    font-family: 'Roboto' !important;
+    font-family: 'poppins' !important;
     font-weight: bold;
   }
 
