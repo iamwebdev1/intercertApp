@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
+import { SeoService } from '../../../service/seo.service';
 
 @Component({
   selector: 'app-thank-you',
@@ -12,5 +13,10 @@ import { RouterModule } from '@angular/router';
 export class ThankYouComponent {
 
   currentYear: number = new Date().getFullYear();
+    constructor(private seo: SeoService) {}
+
+  ngOnInit(): void {
+    this.seo.updateMeta('Thank You', '', 'noindex, nofollow');
+  }
 
 }
