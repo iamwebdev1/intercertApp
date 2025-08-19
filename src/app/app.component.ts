@@ -42,7 +42,11 @@ this.router.events
     } else if (this.router.url.includes('contactus')) {
       this.isHideCallToAction = true;
       this.isHideFooter = false;
-    } else {
+    } else if (this.router.url.includes('lp/iso-cert')) {
+      this.isHideCallToAction = true;
+      this.isHideFooter = false;
+    }
+      else {
       this.isHideCallToAction = false;
       this.isHideFooter = false;
     }

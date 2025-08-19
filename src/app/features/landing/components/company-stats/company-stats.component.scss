@@ -1,0 +1,151 @@
+/* Global box-sizing */
+* {
+    box-sizing: border-box;
+}
+
+/* General container styling */
+.main-container {
+    position: relative;
+    overflow: hidden;
+    padding: 2rem 1rem;
+}
+
+/* Background image as pseudo-element */
+.main-container::before {
+    content: "";
+    position: absolute;
+    top: -159px;
+    left: -217px;
+    width: 828px;
+    height: 246px;
+    background-image: url("../../../../../assets/images/landing/image.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    opacity: 1;
+    transform: rotate(0deg);
+    z-index: -1;
+}
+
+/* Headings */
+h1 {
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 2.2rem;
+    margin-top: 10px;
+    color: var(--ic-primary-font-color);
+}
+
+.first-heading {
+    color: #000080;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+/* Paragraph styling */
+.para-test {
+    max-width: 81%;
+    margin: 0 auto;
+    padding: 0 1rem;
+    text-align: justify;
+    text-align-last: center;
+    font-size: 1.2rem;
+}
+
+/* Stats box */
+.border-box {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem auto 0 auto;
+    background-color: #E7E5E5;
+    border-radius: 15px;
+    max-width: 1000px;
+    // padding: 1.5rem;
+}
+
+.border-box > div {
+    flex: 1 1 200px;
+    padding: 1rem;
+    text-align: center;
+    background-color: #E7E5E5; /* Optional: try #fff for contrast */
+    border-radius: 10px;
+    position: relative;
+}
+
+/* Vertical line between boxes */
+.border-box > div:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 40px;
+    background: #858585;
+    opacity: 1;
+    border-radius: 1px;
+}
+
+/* Text inside each box */
+.border-box div h5 {
+    font-weight: 600;
+    color: #000080;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.border-box div p {
+    font-weight: 600;
+    color: #ff820d;
+    font-size: 1.2rem;
+}
+
+/* Tablet styles (≤768px) */
+@media screen and (max-width: 768px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .para-test {
+        font-size: 0.95rem;
+        padding: 0 0.5rem;
+    }
+
+    .border-box {
+        padding: 1rem;
+        gap: 0.75rem;
+    }
+
+    .border-box > div {
+        flex: 1 1 45%; /* Two columns */
+    }
+
+    .border-box > div:not(:last-child)::after {
+        display: none;
+    }
+}
+
+/* Mobile styles (≤480px) */
+@media screen and (max-width: 480px) {
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    .para-test {
+        font-size: 0.9rem;
+        padding: 0 1rem;
+    }
+
+    .border-box {
+        gap: 0.5rem;
+    }
+
+    .border-box > div {
+        flex: 1 1 100%; /* Stacked */
+        border-bottom: 1px solid #858585;
+    }
+
+    .border-box > div:last-child {
+        border-bottom: none;
+    }
+}

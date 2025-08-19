@@ -1,0 +1,54 @@
+<section class="contact-section">
+  <div class="overlay">
+    <div class="content-wrapper">
+      
+      <!-- Left Text -->
+      <div class="hero-text">
+        <h1>
+          Your one-stop solution.<br />
+          Certification you can trust,<br />
+          accreditation you can rely on.
+        </h1>
+      </div>
+
+      <!-- Right Form -->
+      <div class="form-container">
+        <h3>Reach out to Us!</h3>
+
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+  <div class="form-row">
+    <input type="text" formControlName="firstName" placeholder="First Name" />
+    <input type="text" formControlName="lastName" placeholder="Last Name" />
+  </div>
+
+  <input type="email" formControlName="email" placeholder="Your Email Address" />
+
+  <select formControlName="service">
+    <option value="" disabled>Select Service</option>
+    <option value="governance-risk-compliance">Governance, Risk, and Compliance</option>
+    <option value="audit-and-assessment">Audit And Assessment</option>
+    <option value="trainings">Training</option>
+    <option value="security-testing-compliance">Security Testing and Compliance</option>
+  </select>
+
+  <div class="phone-input-group">
+    <div class="form-content" style="width: 100%;">
+      <input #phoneInput type="tel" placeholder="Your Phone Number" maxlength="15" />
+    </div>
+    <span class="form-error" *ngIf="contactForm.get('phone')?.touched && contactForm.get('phone')?.invalid">
+      Phone Number is required
+    </span>
+  </div>
+
+  <textarea formControlName="query" placeholder="Your Query"></textarea>
+
+  <button type="submit" [disabled]="loading">
+  <span *ngIf="!loading">Send</span>
+  <span *ngIf="loading" class="loader"></span>
+</button>
+</form>
+
+      </div>
+    </div>
+  </div>
+</section>

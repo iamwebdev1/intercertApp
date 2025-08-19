@@ -1,0 +1,44 @@
+ <div class="main-container web">
+    <div class="container py-5">
+        <div class="row">
+            <div class="heading text-center">
+                <h1>Our Services</h1>
+            </div>
+       
+            <div class="container py-5">
+                <div class="row gy-4">
+                    <div class="col-md-6" *ngFor="let data of serviceData; let i = index">
+                        <div class="service-card">
+                            <img
+                            [src]="i % 2 === 0 ? '../../../../../assets/images/landing/img1.jpg' : '../../../../../assets/images/landing/img2.jpg'"
+                            alt="Service Image"
+                            class="service-img"
+                            />
+                            <div class="overlay-box">
+                            <h5>{{ data.title }}</h5>
+
+                            <p [ngClass]="{ 'truncated': !data.expanded }">{{ data.description }}</p>
+
+                          
+                            <button 
+                                    *ngIf="data.description && data.description.length > 100"
+                                    class="btn-link redirection"
+                                    (click)="onClickArrow(data.url)">
+                                    Read More
+                            </button>
+
+
+                            </div>
+                        </div>
+                        </div>
+
+
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+

@@ -1,0 +1,181 @@
+/* Global box-sizing */
+* {
+    box-sizing: border-box;
+}
+
+/* General container styling */
+.main-container {
+    position: relative;
+    overflow: hidden;
+    padding: 2rem 1rem;
+    z-index: 1; 
+}
+
+/* Background image as pseudo-element */
+.main-container::before {
+    content: "";
+    position: absolute;
+    top: -159px;
+    left: 717px;
+    width: 828px;
+    height: 246px;
+    background-image: url("../../../../../assets/images/landing/image.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    opacity: 1;
+    transform: rotate(0deg);
+    z-index: -1;
+}
+
+
+.main-container::after {
+    content: "";
+    position: absolute;
+    top: 318px;                 /* Place at the top of the container */
+    left: -61px;
+    width: 120%;
+    height: 100%;           /* Cover the full container height */
+    background-image: url("../../../../../assets/images/landing/footer.png");
+    background-repeat: no-repeat;
+    background-size: contain; /* or 100% 100% if you want to stretch it */
+    background-position: bottom bottom;
+    z-index: 0; 
+    opacity: 0.3;           /* Allows text to show over image */
+    pointer-events: none;   /* Prevents image from interfering with clicks */
+}
+
+
+
+
+
+/* Headings */
+h1 {
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 2.2rem;
+    margin-top: 10px;
+    color: var(--ic-primary-font-color);
+}
+
+.first-heading {
+    color: #000080;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+/* Paragraph styling */
+.para-test {
+    max-width: 81%;
+    margin: 0 auto;
+    padding: 0 1rem;
+    text-align: justify;
+    text-align-last: center;
+    font-size: 1rem;
+}
+
+/* Stats box */
+.border-box {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin: 2rem auto 0 auto;
+    background-color: white;
+    border-radius: 15px;
+    max-width: 1000px;
+    // padding: 1.5rem;
+}
+
+.border-box > div {
+    flex: 1 1 200px;
+    padding: 1rem;
+    text-align: center;
+    background-color: white; /* Optional: try #fff for contrast */
+    border-radius: 10px;
+    position: relative;
+}
+
+
+
+.showImg {
+    background-image: url("../../../../../assets/images/landing/groupImg.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain; /* will auto scale image inside */
+    height: 350px;
+    width: 100%;
+}
+
+
+.benefits-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.benefit-item {
+    display: flex;
+    align-items: center;
+}
+
+.benefit-item p{
+    color: #000080;
+
+}
+
+.benefit-item img {
+    width: 25px;
+    height: 25px;
+    margin-top: -13px;
+    margin-right: 12px;
+    opacity: 1;
+    transform: rotate(0deg);
+}
+
+
+/* Tablet styles (≤768px) */
+@media screen and (max-width: 768px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .para-test {
+        font-size: 0.95rem;
+        padding: 0 0.5rem;
+    }
+
+    .showImg {
+        background-size: 200px 220px;
+        height: 250px;
+    }
+    
+}
+
+/* Mobile styles (≤480px) */
+@media screen and (max-width: 480px) {
+    
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    .para-test {
+        font-size: 0.9rem;
+        padding: 0 1rem;
+    }
+
+    .showImg {
+        background-size: 150px 160px;
+        height: 200px;
+    }
+
+    .benefit-item img {
+        width: 20px;
+        height: 20px;
+        margin-top: -18px;
+    }
+
+    .benefit-item p {
+        font-size: 0.95rem;
+    }
+
+  
+}
