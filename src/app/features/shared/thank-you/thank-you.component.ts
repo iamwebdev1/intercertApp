@@ -15,8 +15,8 @@ export class ThankYouComponent implements OnInit {
   currentYear: number = new Date().getFullYear();
 
   constructor(
-    private seo: SeoService,
-    private renderer: Renderer2
+    private readonly seo: SeoService,
+    private readonly renderer: Renderer2
   ) {}
 
   ngOnInit(): void {

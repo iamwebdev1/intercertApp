@@ -1,4 +1,4 @@
-import { Component, OnInit, Renderer2 } from '@angular/core';
+import { Component, Renderer2 } from '@angular/core';
 
 @Component({
   selector: 'app-landing',
@@ -7,7 +7,7 @@ import { Component, OnInit, Renderer2 } from '@angular/core';
 })
 export class LandingComponent {
 
-    constructor(private renderer: Renderer2) {}
+    constructor(private readonly renderer: Renderer2) {}
 
   ngOnInit(): void {
     this.addGoogleTagManager();
