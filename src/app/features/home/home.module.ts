@@ -38,6 +38,11 @@ import { NewsletterComponent } from './components/newsletter/newsletter.componen
     SharedModule,
     NewsletterComponent
 
+  ],
+   exports: [
+    NewComponent,
+    ClienteleComponent,
+    TestimonialsComponent
   ]
 })
 export class HomeModule { }

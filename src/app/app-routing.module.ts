@@ -13,6 +13,10 @@ const routes: Routes = [
     path: 'about',
     loadChildren: () => import('./features/about/about.module').then(m => m.AboutModule)
   },
+   {
+    path: 'lp/iso-cert',
+    loadChildren: () => import('./features/landing/landing.module').then(m => m.LandingModule)
+  },
   {
     path: 'resources/certification-process',
     loadChildren: () => import('./features/certification-process/certification-process.module').then(m => m.CertificationProcessModule)

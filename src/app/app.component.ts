@@ -33,15 +33,16 @@ this.router.events
     this.canonicalService.setCanonicalURL(fullUrl);
 
     // --- Handle hiding ---
-    if (component === PageNotFoundComponent) {
+      if (
+      component === PageNotFoundComponent ||
+      this.router.url.includes('contactus') ||
+      this.router.url.includes('lp/iso-cert')
+    ) {
       this.isHideCallToAction = true;
-      this.isHideFooter = false; // show footer on 404
+      this.isHideFooter = false; // merged branch
     } else if (this.router.url.includes('thank-you')) {
       this.isHideCallToAction = true;
       this.isHideFooter = true;
-    } else if (this.router.url.includes('contactus')) {
-      this.isHideCallToAction = true;
-      this.isHideFooter = false;
     } else {
       this.isHideCallToAction = false;
       this.isHideFooter = false;
