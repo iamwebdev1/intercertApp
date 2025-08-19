@@ -11,7 +11,7 @@ export class FaqComponent implements OnInit {
   faqs: any[] = [];
   mainUrl = environment.baseUrl; 
 
-  constructor(private http: HttpClient) {}
+  constructor(private readonly http: HttpClient) {}
 
   ngOnInit(): void {
     this.http.get<any[]>(`${this.mainUrl}/faqs/`)

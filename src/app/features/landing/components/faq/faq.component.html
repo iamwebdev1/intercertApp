@@ -7,8 +7,13 @@
         class="faq-card"
         *ngFor="let faq of faqs; let i = index"
         (click)="toggleFaq(i)"
+        (keydown.enter)="toggleFaq(i)"
+        (keydown.space)="toggleFaq(i)"
+        tabindex="0"
+        role="button"
         [class.active]="faq.open"
-      >
+        >
+
         <div class="faq-question">
           <span>{{ faq.question }}</span>
           <span class="icon">{{ faq.open ? '−' : '+' }}</span>

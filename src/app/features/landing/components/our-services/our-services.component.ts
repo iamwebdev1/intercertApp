@@ -23,7 +23,7 @@ export class OurServicesComponent {
   statValue: any;
   baseUrl = environment.baseUrl;
 
-  constructor(private http: HttpService, private router: Router) { }
+  constructor(private readonly http: HttpService, private readonly router: Router) { }
 
   ngOnInit() {
     this.onLoadServices();

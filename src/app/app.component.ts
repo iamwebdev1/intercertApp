@@ -39,14 +39,13 @@ this.router.events
     } else if (this.router.url.includes('thank-you')) {
       this.isHideCallToAction = true;
       this.isHideFooter = true;
-    } else if (this.router.url.includes('contactus')) {
+    } else if (
+      this.router.url.includes('contactus') ||
+      this.router.url.includes('lp/iso-cert')
+    ) {
       this.isHideCallToAction = true;
       this.isHideFooter = false;
-    } else if (this.router.url.includes('lp/iso-cert')) {
-      this.isHideCallToAction = true;
-      this.isHideFooter = false;
-    }
-      else {
+    } else {
       this.isHideCallToAction = false;
       this.isHideFooter = false;
     }

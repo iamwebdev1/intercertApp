@@ -27,10 +27,10 @@ export class LandingContactComponent implements OnInit, AfterViewInit {
   landingFormUrl = '/MainContactForm_api';
 
   constructor(
-    private fb: FormBuilder,
-    private http: HttpService,
-    private snackBar: MatSnackBar,
-    private router: Router
+    private readonly fb: FormBuilder,
+    private readonly http: HttpService,
+    private readonly snackBar: MatSnackBar,
+    private readonly router: Router
   ) {
     this.contactForm = this.fb.group({
       firstName: [
@@ -57,7 +57,7 @@ export class LandingContactComponent implements OnInit, AfterViewInit {
         '',
         [
           Validators.required,
-          Validators.pattern(/^[0-9]{7,15}$/) // digits only, 7–15 length
+          Validators.pattern(/^\d{7,15}$/)
         ]
       ],
       query: [
@@ -71,7 +71,9 @@ export class LandingContactComponent implements OnInit, AfterViewInit {
     });
   }
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    // TODO: sonar logic will fix here
+  }
 
   ngAfterViewInit(): void {
     const input = this.phoneInput.nativeElement;

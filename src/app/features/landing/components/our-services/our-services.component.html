@@ -11,9 +11,10 @@
                         <div class="service-card">
                             <img
                             [src]="i % 2 === 0 ? '../../../../../assets/images/landing/img1.jpg' : '../../../../../assets/images/landing/img2.jpg'"
-                            alt="Service Image"
+                            [alt]="data.title"
                             class="service-img"
                             />
+
                             <div class="overlay-box">
                             <h5>{{ data.title }}</h5>
 
