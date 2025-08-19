@@ -6,18 +6,18 @@
       <div
         class="faq-card"
         *ngFor="let faq of faqs; let i = index"
-        (click)="toggleFaq(i)"
-        (keydown.enter)="toggleFaq(i)"
-        (keydown.space)="toggleFaq(i)"
-        tabindex="0"
-        role="button"
         [class.active]="faq.open"
+      >
+        <button
+          type="button"
+          class="faq-question"
+          (click)="toggleFaq(i)"
+          [attr.aria-expanded]="faq.open"
         >
-
-        <div class="faq-question">
           <span>{{ faq.question }}</span>
           <span class="icon">{{ faq.open ? '−' : '+' }}</span>
-        </div>
+        </button>
+
         <div class="faq-answer" *ngIf="faq.open">
           <p>{{ faq.answer }}</p>
         </div>

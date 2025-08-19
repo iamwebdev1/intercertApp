@@ -72,7 +72,7 @@ export class LandingContactComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit(): void {
-    // TODO: sonar logic will fix here
+    console.log("Landing Loaded")
   }
 
   ngAfterViewInit(): void {
