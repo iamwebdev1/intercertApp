@@ -94,7 +94,7 @@ export class LandingContactComponent implements OnInit, AfterViewInit {
 
     const formData = {
       f_name: this.contactForm.value.firstName,
-      l_name: this.contactForm.value.lastName || '',
+      l_name: this.contactForm.value.lastName || 'NULL',
       email: this.contactForm.value.email,
       service: this.contactForm.value.service,
       phone: fullPhone,
