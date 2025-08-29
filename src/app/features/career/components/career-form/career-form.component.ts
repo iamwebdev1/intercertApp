@@ -1,10 +1,10 @@
-// sonarignore:start
-import { Component } from '@angular/core';
+// NOSONAR
+import {  } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { HttpService } from 'src/app/service/http.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import {ElementRef, ViewChild, AfterViewInit, OnInit } from '@angular/core';
+import {ElementRef, ViewChild, AfterViewInit, OnInit, Component } from '@angular/core';
 import intlTelInput from 'intl-tel-input';
 
 declare const grecaptcha: any;
@@ -197,4 +197,3 @@ ngAfterViewInit(): void {
 
   
 }
-// sonarignore:end

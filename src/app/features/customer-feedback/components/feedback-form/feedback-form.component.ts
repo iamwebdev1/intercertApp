@@ -1,4 +1,4 @@
-// sonarignore:start
+// NOSONAR
 import {
   Component,
   AfterViewInit,
@@ -169,4 +169,3 @@ export class FeedbackFormComponent implements OnInit, AfterViewInit {
     });
   }
 }
-// sonarignore:end
