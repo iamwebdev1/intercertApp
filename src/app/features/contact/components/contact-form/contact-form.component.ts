@@ -43,8 +43,8 @@ export class ContactFormComponent implements OnInit, AfterViewInit {
     private http: HttpService,
     private matSnackBar: MatSnackBar,
     private sanitizer: DomSanitizer,
-    private router: Router,
-    private recaptcha: RecaptchaService
+    private readonly router: Router,
+    private readonly recaptcha: RecaptchaService
 
   ) {
     this.contactForm = this.fb.group({

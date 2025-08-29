@@ -11,7 +11,7 @@ import { HttpService } from 'src/app/service/http.service';
 import intlTelInput from 'intl-tel-input';
 
 // 👇 declare reCAPTCHA globally (outside class)
-declare var grecaptcha: any;
+declare const grecaptcha: any;
 
 @Component({
   selector: 'app-feedback-form',

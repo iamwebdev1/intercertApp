@@ -3,10 +3,10 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { HttpService } from 'src/app/service/http.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import {ElementRef, ViewChild, AfterViewInit } from '@angular/core';
+import {ElementRef, ViewChild, AfterViewInit, OnInit } from '@angular/core';
 import intlTelInput from 'intl-tel-input';
 
-declare var grecaptcha: any;
+declare const grecaptcha: any;
 
 
 @Component({
@@ -14,7 +14,7 @@ declare var grecaptcha: any;
   templateUrl: './career-form.component.html',
   styleUrls: ['./career-form.component.scss']
 })
-export class CareerFormComponent implements AfterViewInit{
+export class CareerFormComponent implements OnInit, AfterViewInit{
   @ViewChild('phoneInput', { static: false }) phoneInput!: ElementRef;
   iti: any;
 

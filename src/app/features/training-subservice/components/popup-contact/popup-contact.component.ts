@@ -12,7 +12,7 @@ import { ContactModel } from 'src/app/models/contact.model';
 import { HttpService } from 'src/app/service/http.service';
 import { environment } from 'src/environment/environment';
 
-declare var grecaptcha: any;
+declare const grecaptcha: any;
 
 @Component({
   selector: 'app-popup-contact',

@@ -1,4 +1,5 @@
 import { Injectable } from '@angular/core';
+import { environment } from 'src/environment/environment.prod';
 
 declare const grecaptcha: any;
 
@@ -6,13 +7,18 @@ declare const grecaptcha: any;
   providedIn: 'root'
 })
 export class RecaptchaService {
-  private siteKey = '6LdmULQrAAAAAIEdfbuA40l7d5asVQC9OtpJVtH8';
+  private readonly siteKey = environment.recaptcha.siteKey;
 
   execute(action: string): Promise<string> {
     return new Promise((resolve, reject) => {
-      if (!grecaptcha) return reject('reCAPTCHA not loaded');
+      if (!grecaptcha) {
+        return reject(new Error('reCAPTCHA not loaded')); // ✅ reject with Error
+      }
+
       grecaptcha.ready(() => {
-        grecaptcha.execute(this.siteKey, { action }).then(resolve).catch(reject);
+        grecaptcha.execute(this.siteKey, { action })
+          .then((token: string) => resolve(token))
+          .catch((err: any) => reject(new Error(err)));
       });
     });
   }
