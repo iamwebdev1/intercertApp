@@ -72,10 +72,14 @@
 </div>
                 
                   <!-- Query Message -->
+                   <h1></h1>
                   <div class="form-content">
                     <textarea rows="8" formControlName="message" placeholder="Your Query"></textarea>
                   </div>
-                
+                <div class="g-recaptcha"
+                    formControlName="captcha"
+                    data-sitekey="6LdmULQrAAAAAIEdfbuA40l7d5asVQC9OtpJVtH8">
+                </div>
                   <!-- Submit Button -->
                   <button type="submit" class="button mb-3">Send</button>
                 </form>

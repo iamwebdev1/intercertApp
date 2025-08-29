@@ -12,6 +12,9 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import intlTelInput from 'intl-tel-input';
 import { Router } from '@angular/router';
+import { RecaptchaService } from 'src/app/service/recaptcha.service';
+
+declare const grecaptcha: any;
 
 
 @Component({
@@ -40,7 +43,9 @@ export class ContactFormComponent implements OnInit, AfterViewInit {
     private http: HttpService,
     private matSnackBar: MatSnackBar,
     private sanitizer: DomSanitizer,
-    private router: Router
+    private router: Router,
+    private recaptcha: RecaptchaService
+
   ) {
     this.contactForm = this.fb.group({
       f_name: ['', Validators.required],
@@ -48,7 +53,8 @@ export class ContactFormComponent implements OnInit, AfterViewInit {
       email: ['', [Validators.required, Validators.email]],
       service: ['', Validators.required],
       phone: ['', Validators.required],
-      message: ['']
+      message: [''],
+      captcha: ['', Validators.required]
     });
   }
 
@@ -56,43 +62,58 @@ export class ContactFormComponent implements OnInit, AfterViewInit {
     this.loadAddress();
   }
 
-  ngAfterViewInit(): void {
-    const input = this.phoneInput.nativeElement;
+ngAfterViewInit(): void {
+  const input = this.phoneInput.nativeElement;
 
-    const itiInstance = intlTelInput(input, {
-      initialCountry: 'in',
-      separateDialCode: true,
-      utilsScript:
-        'https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js'
-    });
+  const itiInstance = intlTelInput(input, {
+    initialCountry: 'in',
+    separateDialCode: true,
+    utilsScript: 'https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js'
+  });
 
-    itiInstance.promise.then(() => {
-      this.iti = itiInstance;
+  itiInstance.promise.then(() => {
+    this.iti = itiInstance;
 
-      // Patch initial dial code
-      const dialCode = this.iti.getSelectedCountryData()?.dialCode;
+    const dialCode = this.iti.getSelectedCountryData()?.dialCode;
+    this.contactForm.patchValue({ phone: '' });
+
+    input.addEventListener('countrychange', () => {
       this.contactForm.patchValue({ phone: '' });
-
-      // Update dial code on country change
-      input.addEventListener('countrychange', () => {
-        const newDialCode = this.iti.getSelectedCountryData()?.dialCode;
-        this.contactForm.patchValue({ phone: '' }); // Clear input on country change
-      });
     });
+  });
 
-    // On input: allow only digits
-    input.addEventListener('input', () => {
-      const cleaned = input.value.replace(/\D/g, '').slice(0, 15);
-      this.contactForm.patchValue({ phone: cleaned });
-    });
+  input.addEventListener('input', () => {
+    const cleaned = input.value.replace(/\D/g, '').slice(0, 15);
+    this.contactForm.patchValue({ phone: cleaned });
+  });
 
-    // Optional: fix styling
-    const wrapper = input.parentElement;
-    if (wrapper?.classList.contains('iti')) {
-      wrapper.style.width = '100%';
-      wrapper.style.display = 'block';
-    }
+  const wrapper = input.parentElement;
+  if (wrapper?.classList.contains('iti')) {
+    wrapper.style.width = '100%';
+    wrapper.style.display = 'block';
   }
+
+const tryRenderCaptcha = () => {
+  const container = document.querySelector('.g-recaptcha');
+  if (container && typeof grecaptcha !== 'undefined') {
+    grecaptcha.render(container, {
+      sitekey: '6LdmULQrAAAAAIEdfbuA40l7d5asVQC9OtpJVtH8',
+      callback: (token: string) => {
+        // ✅ Save token in your form whenever captcha is solved
+        this.contactForm.patchValue({ captcha: token });
+      },
+      'expired-callback': () => {
+        this.contactForm.patchValue({ captcha: '' });
+      }
+    });
+  } else {
+    setTimeout(tryRenderCaptcha, 500);
+  }
+};
+
+  tryRenderCaptcha();
+}
+
 
   loadAddress() {
     this.http.get(this.addressListUrl).subscribe(response => {
@@ -135,7 +156,20 @@ export class ContactFormComponent implements OnInit, AfterViewInit {
     return;
   }
 
-  this.loading = true; // Start loader
+  // Get the recaptcha response from DOM
+
+
+  const recaptchaToken = this.contactForm.value.captcha;
+
+  if (!recaptchaToken) {
+    this.matSnackBar.open('Please verify reCAPTCHA', 'Close', {
+      duration: 4000,
+      horizontalPosition: 'center',
+    });
+    return;
+  }
+
+  this.loading = true;
 
   const dialCodeElement = document.querySelector('.iti__selected-dial-code');
   const dialCode = dialCodeElement ? dialCodeElement.textContent?.trim() : '';
@@ -144,18 +178,19 @@ export class ContactFormComponent implements OnInit, AfterViewInit {
 
   const formData = {
     ...this.contactForm.getRawValue(),
-    phone: fullPhone
+    phone: fullPhone,
+    captchaToken: recaptchaToken
   };
 
   this.http.post(this.contactFormUrl, formData).subscribe({
     next: response => {
       this.responseData = response;
-      this.loading = false; // Stop loader
+      this.loading = false;
       this.contactForm.reset();
       this.router.navigate(['/thank-you']);
     },
     error: () => {
-      this.loading = false; // Stop loader on error
+      this.loading = false;
       this.matSnackBar.open('Submission failed. Please try again.', 'Close', {
         duration: 4000,
         horizontalPosition: 'center',

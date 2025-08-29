@@ -27,7 +27,7 @@
             <p class="text-center">Uploading your resume will make filling out a job application easier.</p>
 
             <p class="text-center">Upload PDF file only (2 MB max)</p>
-
+            
             <div class="form-container pt-4">
                 <form [formGroup]="careerForm" (ngSubmit)="onSubmit()">
                     <div class="form-content">
@@ -125,6 +125,7 @@
                         </div>
                     </div>
                     <br>
+                    <div class="g-recaptcha"></div>
                     <div class="sendButton">
                         <button class="submit button mt-4">Apply</button>
                     </div>

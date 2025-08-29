@@ -12,6 +12,8 @@ import { ContactModel } from 'src/app/models/contact.model';
 import { HttpService } from 'src/app/service/http.service';
 import { environment } from 'src/environment/environment';
 
+declare var grecaptcha: any;
+
 @Component({
   selector: 'app-popup-contact',
   templateUrl: './popup-contact.component.html',
@@ -35,24 +37,37 @@ export class PopupContactComponent implements AfterViewInit {
     const itiInstance = intlTelInput(input, {
       initialCountry: 'in',
       separateDialCode: true,
-      utilsScript:
-        'https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js'
+      utilsScript: 'https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js'
     });
 
     itiInstance.promise.then(() => {
       this.iti = itiInstance;
 
-      // Reset phone on country change
+      // reset number if country changes
       input.addEventListener('countrychange', () => {
         this.data.phone = '';
       });
     });
 
-    // Optional input cleanup
+    // clean number
     input.addEventListener('input', () => {
       const cleaned = input.value.replace(/\D/g, '').slice(0, 15);
       this.data.phone = cleaned;
     });
+
+    // ✅ render reCAPTCHA widget
+    const container = document.getElementById('recaptcha-container');
+    if (container) {
+      grecaptcha.render(container, {
+        sitekey: '6LdmULQrAAAAAIEdfbuA40l7d5asVQC9OtpJVtH8',
+        callback: (token: string) => {
+          this.data.captcha = token;  // ✅ save token in model
+        },
+        'expired-callback': () => {
+          this.data.captcha = '';     // reset on expiry
+        }
+      });
+    }
   }
 
   onPhoneInput(event: any): void {
@@ -60,18 +75,31 @@ export class PopupContactComponent implements AfterViewInit {
     this.data.phone = input;
   }
 
-onSubmit(): void {
-  const dialCode =
-    document.querySelector('.iti__selected-dial-code')?.textContent?.trim() || '';
-  const fullPhone = `${dialCode} ${this.data.phone}`.trim();
+  onSubmit(): void {
+    // ✅ verify captcha token exists
+    if (!this.data.captcha) {
+      alert('⚠️ Please verify the captcha first.');
+      return;
+    }
 
-  // Send a copy of data with modified phone (do not mutate this.data.phone)
-  const submittedData = {
-    ...this.data,
-    phone: fullPhone
-  };
+    const dialCode =
+      document.querySelector('.iti__selected-dial-code')?.textContent?.trim() || '';
+    const fullPhone = `${dialCode} ${this.data.phone}`.trim();
 
-  this.dialogRef.close(submittedData);
-}
+    // safe copy
+    const submittedData: ContactModel = {
+      ...this.data,
+      phone: fullPhone,
+      captcha: this.data.captcha
+    };
 
+    // Close and pass data back to parent
+    this.dialogRef.close(submittedData);
+
+    // ✅ Reset captcha for reuse
+    if (typeof grecaptcha !== 'undefined') {
+      grecaptcha.reset();
+    }
+    this.data.captcha = '';
+  }
 }
