@@ -187,3 +187,14 @@ input[type="tel"] {
   0%   { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
+.g-recaptcha {
+  display: block !important;
+  visibility: visible !important;
+  height: auto !important;
+  margin-bottom: 1rem;
+}
+
+iframe[src*="recaptcha"] {
+  display: block !important;
+  visibility: visible !important;
+}

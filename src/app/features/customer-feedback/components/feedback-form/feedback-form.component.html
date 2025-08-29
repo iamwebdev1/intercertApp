@@ -168,9 +168,13 @@
                             Remarks/Suggestions
                             is required</span>
                     </div>
+                <div class="form-group pb-3">
+                <div class="g-recaptcha"></div>
+                </div>
 
                     <div class="buttons">
   <button class="button mt-2" [disabled]="isLoading">
+
     <span *ngIf="!isLoading">Submit</span>
     <span *ngIf="isLoading">
       <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
