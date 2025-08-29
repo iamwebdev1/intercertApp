@@ -65,18 +65,19 @@ ngAfterViewInit(): void {
     wrapper.style.marginTop = '0';
   }
 
-  // ✅ reCAPTCHA render fix
-  const tryRenderCaptcha = () => {
-    const container = document.querySelector('.g-recaptcha');
-    if (container && typeof grecaptcha !== 'undefined') {
-      grecaptcha.render(container, {
-        sitekey: '6LdmULQrAAAAAIEdfbuA40l7d5asVQC9OtpJVtH8'
-      });
-    } else {
-      setTimeout(tryRenderCaptcha, 500);
-    }
-  };
-  tryRenderCaptcha();
+  // CareerFormComponent
+const renderCaptcha = () => {
+  const recaptchaBox = document.querySelector('.g-recaptcha');
+  if (recaptchaBox && typeof grecaptcha !== 'undefined') {
+    grecaptcha.render(recaptchaBox, {
+      sitekey: '6LdmULQrAAAAAIEdfbuA40l7d5asVQC9OtpJVtH8'
+    });
+  } else {
+    setTimeout(renderCaptcha, 500);
+  }
+};
+renderCaptcha();
+
 }
 
 
