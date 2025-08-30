@@ -62,4 +62,9 @@ export class FooterComponent {
     this.router.navigate(['/resources/customer-feedback'])
     window.scrollTo(0, 0)
   }
+
+  onclickBlog() {
+    this.router.navigate(['blogs'])
+    window.scrollTo(0, 0)
+  }
 }
