@@ -11,6 +11,8 @@ import { HttpService } from 'src/app/service/http.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
 
+declare const grecaptcha: any;
+
 @Component({
   selector: 'app-landing-contact',
   templateUrl: './landing-contact.component.html',
@@ -38,43 +40,60 @@ export class LandingContactComponent implements OnInit, AfterViewInit {
       email: ['', [Validators.required, Validators.email]],
       service: ['', Validators.required],
       phone: ['', Validators.required],
-      query: ['', Validators.required]
+      query: ['', Validators.required],
+       recaptcha: ['', Validators.required] 
     });
   }
 
   ngOnInit(): void {}
 
-  ngAfterViewInit(): void {
+    ngAfterViewInit(): void {
     const input = this.phoneInput.nativeElement;
 
     this.iti = intlTelInput(input, {
       initialCountry: 'in',
       separateDialCode: true,
-      utilsScript:
-        'https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js'
+      utilsScript: 'https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js'
     });
 
-    // On input: allow only digits
     input.addEventListener('input', () => {
       const cleaned = input.value.replace(/\D/g, '').slice(0, 15);
       this.contactForm.patchValue({ phone: cleaned });
     });
 
-    // On country change: keep digits only
     input.addEventListener('countrychange', () => {
       const cleaned = input.value.replace(/\D/g, '').slice(0, 15);
       this.contactForm.patchValue({ phone: cleaned });
     });
 
-    // Fix wrapper styling
     const wrapper = input.parentElement;
     if (wrapper?.classList.contains('iti')) {
       wrapper.style.width = '100%';
       wrapper.style.display = 'block';
     }
+
+    // ✅ Render Google reCAPTCHA
+    const tryRenderCaptcha = () => {
+      const container = document.querySelector('.g-recaptcha');
+      if (container && typeof grecaptcha !== 'undefined') {
+        grecaptcha.render(container, {
+          sitekey: '6LdmULQrAAAAAIEdfbuA40l7d5asVQC9OtpJVtH8', // your site key
+          callback: (token: string) => {
+            this.contactForm.patchValue({ recaptcha: token });
+          },
+          'expired-callback': () => {
+            this.contactForm.patchValue({ recaptcha: '' });
+          }
+        });
+      } else {
+        setTimeout(tryRenderCaptcha, 500);
+      }
+    };
+    tryRenderCaptcha();
   }
 
-  onSubmit(): void {
+
+    onSubmit(): void {
     if (this.contactForm.invalid) {
       this.contactForm.markAllAsTouched();
       this.snackBar.open('Please fill all required fields correctly', 'Ok', {
@@ -84,9 +103,16 @@ export class LandingContactComponent implements OnInit, AfterViewInit {
       return;
     }
 
+    if (!this.contactForm.value.recaptcha) {
+      this.snackBar.open('Please verify the captcha first', 'Ok', {
+        horizontalPosition: 'center',
+        duration: 3000
+      });
+      return;
+    }
+
     this.loading = true;
 
-    // Get dial code
     const dialCodeElement = document.querySelector('.iti__selected-dial-code');
     const dialCode = dialCodeElement ? dialCodeElement.textContent?.trim() : '';
     const rawPhone = this.contactForm.value.phone;
@@ -98,7 +124,8 @@ export class LandingContactComponent implements OnInit, AfterViewInit {
       email: this.contactForm.value.email,
       service: this.contactForm.value.service,
       phone: fullPhone,
-      message: "From Landing page: "+this.contactForm.value.query
+      message: "From Landing page: " + this.contactForm.value.query,
+      captchaToken: this.contactForm.value.recaptcha
     };
 
     this.http.post(this.landingFormUrl, formData).subscribe({

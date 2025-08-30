@@ -44,7 +44,9 @@
           </div>
 
           <textarea formControlName="query" placeholder="Your Query"></textarea>
-
+          <div class="form-group pb-3">
+            <div class="g-recaptcha"></div>
+          </div>
           <button type="submit" [disabled]="loading">
             <span *ngIf="!loading">Send</span>
             <span *ngIf="loading" class="loader"></span>
