@@ -32,7 +32,7 @@ export class RecaptchaService {
 
       const script = document.createElement('script');
       script.id = 'recaptcha-script';
-      script.src = 'https://www.google.com/recaptcha/api.js';
+      script.src = 'https://www.google.com/recaptcha/api.js?render=explicit';
       script.async = true;
       script.defer = true;
       document.body.appendChild(script);
@@ -42,8 +42,27 @@ export class RecaptchaService {
     });
   };
 
-  loadScript().then(() => this.renderV2(containerSelector, callback));
+  loadScript()
+    .then(() => this.attemptRender(containerSelector, callback))
+    .catch(err => console.error(err));
 }
+
+private attemptRender(containerSelector: string, callback: (token: string) => void) {
+  const tryRender = () => {
+    const container = document.querySelector(containerSelector) as HTMLElement;
+    if (container && typeof grecaptcha !== 'undefined' && grecaptcha.render) {
+      grecaptcha.render(container, {
+        sitekey: this.siteKey,
+        callback,
+        'expired-callback': () => callback('')
+      });
+    } else {
+      setTimeout(tryRender, 200); // retry until ready
+    }
+  };
+  tryRender();
+}
+
 
 private renderV2(containerSelector: string, callback: (token: string) => void) {
   const attemptRender = () => {
