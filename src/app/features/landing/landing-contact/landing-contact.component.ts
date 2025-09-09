@@ -10,8 +10,7 @@ import intlTelInput from 'intl-tel-input';
 import { HttpService } from 'src/app/service/http.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
-
-declare const grecaptcha: any;
+import { RecaptchaService } from 'src/app/service/recaptcha.service'; // ✅ import recaptcha service
 
 @Component({
   selector: 'app-landing-contact',
@@ -32,7 +31,8 @@ export class LandingContactComponent implements OnInit, AfterViewInit {
     private fb: FormBuilder,
     private http: HttpService,
     private snackBar: MatSnackBar,
-    private router: Router
+    private router: Router,
+    private recaptchaService: RecaptchaService // ✅ inject
   ) {
     this.contactForm = this.fb.group({
       firstName: ['', [Validators.required, Validators.minLength(2)]],
@@ -48,6 +48,16 @@ export class LandingContactComponent implements OnInit, AfterViewInit {
   ngOnInit(): void {}
 
   ngAfterViewInit(): void {
+    this.setupPhoneInput();
+
+    // ✅ Load reCAPTCHA v2 checkbox
+    this.recaptchaService.loadV2('.g-recaptcha', (token: string) => {
+    console.log('reCAPTCHA token:', token); // ✅ debug
+    this.contactForm.patchValue({ recaptcha: token });
+  });
+  }
+
+  private setupPhoneInput(): void {
     const input = this.phoneInput.nativeElement;
 
     this.iti = intlTelInput(input, {
@@ -72,29 +82,6 @@ export class LandingContactComponent implements OnInit, AfterViewInit {
       wrapper.style.width = '100%';
       wrapper.style.display = 'block';
     }
-
-    // ✅ Setup Google reCAPTCHA
-    this.setupCaptcha();
-  }
-
-  private setupCaptcha(): void {
-    const attemptRender = () => {
-      const container = document.querySelector('.g-recaptcha');
-      if (container && typeof grecaptcha !== 'undefined') {
-        grecaptcha.render(container, {
-          sitekey: '6LdmULQrAAAAAIEdfbuA40l7d5asVQC9OtpJVtH8', // your site key
-          callback: (token: string) => {
-            this.contactForm.patchValue({ recaptcha: token });
-          },
-          'expired-callback': () => {
-            this.contactForm.patchValue({ recaptcha: '' });
-          }
-        });
-      } else {
-        setTimeout(attemptRender, 500);
-      }
-    };
-    attemptRender();
   }
 
   onSubmit(): void {
