@@ -50,11 +50,13 @@ export class LandingContactComponent implements OnInit, AfterViewInit {
   ngAfterViewInit(): void {
     this.setupPhoneInput();
 
-    // ✅ Load reCAPTCHA v2 checkbox
-    this.recaptchaService.loadV2('.g-recaptcha', (token: string) => {
-    console.log('reCAPTCHA token:', token); // ✅ debug
-    this.contactForm.patchValue({ recaptcha: token });
-  });
+    // Delay until Angular renders the DOM
+    setTimeout(() => {
+      this.recaptchaService.loadV2('.g-recaptcha', (token: string) => {
+        console.log('reCAPTCHA token:', token);
+        this.contactForm.patchValue({ recaptcha: token });
+      });
+    }, 0);
   }
 
   private setupPhoneInput(): void {
