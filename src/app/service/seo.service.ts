@@ -2,10 +2,11 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Meta, Title } from '@angular/platform-browser';
+import { environment } from '../../environment/environment';  
 
 @Injectable({ providedIn: 'root' })
 export class SeoService {
-  private baseUrl = 'http://127.0.0.1:8000/meta'; // adjust
+  private baseUrl = environment.baseUrl+'/meta'; // Base URL for your API
 
   constructor(
     private http: HttpClient,
