@@ -1,12 +1,9 @@
-import { HttpClient } from '@angular/common/http';
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { HttpService } from 'src/app/service/http.service';
 import { LoaderService } from 'src/app/service/loader.service';
 import { environment } from 'src/environment/environment';
-import { DomSanitizer } from '@angular/platform-browser';
-import { Title, Meta } from '@angular/platform-browser'; 
-
+import { DomSanitizer, Meta, Title } from '@angular/platform-browser';  // ✅ added
 
 @Component({
   selector: 'app-blog-inner',
@@ -15,63 +12,70 @@ import { Title, Meta } from '@angular/platform-browser';
 })
 export class BlogInnerComponent {
   blogData: any;
-  blogValue: any;
-  innerBlog: any;
-  innerBlogData: any;
+  longData: any;
   blogUrl = '/NewBlogs_detail_api';
   baseUrl = environment.baseUrl;
-  longData:any;
-  
-  constructor(private titleService: Title, private meta: Meta, private http: HttpService,   private sanitizer: DomSanitizer,private activatedRoute: ActivatedRoute, private loader: LoaderService) { }
+
+  constructor(
+    private http: HttpService,
+    private sanitizer: DomSanitizer,
+    private activatedRoute: ActivatedRoute,
+    private loader: LoaderService,
+    private titleService: Title,   // ✅ added
+    private meta: Meta             // ✅ added
+  ) {}
 
   ngOnInit() {
     this.activatedRoute.paramMap.subscribe(params => {
-      params.get('url');
-      this.loadBlogDataId(params.get('url'));
-    })
+      const blogUrl = params.get('url');
+      if (blogUrl) {
+        this.loadBlogDataId(blogUrl);
+      }
+    });
   }
 
-
-  loadBlogDataId(id: any) {
+  loadBlogDataId(id: string) {
     this.loader.show();
-    let url = this.blogUrl + '/' + id;
+    const url = this.blogUrl + '/' + id;
     this.http.get(url).subscribe(response => {
       this.blogData = response;
-      console.log(this.blogData)
-      if (this.blogData) {
+
+      if (this.blogData?.long_description) {
         this.longData = this.sanitizer.bypassSecurityTrustHtml(this.blogData.long_description);
-        console.log(this.longData)
-       }
-      if (this.blogData?.blog_meta?.length > 0) {
-        this.updateMetaTags(this.blogData.blog_meta);  
       }
+
+      // ✅ Update meta tags for blogs directly
+      if (this.blogData?.blog_meta) {
+        this.updateMetaTags(this.blogData.blog_meta);
+      }
+
       this.loader.hide();
-    })
+    });
   }
 
+  private updateMetaTags(metaData: any) {
+    this.titleService.setTitle(metaData.title || '');
 
-  updateMetaTags(serviceData: any) {
-    this.titleService.setTitle(serviceData[0].title);
-    this.meta.addTags([
-      { name: 'description', content: serviceData[0].description },
-      { name: 'keywords', content: serviceData[0].keywords },
-      { name: 'author', content: serviceData[0].author },
-      { name: 'robots', content: serviceData[0].robots },
-      { name: 'googlebot', content: serviceData[0].googlebot },
-      { name: 'language', content: serviceData[0].language },
-      { name: 'google-site-verification', content: serviceData[0].google_site_verification },
-      { property: 'og:url', content: serviceData[0].og_url },
-      { property: 'og:type', content: serviceData[0].og_type },
-      { property: 'og:title', content: serviceData[0].og_title },
-      { property: 'og:description', content: serviceData[0].og_desc },
-      { property: 'og:image', content: serviceData[0].og_image },
-      { name: 'twitter:card', content: serviceData[0].twitter_card },
-      { name: 'twitter:domain', content: serviceData[0].twitter_domain },
-      { name: 'twitter:url', content: serviceData[0].twitter_url },
-      { name: 'twitter:title', content: serviceData[0].twitter_title },
-      { name: 'twitter:description', content: serviceData[0].twitter_description },
-      { name: 'twitter:image', content: serviceData[0].twitter_image }
-    ]);
+    this.meta.updateTag({ name: 'description', content: metaData.description || '' });
+    this.meta.updateTag({ name: 'keywords', content: metaData.keywords || '' });
+    this.meta.updateTag({ name: 'author', content: metaData.author || '' });
+    this.meta.updateTag({ name: 'robots', content: metaData.robots || '' });
+    this.meta.updateTag({ name: 'googlebot', content: metaData.googlebot || '' });
+    this.meta.updateTag({ name: 'language', content: metaData.language || '' });
+
+    // Open Graph
+    this.meta.updateTag({ property: 'og:url', content: metaData.og_url || window.location.href });
+    this.meta.updateTag({ property: 'og:type', content: metaData.og_type || 'website' });
+    this.meta.updateTag({ property: 'og:title', content: metaData.og_title || metaData.title || '' });
+    this.meta.updateTag({ property: 'og:description', content: metaData.og_desc || metaData.description || '' });
+    this.meta.updateTag({ property: 'og:image', content: metaData.og_image || '' });
+
+    // Twitter
+    this.meta.updateTag({ name: 'twitter:card', content: metaData.twitter_card || 'summary_large_image' });
+    this.meta.updateTag({ name: 'twitter:domain', content: metaData.twitter_domain || '' });
+    this.meta.updateTag({ name: 'twitter:url', content: metaData.twitter_url || window.location.href });
+    this.meta.updateTag({ name: 'twitter:title', content: metaData.twitter_title || metaData.title || '' });
+    this.meta.updateTag({ name: 'twitter:description', content: metaData.twitter_description || metaData.description || '' });
+    this.meta.updateTag({ name: 'twitter:image', content: metaData.twitter_image || '' });
   }
-
 }
