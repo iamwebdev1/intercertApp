@@ -2,6 +2,7 @@ import { Component, Input } from '@angular/core';
 import { Router } from '@angular/router';
 import { HttpService } from 'src/app/service/http.service';
 import { environment } from 'src/environment/environment';
+import { SeoService } from '../../../../service/seo.service';
 
 @Component({
   selector: 'app-blog-list',
@@ -17,9 +18,10 @@ export class BlogListComponent {
   baseUrl = environment.baseUrl;
 
 
-  constructor(private route: Router, private http: HttpService) { }
+  constructor(private route: Router, private http: HttpService,private seo: SeoService) { }
 
   ngOnInit() {
+    this.seo.loadMeta('blogs');
     this.onLoadBlogData();
   }
 

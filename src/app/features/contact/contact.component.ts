@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { BannerComponent } from './components/banner/banner.component';
 import { ContactFormComponent } from './components/contact-form/contact-form.component';
 import { GlobalLocationComponent } from './components/global-location/global-location.component';
+import { SeoService } from '../../service/seo.service';
 
 @Component({
   selector: 'app-contact',
@@ -16,4 +17,12 @@ import { GlobalLocationComponent } from './components/global-location/global-loc
     GlobalLocationComponent
   ]
 })
-export class ContactComponent { }
+export class ContactComponent { 
+
+  constructor(private seo: SeoService) {}
+      
+        ngOnInit() {
+          this.seo.loadMeta('contactus');
+        }
+  
+}

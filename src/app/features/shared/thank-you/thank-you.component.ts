@@ -21,10 +21,9 @@ export class ThankYouComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    // Update SEO meta tags
-    this.seo.updateMeta('Thank You', '', 'noindex, nofollow');
+  
+        this.seo.loadMeta('thank-you');
+      
 
-    // Load GTM + Meta Pixel via service
-    this.trackingService.loadAdTrackingScripts();
   }
 }
