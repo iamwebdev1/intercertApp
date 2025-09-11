@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { SeoService } from '../../service/seo.service';
+
 
 @Component({
   selector: 'app-cerification-verification',
@@ -6,5 +8,11 @@ import { Component } from '@angular/core';
   styleUrls: ['./cerification-verification.component.scss']
 })
 export class CerificationVerificationComponent {
+
+  constructor(private seo: SeoService) {}
+  
+    ngOnInit() {
+      this.seo.loadMeta('resources/certification-verification');
+    }
 
 }

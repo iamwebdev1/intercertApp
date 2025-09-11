@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { SeoService } from '../../service/seo.service';
 
 @Component({
   selector: 'app-customer-feedback',
@@ -6,5 +7,10 @@ import { Component } from '@angular/core';
   styleUrls: ['./customer-feedback.component.scss']
 })
 export class CustomerFeedbackComponent {
+  constructor(private seo: SeoService) {}
+    
+      ngOnInit() {
+        this.seo.loadMeta('resources/customer-feedback');
+      }
 
 }
