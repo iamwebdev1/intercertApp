@@ -11,8 +11,7 @@
                             <h4 class="pt-3">{{item.title}}</h4>
                             <p class="desc">{{item.short_description}}</p>
                         </div>
-                        <!-- <a (click)="onClickBlog(item.url)"><button>Read More</button></a> -->
-                        <button [routerLink]="['/blogs', item.url]">Read More</button>
+                        <a (click)="onClickBlog(item.url)"><button>Read More</button></a>
                     </div>
                 </div>
             </ngx-slick-carousel>
