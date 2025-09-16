@@ -110,9 +110,21 @@ ul {
     margin-top: 25px;
 }
 
+
+
 .content .text {
     width: 31%;
     margin: 10px 12px;
+}
+
+.text a{
+    color: black;
+    text-decoration: none;
+}
+
+.text a:hover{
+    color: var(--ic-primary-font-color);
+    text-decoration: none;
 }
 
 .subtext{

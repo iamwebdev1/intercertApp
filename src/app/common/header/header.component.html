@@ -1,12 +1,12 @@
 <header>
     <div class="res">
-        <a (click)="home()"><img src="assets/images/home/image 20.png" class="logo" alt="logo"></a>
+        <a href="/home"><img src="assets/images/home/image 20.png" class="logo" alt="logo"></a>
         <a class="menu"><img (click)="openSidenav()" src="assets/images/icons/hamberger-menu.svg" /></a>
     </div>
     <nav class="second-nav">
-        <a (click)="home()"><img class="logo" src="assets/images/home/image 20.png" alt="intercert logo" /></a>
+        <a href="/home"><img class="logo" src="assets/images/home/image 20.png" alt="intercert logo" /></a>
         <ul class="nav-links">
-            <li><a (click)="about()">About Us</a></li>
+            <li><a href="/about">About Us</a></li>
             <li (mouseenter)="showSubnav = true" (mouseleave)="showSubnav = true">
                 <a>Services <img class="img-fluid chevron-img ms-2" src="assets/images/icons/Vector 165.svg" alt=""></a>
                 <div *ngIf="showSubnav">
@@ -21,7 +21,7 @@
                     <app-resource-subnav (resourceClicked)="resSubnav = false"></app-resource-subnav>
                 </div>
             </li>
-            <li (click)="contact()"><a>Contact Us</a></li>
+            <li href="/contactus"><a>Contact Us</a></li>
             <div *ngIf="hideSearchBar" class="searchbar">
                 <p-autoComplete class="custom-autocomplete search" [suggestions]="filteredLists" (completeMethod)="searchService($event)"
                     field="title_text" [(ngModel)]="selectedService" (onSelect)="onServiceSelect($event)"

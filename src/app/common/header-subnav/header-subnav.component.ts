@@ -61,21 +61,35 @@ export class HeaderSubnavComponent {
     }
   }
 
-  onClickHoveredData(data: any, index: number) {
-    if (data) {
-      let mainUrl = data.service_nav_ctg.url;
-      let url = mainUrl + '/' + data.url_string;
-      this.router.navigate([url]);
-      this.selectedIndex = index;
-      window.scrollTo(0, 0);
-      this.onProductClick();
-    }
+
+  getDataUrl(data: any): string {
+  if (data && data.service_nav_ctg && data.service_nav_ctg.url && data.url_string) {
+    return `/${data.service_nav_ctg.url}/${data.url_string}`;
   }
+  return '#';
+}
+
+onClickHoveredData(event: Event, data: any, index: number) {
+  event.preventDefault(); // Prevent default link behavior
+  
+  if (data) {
+    let mainUrl = data.service_nav_ctg.url;
+    let url = mainUrl + '/' + data.url_string;
+    this.router.navigate([url]);
+    this.selectedIndex = index;
+    window.scrollTo(0, 0);
+    this.onProductClick();
+  }
+}
+
+
   onProductClick() {
     this.productClicked.emit();
   }
 
-  onSubMenuClick(path: any) {
+  onSubMenuClick(event: Event, path: any) {
+    event.preventDefault(); // Prevent default link behavior
+    
     this.router.navigate([path]);
     window.scrollTo(0, 0);
     this.onProductClick();

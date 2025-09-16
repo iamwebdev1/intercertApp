@@ -88,9 +88,24 @@ export class NewComponent implements OnInit {
     ]
   }
 
-  onClickBlog(id:any){
-    this.router.navigate(['blogs', id]);
-    window.scrollTo(0,0)
+  // onClickBlog(id:any){
+  //   this.router.navigate(['blogs', id]);
+  //   window.scrollTo(0,0)
+  // }
+
+  // Generate the href URL
+  getBlogUrl(url: string): string {
+    return `/blogs/${url}`;
+  }
+
+  // Handle click event with prevention of default behavior
+  onClickBlog(event: Event, url: string): void {
+    // Prevent default anchor behavior
+    event.preventDefault();
+    
+    // Use Angular router for navigation
+    this.router.navigate(['blogs', url]);
+    window.scrollTo(0, 0);
   }
 
 }

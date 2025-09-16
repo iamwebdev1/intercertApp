@@ -86,6 +86,20 @@ h5 a {
 }
 
 
+.service-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  
+  &:focus {
+    outline: 2px solid var(--ic-primary-font-color);
+    outline-offset: 2px;
+    border-radius: 14px;
+  }
+}
+
+
 .slick-prev3:before {
     font-family: "slick" !important;
     font-size: 26px !important;
