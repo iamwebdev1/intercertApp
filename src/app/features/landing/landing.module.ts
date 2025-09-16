@@ -19,7 +19,7 @@ import { FaqComponent } from './components/faq/faq.component';
     OurServicesComponent,
     CompanyStatsComponent,
     ClientTrustComponent,
-    FaqComponent
+    FaqComponent,
   ],
   imports: [
     CommonModule,

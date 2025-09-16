@@ -17,6 +17,7 @@ const routes: Routes = [
     path: 'lp/iso-cert',
     loadChildren: () => import('./features/landing/landing.module').then(m => m.LandingModule)
   },
+  
   {
     path: 'resources/certification-process',
     loadChildren: () => import('./features/certification-process/certification-process.module').then(m => m.CertificationProcessModule)
@@ -48,6 +49,10 @@ const routes: Routes = [
   {
     path: 'resources/customer-feedback',
     loadChildren: () => import('./features/customer-feedback/customer-feedback.module').then(m => m.CustomerFeedbackModule)
+  },
+    {
+    path: 'lp/iso14064',
+    loadChildren: () => import('./features/landings/iso14064/iso14064.module').then(m => m.Iso14064Module)
   },
   {
     path: 'services/governance-risk-compliance',
