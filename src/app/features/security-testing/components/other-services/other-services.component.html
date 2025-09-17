@@ -10,15 +10,7 @@
                     <span><img src="assets/images/icons/Vector 61.svg" alt="right"></span>
                 </div>
                 <ngx-slick-carousel class="carousel2 pt-3" #slickModal="slick-carousel" [config]="slideconfig">
-                    <!-- <div ngxSlickItem class="item" *ngFor="let item of secSix.stcmain_sec_six_list">
-                        <div (click)="onSubMenuClick(item.url)">
-                            <img  class="main-img img-fluid" [src]=" item.img" alt="">
-                            <div class="overlay"></div>
-                            <div class="text">
-                                <h5><a class="text-white text-decoration-none" >{{item.list_text}}</a></h5>
-                            </div>
-                        </div>
-                    </div> -->
+                    
                     <div ngxSlickItem class="item" *ngFor="let item of secSix.stcmain_sec_six_list">
                         <a [href]="getServiceUrl(item.url)" 
                         (click)="onSubMenuClick($event, item.url)"
