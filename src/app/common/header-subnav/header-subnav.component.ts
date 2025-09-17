@@ -9,6 +9,7 @@ import { forkJoin } from 'rxjs';
   templateUrl: './header-subnav.component.html',
   styleUrls: ['./header-subnav.component.scss']
 })
+
 export class HeaderSubnavComponent {
   navCategoryUrl = '/ServiceNavCatg_api';
   navApi = '/ServiceNav_api';
@@ -39,19 +40,7 @@ export class HeaderSubnavComponent {
   }
 
 
-  // onLoadNavCategory() {
-  //   this.http.get(this.navCategoryUrl).subscribe(response => {
-  //     this.navCategoryData = response;
-  //   })
-  // }
-
-
-  // onLoadNav() {
-  //   this.http.get(this.navApi).subscribe(response => {
-  //     this.navbarData = response;
-  //     console.log(this.navbarData)
-  //   })
-  // }
+ 
 
   onMouseEnter(navId: any, index: number) {
     if (this.navbarData) {
@@ -62,12 +51,20 @@ export class HeaderSubnavComponent {
   }
 
 
-  getDataUrl(data: any): string {
-  if (data && data.service_nav_ctg && data.service_nav_ctg.url && data.url_string) {
+//   getDataUrl(data: any): string {
+//   if (data && data.service_nav_ctg && data.service_nav_ctg.url && data.url_string) {
+//     return `/${data.service_nav_ctg.url}/${data.url_string}`;
+//   }
+//   return '#';
+// }
+
+getDataUrl(data: any): string {
+  if (data?.service_nav_ctg?.url && data?.url_string) {
     return `/${data.service_nav_ctg.url}/${data.url_string}`;
   }
   return '#';
 }
+
 
 onClickHoveredData(event: Event, data: any, index: number) {
   event.preventDefault(); // Prevent default link behavior

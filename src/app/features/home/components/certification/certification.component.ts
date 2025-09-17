@@ -28,10 +28,11 @@ export class CertificationComponent implements OnInit {
   @ViewChild('slickModal') slickModal!: SlickCarouselComponent;
  
   constructor(
-    private http: HttpService, 
-    private loader: LoaderService, 
-    private router: Router
+    readonly http: HttpService, 
+    readonly loader: LoaderService, 
+    readonly router: Router
   ) {}
+
  
   ngOnInit() {
     this.loader.show();

@@ -1,52 +1,53 @@
 <div class="main-container py-5">
-    <div class="top text-center">
-        <h2 class="">Explore Our Top-Rated Certifications and Cutting Edge GRC Solutions</h2>
-    </div>
-    <div class="content web">
-        <ngx-slick-carousel class="carousel2" #slickModal="slick-carousel" [config]="slideconfig">
-            <div ngxSlickItem class="item" *ngFor="let item of certificationData">
-                <div class="slick-heading">
-                    <h3 class="spantag text">{{item.tagline}}</h3>
-                </div>
-                <!-- Updated with clickable div that simulates href behavior -->
-                <div class="py-3 allImages" 
-                     [attr.data-href]="item.url" 
-                     (click)="onClickImage(item.url)"
-                     [style.cursor]="'pointer'"
-                     tabindex="0"
-                     (keydown.enter)="onClickImage(item.url)"
-                     (keydown.space)="onClickImage(item.url); $event.preventDefault()">
-                    <img class="client-img" [src]="item.image" [alt]="item.title">
-                    <div class="overlay">
-                        <div class="texts">
-                            <h5>{{item.title}}</h5>
-                            <p class="mx-3">{{item.description}}</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </ngx-slick-carousel>
-    </div>
-    <div class="mob">
-        <div class="mob-container mt-3">
-            <div class="mob-item" *ngFor="let item of certificationData">
-                <p class="sub"> <span>{{item.tagline}}</span></p>
-                <!-- Updated with clickable div that simulates href behavior -->
-                <div [attr.data-href]="item.url" 
-                     (click)="onClickImage(item.url)"
-                     [style.cursor]="'pointer'"
-                     tabindex="0"
-                     (keydown.enter)="onClickImage(item.url)"
-                     (keydown.space)="onClickImage(item.url); $event.preventDefault()">
-                    <img class="client-img" [src]="item.image" [alt]="item.title">
-                    <div class="overlay">
-                        <div class="texts">
-                            <h5>{{item.title}}</h5>
-                            <p class="mx-3">{{item.description}}</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  <div class="top text-center">
+    <h2 class="">Explore Our Top-Rated Certifications and Cutting Edge GRC Solutions</h2>
+  </div>
+
+  <!-- Web carousel -->
+  <div class="content web">
+    <ngx-slick-carousel class="carousel2" #slickModal="slick-carousel" [config]="slideconfig">
+      <div ngxSlickItem class="item" *ngFor="let item of certificationData">
+        <div class="slick-heading">
+          <h3 class="spantag text">{{item.tagline}}</h3>
         </div>
+
+        <!-- Changed div -> anchor -->
+        <a class="py-3 allImages"
+           [href]="item.url"
+           (click)="onClickImage(item.url); $event.preventDefault()"
+           [style.cursor]="'pointer'">
+          <img class="client-img" [src]="item.image" [alt]="item.title">
+          <div class="overlay">
+            <div class="texts">
+              <h5>{{item.title}}</h5>
+              <p class="mx-3">{{item.description}}</p>
+            </div>
+          </div>
+        </a>
+      </div>
+    </ngx-slick-carousel>
+  </div>
+
+  <!-- Mobile list -->
+  <div class="mob">
+    <div class="mob-container mt-3">
+      <div class="mob-item" *ngFor="let item of certificationData">
+        <p class="sub"><span>{{item.tagline}}</span></p>
+
+        <!-- Changed div -> anchor -->
+        <a class="allImages"
+           [href]="item.url"
+           (click)="onClickImage(item.url); $event.preventDefault()"
+           [style.cursor]="'pointer'">
+          <img class="client-img" [src]="item.image" [alt]="item.title">
+          <div class="overlay">
+            <div class="texts">
+              <h5>{{item.title}}</h5>
+              <p class="mx-3">{{item.description}}</p>
+            </div>
+          </div>
+        </a>
+      </div>
     </div>
+  </div>
 </div>

@@ -48,12 +48,12 @@ section {
     padding: 0 0;
 }
 
-.subData ul li {
-    list-style: none;
-    padding: 10px 0 !important;
-    cursor: pointer;
-    margin: 0 auto;
-}
+// .subData ul li {
+//     list-style: none;
+//     padding: 10px 0 !important;
+//     cursor: pointer;
+//     margin: 0 auto;
+// }
 
 
 .subData ul li:hover {
@@ -112,9 +112,9 @@ a img {
     }
 }
 
-.subData ul li{
-    background-color: white;
-}
+// .subData ul li{
+//     background-color: white;
+// }
 
 
 .subData ul li a{
@@ -133,7 +133,12 @@ a img {
 .subData ul li {
     color: var( --ic-primary-font-color);
     font-weight: 600;
-    padding: 10px 10px !important;
+    background-color: white;
+    // padding: 10px 10px !important;
+    list-style: none;
+    padding: 10px 0 !important;
+    cursor: pointer;
+    margin: 0 auto;
 }
 
 

@@ -8,7 +8,7 @@
                         [ngClass]="{'center': currentIndex === i, 'right': currentIndex === (i + 1) % industryData.length, 'left': currentIndex === (i - 1 + industryData.length) % industryData.length}"
                         (mouseenter)="hoveredIndex = i" (mouseleave)="hoveredIndex = null">
                         <div class="item--inner">
-                            <img class="carousel-image" [src]="image.image" [alt]="image.title">
+                            <img class="carousel-image" [src]="image.image" [alt]="image.title + ' - ' + image.description">
                             <div class="text-overlay">
                                 <h4>{{ image.title }}</h4>
                                 <p>{{ image.description }}</p>
@@ -45,7 +45,10 @@
                 <div class="mob-item" *ngFor="let image of industryData; let i = index;" 
                      (mouseenter)="hoveredIndex = i" (mouseleave)="hoveredIndex = null">
                     <div>
-                        <img class="img-fluid" [src]="image.image" [alt]="image.title">
+                        <img class="img-fluid" 
+                            [src]="image.image" 
+                            [alt]="image.title + ' - ' + image.description">
+
                         <div class="text-overlay">
                             <h4>{{ image.title }}</h4>
                             <p>{{ image.description }}</p>
