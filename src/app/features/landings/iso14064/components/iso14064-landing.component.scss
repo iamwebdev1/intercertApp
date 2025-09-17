@@ -36,7 +36,6 @@
 }
 
 .hero-content {
-  // text-align: center;
   margin-top: 14rem;
 }
 
@@ -80,7 +79,6 @@
   font-size: 1rem;
   color: #3f6c1d;
 }
-// Import font
 
 .overview {
   text-align: center;
@@ -88,10 +86,10 @@
   font-family: 'Inter', sans-serif;
   color: #333;
 
- h2 {
+  h2 {
     font-size: 1.8rem;
     font-weight: 600;
-    color: #12327b; // dark blue
+    color: #12327b;
     display: inline-block;
     position: relative;
 
@@ -100,12 +98,12 @@
       color: #12327b;
     }
 
-     &::after {
+    &::after {
       content: '';
       display: block;
-      width: 120px; // adjust underline length
+      width: 120px;
       height: 4px;
-      background: #426b1f; // green underline
+      background: #426b1f;
       margin-top: 4px;
       border-radius: 2px;
       margin-left: auto;
@@ -126,10 +124,10 @@
   font-family: 'Inter', sans-serif;
   color: #333;
 
- h2 {
+  h2 {
     font-size: 1.8rem;
     font-weight: 600;
-    color: #12327b; // dark blue
+    color: #12327b;
     display: inline-block;
     position: relative;
 
@@ -138,12 +136,12 @@
       color: #12327b;
     }
 
-     &::after {
+    &::after {
       content: '';
       display: block;
-      width: 120px; // adjust underline length
+      width: 120px;
       height: 4px;
-      background: #426b1f; // green underline
+      background: #426b1f;
       margin-top: 4px;
       border-radius: 2px;
       margin-left: auto;
@@ -160,6 +158,7 @@
 
     .speaker-photo {
       flex: 1 1 280px;
+      
       img {
         width: 100%;
         max-width: 350px;
@@ -179,7 +178,7 @@
       }
 
       .subtitle {
-        background: #426b1f; // green background
+        background: #426b1f;
         color: #fff;
         padding: 0.6rem 2rem;
         border-radius: 6px;
@@ -231,6 +230,7 @@
             .icon {
               color: #fff;
             }
+            
             span {
               color: #fff;
             }
@@ -256,18 +256,16 @@
     flex-direction: column;
   }
 }
-// Import Inter font
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
 
 .coverage {
   padding: 3rem 2rem;
   font-family: 'Inter', sans-serif;
   text-align: center;
 
- h2 {
+  h2 {
     font-size: 1.8rem;
     font-weight: 600;
-    color: #12327b; // dark blue
+    color: #12327b;
     display: inline-block;
     position: relative;
 
@@ -276,12 +274,12 @@
       color: #12327b;
     }
 
-      &::after {
+    &::after {
       content: '';
       display: block;
-      width: 120px; // adjust underline length
+      width: 120px;
       height: 4px;
-      background: #426b1f; // green underline
+      background: #426b1f;
       margin-top: 4px;
       border-radius: 2px;
       margin-left: auto;
@@ -330,10 +328,10 @@
   max-width: 1000px;
   margin: 0 auto;
 
-   h2 {
+  h2 {
     font-size: 1.8rem;
     font-weight: 600;
-    color: #12327b; // dark blue
+    color: #12327b;
     display: inline-block;
     position: relative;
 
@@ -342,12 +340,12 @@
       color: #12327b;
     }
 
-      &::after {
+    &::after {
       content: '';
       display: block;
-      width: 120px; // adjust underline length
+      width: 120px;
       height: 4px;
-      background: #426b1f; // green underline
+      background: #426b1f;
       margin-top: 4px;
       border-radius: 2px;
       margin-left: auto;
@@ -394,6 +392,7 @@
     }
   }
 }
+
 // Why Attend
 .why-attend {
   padding: 3rem 2rem;
@@ -485,10 +484,10 @@
   font-family: 'Inter', sans-serif;
   text-align: center;
 
- h2 {
+  h2 {
     font-size: 1.8rem;
     font-weight: 600;
-    color: #12327b; // dark blue
+    color: #12327b;
     display: inline-block;
     position: relative;
 
@@ -497,12 +496,12 @@
       color: #12327b;
     }
 
-      &::after {
+    &::after {
       content: '';
       display: block;
-      width: 120px; // adjust underline length
+      width: 120px;
       height: 4px;
-      background: #426b1f; // green underline
+      background: #426b1f;
       margin-top: 4px;
       border-radius: 2px;
       margin-left: auto;
@@ -554,6 +553,8 @@
   }
 }
 
+
+
 // Responsive
 @media (max-width: 768px) {
   .why-attend .why-cards {
@@ -561,110 +562,231 @@
     align-items: center;
   }
 }
+
+
+
+// CTA Section Styles - UPDATED
 .cta-section {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 2rem;
+  // background: url('/assets/images/landing/iso14064/background.jpg') no-repeat center center/cover;
+  background-color: #a5da77;
+  width: 800px;
+  height: 390px;
+  z-index: 1;
+  left: -68px;
+  border-radius: 12px;
   padding: 4rem 2rem;
+  position: relative;
   font-family: 'Inter', sans-serif;
-  flex-wrap: wrap;
 
-  .cta-info {
-    flex: 1 1 55%;
-    background: #426b1f ;// add bg if needed
-    color: #fff;
-    padding: 2rem;
-    border-radius: 8px;
-    margin-left: -3rem;
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+  }
+}
 
-    p {
-      margin-left: 8rem;
-      margin-right: 10rem;
-      font-size: 1rem;
-      line-height: 1.6;
-      margin-bottom: 1rem;
-      text-align: left;
+.cta-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.cta-containerr{
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 3rem;
+  width: 1000px;
+  left: 690px;
+  top: -285px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+
+.cta-contain{
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 3rem;
+  width: 326px;
+  left: 48px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 3;
+  top:-594px;
+}
+
+
+.cta-content {
+  flex: 1;
+  color: #fff;
+  padding-right: 2rem;
+}
+
+.cta-info p {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  color: #fff;
+  box-sizing: border-box;
+  margin-left: 250px;
+}
+
+.cta-info .test{
+  box-sizing: border-box;
+  margin-left: 250px;
+  margin-right: 45px;
+}
+
+.cta-heading h3 {
+  font-size: 33px;
+  font-weight: 700;
+  line-height: 1.3;
+  vertical-align: middle;
+  font-style: bold;
+  color: #426B1F;
+  margin-top: 2rem;
+}
+
+.btnid{
+    width: 165px;
+    height: 44px;
+    border-radius: 12px;
+    background-color: #426B1F;
+    color: white;
+}
+
+.signup-form {
+  flex: 0 0 45%;
+  background: #EAFFD9;
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+
+  h4 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #12327b;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    position: relative;
+
+    &::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: #426b1f;
+      margin: 0.5rem auto 0;
+      border-radius: 2px;
     }
   }
+}
 
+.form-group {
+  margin-bottom: 1.2rem;
+}
+
+.signup-form label {
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.signup-form label span {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.signup-form input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 1rem;
+  font-family: inherit;
+  outline: none;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+
+  &:focus {
+    border-color: #426b1f;
+    box-shadow: 0 0 0 3px rgba(66, 107, 31, 0.15);
+  }
+
+  &::placeholder {
+    color: #999;
+  }
+}
+
+.signup-form .btn-primary {
+  width: 100%;
+  padding: 1rem 1.2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  background: #426b1f;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+  box-shadow: 0px 4px 14px rgba(66, 107, 31, 0.4);
+
+  &:hover {
+    background: #365a19;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  }
+}
+
+// Responsive Design for CTA Section
+@media (max-width: 992px) {
+  .cta-container {
+    flex-direction: column;
+    gap: 2rem;
+  }
+  
+  .cta-content {
+    padding-right: 0;
+    text-align: center;
+  }
+  
   .signup-form {
-    flex: 1 1 40%;
-    background: rgba(234, 255, 217, 1);
-    padding: 2rem;
+    // width: 100%;
+    width: 496px;
+    left: 756px;
+    height: 578px;
     border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    margin-top: 5rem;
-    margin-left: -18rem;
-    max-width: 50%;
+    z-index: 3;
+    // max-width: 500px;
+    // margin: 0 auto;
+  }
+}
 
-    h4 {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #12327b; // blue heading
-      margin-bottom: 1.5rem;
-      text-align: center;
-      position: relative;
-
-      &::after {
-        content: '';
-        display: block;
-        width: 60px;
-        height: 3px;
-        background: #426b1f;
-        margin: 0.5rem auto 0;
-        border-radius: 2px;
-      }
-    }
-
-    label {
-      display: block;
-      margin-bottom: 1rem;
-
-      span {
-        display: block;
-        font-size: 0.9rem;
-        font-weight: 500;
-        color: #333;
-        margin-bottom: 0.3rem;
-      }
-
-      input {
-        width: 100%;
-        padding: 0.7rem 1rem;
-        border-radius: 8px;
-        border: 1px solid #ddd;
-        font-size: 1rem;
-        font-family: inherit;
-        outline: none;
-        box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
-
-        &:focus {
-          border-color: #426b1f;
-          box-shadow: 0 0 0 3px rgba(66, 107, 31, 0.15);
-        }
-      }
-    }
-
-    .btn-primary {
-      width: 100%;
-      padding: 0.9rem 1.2rem;
-      font-size: 1rem;
-      font-weight: 600;
-      background: #426b1f;
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      margin-top: 1rem;
-      box-shadow: 0px 4px 14px 0px rgba(66, 107, 31, 1); 
-
-      &:hover {
-        background: #365a19;
-        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-      }
-    }
+@media (max-width: 576px) {
+  .cta-section {
+    padding: 3rem 1rem;
+  }
+  
+  .signup-form {
+    padding: 2rem 1.5rem;
+  }
+  
+  .cta-heading h3 {
+    font-size: 1.7rem;
   }
 }
 
@@ -683,22 +805,15 @@
 
 // Responsive
 @media (max-width: 768px) {
-  .cta-section {
-    flex-direction: column;
-    align-items: stretch;
-
-    .cta-info, .signup-form {
-      flex: 1 1 100%;
-    }
-  }
-
   .footer h3 {
     font-size: 1.5rem;
   }
 }
-.start-para{
+
+.start-para {
   margin-left: -20rem;
 }
+
 .hero-bottom-bar {
   position: absolute;
   bottom: 0;
@@ -707,3 +822,4 @@
   height: 120px;
   background: rgba(66, 107, 31, 0.78);
 }
+
