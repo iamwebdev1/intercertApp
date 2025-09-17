@@ -60,7 +60,7 @@ export class OtherServicesComponent {
 
   // Add this method to your component
   getUrl(url: string): string {
-    return url || 'javascript:void(0);';
+    return url || '#';
   }
 
   // Update the onSubMenuClick method
