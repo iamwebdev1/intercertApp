@@ -24,17 +24,18 @@
         <div class="related-content">
             <div class="content">
                 <div *ngFor="let data of resultedData" class="text">
-                    <div (click)="onClickData(data.url_string)"  class="datahover">
+                    <!-- Updated with href implementation -->
+                    <a [href]="getGrcUrl(data.url_string)" 
+                       (click)="onClickData($event, data.url_string)"  
+                       class="datahover">
                         <div class="d-flex align-items-start">
                             <img class="me-4 mt-2" src="assets/images/icons/right.svg" alt="checkmark">
                             <p class="subtext">{{data.title_text}}<p>
                         </div>
                         <p class="subtext1">{{data.subtext}}</p>
-                    </div>
+                    </a>
                 </div>
             </div>
-            
-          
         </div>
     </div>
 </div>

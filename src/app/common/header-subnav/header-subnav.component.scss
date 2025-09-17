@@ -25,7 +25,13 @@ section {
 
 .sec2 ul li {
     list-style: none;
-    padding: 10px 0
+    padding: 10px 0;
+}
+
+
+
+.sec2 ul li:hover a {
+    color: white; /* Change text color to white */
 }
 
 // .sec2 {
@@ -42,17 +48,14 @@ section {
     padding: 0 0;
 }
 
-.subData ul li {
-    list-style: none;
-    padding: 10px 0 !important;
-    cursor: pointer;
-    margin: 0 auto;
-}
+
 
 
 .subData ul li:hover {
     font-weight: 600;
 }
+
+
 
 a img {
     float: right;
@@ -60,6 +63,8 @@ a img {
 
 
 .sec2 ul li a {
+    text-decoration: none;
+    color: black;
     font-weight: 600;
 }
 
@@ -103,10 +108,29 @@ a img {
 }
 
 
+
+
+.subData ul li a{
+    text-decoration: none;
+    color:#052c65;
+}
+
+
+
+.subData ul li:hover a {
+    color: white; /* Change text color to white */
+}
+
+
+
 .subData ul li {
     color: var( --ic-primary-font-color);
     font-weight: 600;
-    padding: 10px 10px !important;
+    background-color: white;
+    list-style: none;
+    padding: 10px 0 !important;
+    cursor: pointer;
+    margin: 0 auto;
 }
 
 

@@ -51,7 +51,9 @@ export class ResourceSubnavComponent {
 
 
 
-  onClickResource(path: string){
+ onClickResource(event: Event, path: string){
+    event.preventDefault(); // Prevent default link behavior
+    
     this.loader.show();
     this.router.navigate([path]);
     window.scrollTo(0,0);

@@ -57,8 +57,21 @@ export class OtherServicesComponent {
     }
   }
 
-  onSubMenuClick(path: any) {
-    this.router.navigate([path]);
-    window.scrollTo(0, 0);
+
+  // Add this method to your component
+  getUrl(url: string): string {
+    return url || '#';
   }
+
+  // Update the onSubMenuClick method
+  onMenuClick(event: Event, path: string) {
+    event.preventDefault();
+    if (path) {
+      this.router.navigate([path]);
+      window.scrollTo(0, 0);
+    } else {
+      console.error('Navigation path is undefined');
+    }
+  }
+
 }

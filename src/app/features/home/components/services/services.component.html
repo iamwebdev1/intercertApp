@@ -16,10 +16,13 @@
                             <div class="hoverheadingdesc text py-2 px-3 pb-5">
                                 <h5 class="py-2">{{data.title}}</h5>
                                 <p class="py-2">{{data.description}}</p>
-                                <div class="redirection" (click)="onClickArrow(data.url)">
-                                    <div class="outline">
-                                        <img src="assets/images/icons/right-arrow.svg" >
-                                    </div>
+                               
+                                <div class="redirection">
+                                    <a [href]="data.url" (click)="onClickArrow($event, data.url)">
+                                        <div class="outline">
+                                            <img src="assets/images/icons/right-arrow.svg" alt="Go to service">
+                                        </div>
+                                    </a>
                                 </div>
                                 
                             </div>

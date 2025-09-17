@@ -11,13 +11,15 @@
                 </div>
                 <ngx-slick-carousel class="carousel2 pt-3" #slickModal="slick-carousel" [config]="slideconfig">
                     <div ngxSlickItem class="item" *ngFor="let item of secTwo[0].trnmain_sec_four.trnmain_sec_four_list">
-                        <div (click)="onSubMenuClick(item.url)">
-                            <img  class="main-img img-fluid" [src]=" item.img" alt="">
+                        <a [href]="serviceUrl(item.url)" 
+                        (click)="subMenuClick($event, item.url)"
+                        class="service-link">
+                            <img class="main-img img-fluid" [src]="item.img" [alt]="item.list_text">
                             <div class="overlay"></div>
                             <div class="text">
-                                <h5><a class="text-white text-decoration-none" >{{item.list_text}}</a></h5>
+                                <h5 class="text-white text-decoration-none">{{item.list_text}}</h5>
                             </div>
-                        </div>
+                        </a>
                     </div>
                 </ngx-slick-carousel>
             </div>

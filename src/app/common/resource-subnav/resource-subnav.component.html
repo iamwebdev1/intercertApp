@@ -10,7 +10,9 @@
         </div>
         <div class="col-xl-5 col-lg-5 subData">
             <ul>
-               <li *ngFor="let data of resourcesMenu" (click)="onClickResource(data.path)"><a>{{data.name}}</a></li>
+               <li *ngFor="let data of resourcesMenu">
+                 <a [href]="data.path" (click)="onClickResource($event, data.path)">{{data.name}}</a>
+               </li>
             </ul>
         </div>
         <div class="col-xl-4 col-lg-4 p-4">

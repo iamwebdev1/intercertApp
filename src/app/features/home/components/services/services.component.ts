@@ -50,9 +50,21 @@ export class ServicesComponent {
     }, 300); 
   }
 
-  onClickArrow(path:any){
-    this.router.navigate([path]);
-    window.scrollTo(0,0);
+
+  // Updated onClickArrow method to handle the event and URL
+  onClickArrow(event: Event, path: string) {
+    // Prevent default anchor behavior
+    event.preventDefault();
+    
+    if (path) {
+      // Use Angular router for navigation
+      this.router.navigate([path]);
+      window.scrollTo(0, 0);
+    } else {
+      console.error('Navigation path is undefined');
+    }
   }
+
+  
 
 }
