@@ -59,12 +59,12 @@ export class OtherServicesComponent {
 
 
   // Add this method to your component
-  getServiceUrl(url: string): string {
+  getUrl(url: string): string {
     return url || 'javascript:void(0);';
   }
 
   // Update the onSubMenuClick method
-  onSubMenuClick(event: Event, path: string) {
+  onMenuClick(event: Event, path: string) {
     event.preventDefault();
     if (path) {
       this.router.navigate([path]);

@@ -12,8 +12,8 @@
                 <ngx-slick-carousel class="carousel2 pt-3" #slickModal="slick-carousel" [config]="slideconfig">
                     
                     <div ngxSlickItem class="item" *ngFor="let item of secSix.stcmain_sec_six_list">
-                        <a [href]="getServiceUrl(item.url)" 
-                        (click)="onSubMenuClick($event, item.url)"
+                        <a [href]="getService(item.url)" 
+                        (click)="onSubMenu($event, item.url)"
                         class="service-link">
                             <img class="main-img img-fluid" [src]="item.img" [alt]="item.list_text">
                             <div class="overlay"></div>

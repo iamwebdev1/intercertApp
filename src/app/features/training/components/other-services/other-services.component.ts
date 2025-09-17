@@ -57,18 +57,15 @@ export class OtherServicesComponent {
     }
   }
 
-  // onSubMenuClick(path: any) {
-  //   this.router.navigate([path]);
-  //   window.scrollTo(0, 0);
-  // }
+
 
   // Add this method to your component
-  getServiceUrl(url: string): string {
+  serviceUrl(url: string): string {
     return url || 'javascript:void(0);';
   }
 
   // Update the onSubMenuClick method
-  onSubMenuClick(event: Event, path: string) {
+  subMenuClick(event: Event, path: string) {
     event.preventDefault();
     if (path) {
       this.router.navigate([path]);

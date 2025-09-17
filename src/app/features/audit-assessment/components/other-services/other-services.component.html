@@ -13,8 +13,8 @@
     
                     <div ngxSlickItem class="item" *ngFor="let item of secThree[0].auditmain_sec_three.auditmain_sec_three_list">
                         <!-- Alternative approach using anchor tags -->
-                        <a [href]="getServiceUrl(item.url)" 
-                        (click)="onSubMenuClick($event, item.url)"
+                        <a [href]="getUrl(item.url)" 
+                        (click)="onMenuClick($event, item.url)"
                         class="service-link">
                             <img class="main-img img-fluid" [src]="item.img" [alt]="item.list_text">
                             <div class="overlay"></div>

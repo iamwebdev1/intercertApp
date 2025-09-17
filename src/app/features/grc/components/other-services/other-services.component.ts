@@ -62,12 +62,12 @@ export class OtherServicesComponent {
   }
 
   // Generate the href URL
-  getServiceUrl(url: string): string {
+  getServicUrl(url: string): string {
     return url || 'javascript:void(0);';
   }
 
   // Handle click event with prevention of default behavior
-  onSubMenuClick(event: Event, path: string): void {
+  onSubMenClick(event: Event, path: string): void {
     // Prevent default anchor behavior
     event.preventDefault();
     
