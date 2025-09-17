@@ -16,10 +16,9 @@
 
 .header {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  justify-content: end;
+  align-items: end;
   padding: 20px 60px;
-  background: white;
 }
 
 .logo {
@@ -229,6 +228,7 @@
 
             .icon {
               color: #fff;
+              filter: grayscale(1) brightness(0) invert(1);
             }
             
             span {
@@ -543,6 +543,7 @@
 
         .icon {
           color: #fff;
+          filter: grayscale(1) brightness(0) invert(1);
         }
 
         span {
@@ -673,6 +674,7 @@
   padding: 2.5rem;
   border-radius: 12px;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  margin-bottom: 4rem;
 
   h4 {
     font-size: 1.5rem;
@@ -811,7 +813,8 @@
 }
 
 .start-para {
-  margin-left: -20rem;
+  margin-left: -23rem;
+  margin-top: 4rem;
 }
 
 .hero-bottom-bar {

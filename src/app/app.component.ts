@@ -40,7 +40,7 @@ this.router.events
     ) {
       this.isHideCallToAction = true;
       this.isHideFooter = false; // merged branch
-    } else if (this.router.url.includes('thank-you')) {
+    } else if (this.router.url.includes('thank-you') || this.router.url.includes('lp/iso14064')) {
       this.isHideCallToAction = true;
       this.isHideFooter = true;
     } else {
