@@ -60,7 +60,7 @@ export class IndustriesComponent implements OnInit {
 
   // Generate the href URL
   getIndustryUrl(url: string): string {
-    return url || 'javascript:void(0);';
+    return url || '#';
   }
 
   // Handle click event with prevention of default behavior

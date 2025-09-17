@@ -63,7 +63,7 @@ export class OtherServicesComponent {
 
   // Generate the href URL
   getServicUrl(url: string): string {
-    return url || 'javascript:void(0);';
+    return url || '#';
   }
 
   // Handle click event with prevention of default behavior
