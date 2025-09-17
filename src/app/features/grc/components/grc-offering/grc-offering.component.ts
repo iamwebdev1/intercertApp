@@ -73,7 +73,7 @@ export class GrcOfferingComponent implements OnInit {
 
   // Generate the href URL
   getGrcUrl(urlString: string): string {
-    return urlString || 'javascript:void(0);';
+    return urlString || '#';
   }
 
   // Handle click event with prevention of default behavior
