@@ -1,7 +1,7 @@
 @font-face {
   font-family: 'proxima-nova';
-src: url(/intercert-web-prod/src/assets/fonts/proximanova_bold.otf);
-
+  font-display: swap;
+  src: url(/intercert-web-prod/src/assets/fonts/proximanova_bold.otf);
 }
 
 body {

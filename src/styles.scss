@@ -20,11 +20,13 @@ body {
 
 @font-face {
     font-family: 'proxima-nova';
+    font-display: swap;
     src: url(assets/fonts/fonnts.com-Proxima_Nova_Soft_W03_Regular.ttf);
 }
 
 @font-face {
     font-family: 'poppins';
+    font-display: swap;
     src: url(assets/fonts/Poppins-Bold.ttf);
 }
 
