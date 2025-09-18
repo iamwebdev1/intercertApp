@@ -10,7 +10,7 @@ import intlTelInput from 'intl-tel-input';
 import { HttpService } from 'src/app/service/http.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
-import { RecaptchaService } from 'src/app/service/recaptcha.service'; // ✅ import recaptcha service
+import { RecaptchaService } from 'src/app/service/recaptcha.service';
 
 @Component({
   selector: 'app-landing-contact',
@@ -32,7 +32,7 @@ export class LandingContactComponent implements OnInit, AfterViewInit {
     private http: HttpService,
     private snackBar: MatSnackBar,
     private router: Router,
-    private recaptchaService: RecaptchaService // ✅ inject
+    private recaptchaService: RecaptchaService
   ) {
     this.contactForm = this.fb.group({
       firstName: ['', [Validators.required, Validators.minLength(2)]],
@@ -53,7 +53,6 @@ export class LandingContactComponent implements OnInit, AfterViewInit {
     // Delay until Angular renders the DOM
     setTimeout(() => {
       this.recaptchaService.loadV2('.g-recaptcha', (token: string) => {
-        console.log('reCAPTCHA token:', token);
         this.contactForm.patchValue({ recaptcha: token });
       });
     }, 0);
@@ -126,7 +125,18 @@ export class LandingContactComponent implements OnInit, AfterViewInit {
         this.responseData = response;
         this.loading = false;
         this.contactForm.reset();
-        this.router.navigate(['/thank-you']);
+
+        // 🔹 Push GTM event
+        (window as any).dataLayer = (window as any).dataLayer || [];
+        (window as any).dataLayer.push({
+          event: 'formSubmissionSuccess',
+          formName: 'Landing Contact Form'
+        });
+        console.log('✅ GTM event pushed: formSubmissionSuccess');
+        // 🔹 Hard redirect with small delay so GTM picks up event
+        setTimeout(() => {
+          window.location.href = '/thank-you';
+        }, 300);
       },
       error: () => {
         this.loading = false;
