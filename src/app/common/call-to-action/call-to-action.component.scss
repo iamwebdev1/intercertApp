@@ -6,7 +6,7 @@
     background-size: contain;
 }
 
-h1 {
+h2 {
     color: black;
     -webkit-text-fill-color: transparent;
     -webkit-text-stroke: 1.8px #FF800C;
@@ -14,7 +14,7 @@ h1 {
     font-family: 'poppins' !important;
 }
 
-h1:hover .main-container {
+h2:hover .main-container {
     -webkit-text-fill-color: #FF800C;
 }
 
@@ -32,7 +32,7 @@ p {
 
 
 @media (max-width: 767px) {
-    h1 {
+    h2 {
         font-size: 44px;
     }
 }
