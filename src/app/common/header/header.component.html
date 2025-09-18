@@ -21,7 +21,7 @@
                     <app-resource-subnav (resourceClicked)="resSubnav = false"></app-resource-subnav>
                 </div>
             </li>
-            <li href="/contactus"><a>Contact Us</a></li>
+            <li ><a href="/contactus">Contact Us</a></li>
             <div *ngIf="hideSearchBar" class="searchbar">
                 <p-autoComplete class="custom-autocomplete search" [suggestions]="filteredLists" (completeMethod)="searchService($event)"
                     field="title_text" [(ngModel)]="selectedService" (onSelect)="onServiceSelect($event)"
