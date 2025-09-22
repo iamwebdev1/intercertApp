@@ -2,7 +2,7 @@
 const https = require('https');
 const fs = require('fs');
 
-const sitemapUrl = 'https://admin.inter-cert.com/sitemap.xml';
+const sitemapUrl = 'https://admin.intercert.com/sitemap.xml';
 const outputPath = './src/assets/sitemap.xml';
 
 https.get(sitemapUrl, (res) => {
