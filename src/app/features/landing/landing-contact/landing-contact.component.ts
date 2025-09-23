@@ -41,7 +41,8 @@ export class LandingContactComponent implements OnInit, AfterViewInit {
       service: ['', Validators.required],
       phone: ['', Validators.required],
       query: ['', Validators.required],
-      recaptcha: ['', Validators.required]
+      recaptcha: ['', Validators.required],
+      lead_source: ['Paid Ads']
     });
   }
 
@@ -117,7 +118,8 @@ export class LandingContactComponent implements OnInit, AfterViewInit {
       service: this.contactForm.value.service,
       phone: fullPhone,
       message: 'From Landing page: ' + this.contactForm.value.query,
-      captchaToken: this.contactForm.value.recaptcha
+      captchaToken: this.contactForm.value.recaptcha,
+      lead_source: this.contactForm.value.lead_source || 'Paid Ads'
     };
 
     this.http.post(this.landingFormUrl, formData).subscribe({
