@@ -23,18 +23,23 @@ h1 {
     justify-content: center;
 }
 
+.atag{
+    text-decoration: none;
+    color: black;
+}
+
 .blog-img {
     width: 100%;
     height: 250px;
 }
 
 .text {
-    min-height: 415px;
+    min-height: 392px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     width: 500px;
-    height: 415px;
+    height: 392px;
 }
 
 button {
