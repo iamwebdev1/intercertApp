@@ -8,12 +8,12 @@
                         <div>
                             <img class="img-fluid blog-img"
                             [src]=" item.service_image " alt="">
-                            <h4 class="pt-3">{{item.title}}</h4>
+                            <a [href]="getBlogUrl(item.url)" class="atag" (click)="onClickBlog($event, item.url)">
+                                <h4 class="pt-3">{{item.title}}</h4>
+                            </a>
                             <p class="desc">{{item.short_description}}</p>
                         </div>
-                        <a [href]="getBlogUrl(item.url)" (click)="onClickBlog($event, item.url)">
-                            <button>Read More</button>
-                        </a>
+
                     </div>
                 </div>
             </ngx-slick-carousel>
