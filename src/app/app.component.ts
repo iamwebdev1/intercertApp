@@ -95,6 +95,18 @@ getCurrentRoute(route: ActivatedRoute): any {
     this.isShowScrollButton = scrollPosition >= this.topPosToStartShowing;
   }
 
+ngAfterViewInit() {
+  if (!document.getElementById('pagesense-popup')) {
+    const script = document.createElement('script');
+    script.id = 'pagesense-popup';
+    script.src = 'https://cdn-in.pagesense.io/js/portal7654/d27bc3a6a8e548c39b0db727b6d0cd22.js';
+    script.async = true;
+    script.defer = true;
+    document.body.appendChild(script);
+  }
+}
+
+
   scrollToTop() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
