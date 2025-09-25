@@ -11,9 +11,9 @@
                 <div class="content">
                     <div class="approach-content" *ngIf="approch1">
                         <div class="text text-center">
-                            <img class="number-img" [src]=" approch1.image_no" alt="">
+                            <img class="number-img" [src]=" approch1.image_no" [alt]="approch1.title" [title]="approch1.title">
                             <p class="text-white mb-0">{{approch1.title}}</p>
-                            <img class="img-fluid main-img" [src]=" approch1.image" alt=""
+                            <img class="img-fluid main-img" [src]=" approch1.image" [alt]="approch1.title" [title]="approch1.title"
                                 data-toggle="tooltip" (mouseover)="onMouseOver(approch1.id)"
                                 (mouseenter)="One = true"
                                 (mouseleave)="One = false"
@@ -27,9 +27,9 @@
                     </div>
                     <div class="approach-content" *ngIf="approch2">
                         <div class="text text-center">
-                            <img class="number-img" [src]=" approch2.image_no" alt="">
+                            <img class="number-img" [src]=" approch2.image_no" [alt]="approch2.title" [title]="approch2.title" >
                             <p class="text-white mb-0">{{approch2.title}}</p>
-                            <img class="img-fluid main-img"  [src]=" approch2.image" alt=""
+                            <img class="img-fluid main-img"  [src]=" approch2.image" [alt]="approch2.title" [title]="approch2.title"
                                 data-toggle="tooltip" (mouseover)="onMouseOver(approch2.id)"
                                 (mouseenter)="Two = true"
                                 (mouseleave)="Two = false"
@@ -44,9 +44,9 @@
 
                     <div class="approach-content" *ngIf="approch4">
                         <div class="text text-center">
-                            <img class="number-img" [src]=" approch4.image_no" alt="">
+                            <img class="number-img" [src]=" approch4.image_no" [alt]="approch4.title" [title]="approch4.title">
                             <p class="text-white mb-0">{{approch4.title}}</p>
-                            <img class="img-fluid main-img" [src]=" approch4.image" alt=""
+                            <img class="img-fluid main-img" [src]=" approch4.image" [alt]="approch4.title" [title]="approch4.title"
                                 data-toggle="tooltip" (mouseover)="onMouseOver(approch4.id)"
                                 (mouseenter)="Four = true"
                                 (mouseleave)="Four = false"
@@ -61,9 +61,9 @@
 
                     <div class="approach-content" *ngIf="approch3">
                         <div class="text text-center">
-                            <img class="number-img" [src]=" approch3.image_no" alt="">
+                            <img class="number-img" [src]=" approch3.image_no" [alt]="approch3.title" [title]="approch3.title" >
                             <p class="text-white mb-0">{{approch3.title}}</p>
-                            <img class="img-fluid main-img" [src]=" approch3.image" alt=""
+                            <img class="img-fluid main-img" [src]=" approch3.image" [alt]="approch3.title" [title]="approch3.title"
                                 data-toggle="tooltip" (mouseover)="onMouseOver(approch3.id)"
                                 (mouseenter)="Three = true"
                                 (mouseleave)="Three = false"
@@ -98,9 +98,9 @@
                 <div class="content">
                     <div class="approach-content" *ngFor="let data of approach">
                         <div class="text text-center">
-                            <img class="number-img" [src]=" data.image_no" alt="">
+                            <img class="number-img" [src]=" data.image_no" [alt]="data.title" [title]="data.title">
                             <p class="text-white mb-0">{{data.title}}</p>
-                            <img class="img-fluid main-img" [src]=" data.image" alt=""
+                            <img class="img-fluid main-img" [src]=" data.image" [alt]="data.title" [title]="data.title"
                                  data-placement="top auto right">
                             <div class="text-container">
                                 <p>{{data.tooltip}}</p>
