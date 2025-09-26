@@ -1,37 +1,10 @@
-<!-- <div class="scroll-container">
-  <div class="image-wrapper">
-    <ng-container *ngFor="let image of client1Data">
-      <img [src]="image.client_img" [alt]="image.title">
-    </ng-container>
-    <ng-container *ngFor="let image of client1Data">
-      <img [src]="image.client_img" [alt]="image.title">
-    </ng-container>
-  </div>
-</div>
-
-<div class="scroll-container reverse-scroll">
-  <div class="image-wrapper">
-    <ng-container *ngFor="let image of client2Data">
-      <img [src]="image.img_client" [alt]="image.title">
-    </ng-container> 
-    <ng-container *ngFor="let image of client2Data">
-      <img [src]="image.img_client" [alt]="image.title">
-    </ng-container> 
-  </div>
-</div> -->
 <div class="scroll-container">
   <div class="image-wrapper">
     <ng-container *ngFor="let image of client1Data">
-      <img 
-        [src]="image.client_img" 
-        [title]="image.title.split('$')[0].trim()" 
-        [alt]="image.title.split('$')[1]?.trim() || image.title.split('$')[0].trim()">
+      <img [src]="image.client_img" [title]="image.title.split('$')[0].trim()"  [alt]="image.title.split('$')[1]?.trim() || image.title.split('$')[0].trim()">
     </ng-container>
     <ng-container *ngFor="let image of client1Data">
-      <img 
-        [src]="image.client_img" 
-        [title]="image.title.split('$')[0].trim()" 
-        [alt]="image.title.split('$')[1]?.trim() || image.title.split('$')[0].trim()">
+      <img [src]="image.client_img" [title]="image.title.split('$')[0].trim()" [alt]="image.title.split('$')[1]?.trim() || image.title.split('$')[0].trim()">
     </ng-container>
   </div>
 </div>
@@ -39,16 +12,10 @@
 <div class="scroll-container reverse-scroll">
   <div class="image-wrapper">
     <ng-container *ngFor="let image of client2Data">
-      <img 
-        [src]="image.img_client" 
-        [title]="image.title.split('$')[0].trim()" 
-        [alt]="image.title.split('$')[1]?.trim() || image.title.split('$')[0].trim()">
+      <img [src]="image.img_client" [title]="image.title.split('$')[0].trim()" [alt]="image.title.split('$')[1]?.trim() || image.title.split('$')[0].trim()">
     </ng-container> 
     <ng-container *ngFor="let image of client2Data">
-      <img 
-        [src]="image.img_client" 
-        [title]="image.title.split('$')[0].trim()" 
-        [alt]="image.title.split('$')[1]?.trim() || image.title.split('$')[0].trim()">
+      <img [src]="image.img_client" [title]="image.title.split('$')[0].trim()" [alt]="image.title.split('$')[1]?.trim() || image.title.split('$')[0].trim()">
     </ng-container> 
   </div>
 </div>
