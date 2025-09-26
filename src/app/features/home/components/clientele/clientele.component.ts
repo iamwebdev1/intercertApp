@@ -30,6 +30,7 @@ export class ClienteleComponent {
     })
     this.http.get(this.clienteleUrl).subscribe(response => {
       this.client2Data = response;
+      console.log(this.client2Data);
       this.loader.hide();
     })
   }

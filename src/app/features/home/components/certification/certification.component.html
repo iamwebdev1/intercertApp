@@ -16,7 +16,8 @@
            [href]="item.url"
            (click)="onClickImage(item.url); $event.preventDefault()"
            [style.cursor]="'pointer'">
-          <img class="client-img" [src]="item.image" [alt]="item.title">
+          <img class="client-img" [src]="item.image" [title]="item.title.split('$')[0].trim()" 
+        [alt]="item.title.split('$')[1]?.trim() || item.title.split('$')[0].trim()">
           <div class="overlay">
             <div class="texts">
               <h5>{{item.title}}</h5>
@@ -39,7 +40,8 @@
            [href]="item.url"
            (click)="onClickImage(item.url); $event.preventDefault()"
            [style.cursor]="'pointer'">
-          <img class="client-img" [src]="item.image" [alt]="item.title">
+          <img class="client-img" [src]="item.image" [title]="item.title.split('$')[0].trim()" 
+        [alt]="item.title.split('$')[1]?.trim() || item.title.split('$')[0].trim()">>
           <div class="overlay">
             <div class="texts">
               <h5>{{item.title}}</h5>
