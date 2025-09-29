@@ -10,8 +10,8 @@
                         <div class="item--inner">
                             <img class="carousel-image" 
                             [src]="image.image" 
-                            [title]="image.title.split('$')[0].trim()" 
-                            [alt]="image.title.split('$')[1]?.trim() || image.title.split('$')[0].trim()">
+                            [title]="image.title" 
+                            [alt]="image.title + ' services'">
                             <div class="text-overlay">
                                 <h4>{{ image.title }}</h4>
                                 <p>{{ image.description }}</p>
@@ -50,8 +50,8 @@
                     <div>
                         <img class="img-fluid" 
                         [src]="image.image" 
-                        [title]="image.title.split('$')[0].trim()" 
-                        [alt]="image.title.split('$')[1]?.trim() || image.title.split('$')[0].trim()">
+                        [title]="image.title" 
+                        [alt]="image.title + ' services'">
                         <div class="text-overlay">
                             <h4>{{ image.title }}</h4>
                             <p>{{ image.description }}</p>
