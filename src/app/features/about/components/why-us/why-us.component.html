@@ -7,7 +7,7 @@
             <div class="content">
                 <div class="text" *ngFor="let data of data[0].wu_list">
                     <div >
-                        <img class="img-fluid" [src]="data.img" alt="">
+                        <img class="img-fluid" [src]="data.img" [alt]="data.title" [title]="data.title">
                         <div class="ms-3">
                             <h5>{{data.title}}</h5>
                             <p>{{data.desc}}</p>

@@ -14,7 +14,7 @@
           
             <h5><strong>{{data[0].desc}}</strong></h5>
             <div class="content my-4">
-                <img class="img-fluid qia-img" [src]="data[0].img" alt="qia-img">
+                <img class="img-fluid qia-img" [src]="data[0].img" [alt]="data[0].desc.replace(':', '')" [title]="data[0].desc.replace(':', '')">
             </div>
 
             <p>
