@@ -66,16 +66,13 @@ export class ManagementSystemTrainingComponent {
   }
 
   addJsonLdScript(serviceData: any) {
-    const currentUrl = typeof globalThis !== 'undefined'
-        ? globalThis.location.origin + this.router.url
-        : '';
 
     const jsonLd = {
       "@context": "https://schema.org",
       "@type": "Article",
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": currentUrl
+        "@id": globalThis.location.href
       },
       "headline": serviceData.title,
       "description": serviceData.description,
