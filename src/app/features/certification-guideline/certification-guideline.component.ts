@@ -15,11 +15,11 @@ export class CertificationGuidelineComponent implements OnInit {
   data: any;
 
   constructor(
-    private http: HttpService,
-    private loader: LoaderService,
-    private seo: SeoService,
-    private renderer: Renderer2,
-    @Inject(DOCUMENT) private document: Document
+    private readonly http: HttpService,
+    private readonly loader: LoaderService,
+    private readonly seo: SeoService,
+    private readonly renderer: Renderer2,
+    @Inject(DOCUMENT) private readonly document: Document
   ) {}
 
   ngOnInit() {

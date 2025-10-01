@@ -9,8 +9,8 @@ import { DOCUMENT } from '@angular/common';
 export class ComplaintHandlingComponent implements OnInit {
 
   constructor(
-    private renderer: Renderer2,
-    @Inject(DOCUMENT) private document: Document
+    private readonly renderer: Renderer2,
+    @Inject(DOCUMENT) private readonly document: Document
   ) {}
 
   ngOnInit(): void {

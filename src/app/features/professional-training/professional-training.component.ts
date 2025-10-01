@@ -14,10 +14,10 @@ export class ProfessionalTrainingComponent {
   professionalData: any;
 
   constructor(
-    private http: HttpService,
-    private loader: LoaderService,
-    private titleService: Title,
-    private meta: Meta
+    private readonly http: HttpService,
+    private readonly loader: LoaderService,
+    private readonly titleService: Title,
+    private readonly meta: Meta
   ) { }
 
   ngOnInit() {

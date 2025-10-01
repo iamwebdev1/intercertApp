@@ -17,11 +17,11 @@ export class SecuritySubserviceComponent {
   securityId: any;
 
   constructor(
-    private titleService: Title,
-    private meta: Meta,
-    private http: HttpService,
-    private activatedRoute: ActivatedRoute,
-    private loader: LoaderService
+    private readonly titleService: Title,
+    private readonly meta: Meta,
+    private readonly http: HttpService,
+    private readonly activatedRoute: ActivatedRoute,
+    private readonly loader: LoaderService
   ) { }
 
   ngOnInit() {
@@ -78,7 +78,7 @@ export class SecuritySubserviceComponent {
       "@type": "Article",
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": window.location.href
+        "@id": globalThis.location.href
       },
       "headline": serviceData.title,
       "description": serviceData.description,

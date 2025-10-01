@@ -14,12 +14,12 @@ export class TrainingComponent implements OnInit {
   mainTrainingUrl = '/TrnMainPage_api';
 
   constructor(
-    private http: HttpService,
-    private loader: LoaderService,
-    private titleService: Title,
-    private meta: Meta,
-    private renderer: Renderer2,
-    @Inject(DOCUMENT) private document: Document
+    private readonly http: HttpService,
+    private readonly loader: LoaderService,
+    private readonly titleService: Title,
+    private readonly meta: Meta,
+    private readonly renderer: Renderer2,
+    @Inject(DOCUMENT) private readonly document: Document
   ) {}
 
   ngOnInit() {
@@ -69,7 +69,7 @@ export class TrainingComponent implements OnInit {
       "@type": "Article",
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": "https://www.intercert.com/services/training"
+        "@id": globalThis.location.href
       },
       "headline": "Management System Certification & Professional Training in India",
       "description": "INTERCERT offers accredited management system certification and professional training services across India. Enhance compliance, improve performance, and build global credibility.",

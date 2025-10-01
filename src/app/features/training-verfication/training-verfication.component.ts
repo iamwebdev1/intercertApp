@@ -7,7 +7,7 @@ import { SeoService } from '../../service/seo.service';
   styleUrls: ['./training-verfication.component.scss']
 })
 export class TrainingVerficationComponent implements OnInit {
-  constructor(private seo: SeoService, private renderer: Renderer2) {}
+  constructor(private readonly seo: SeoService, private readonly renderer: Renderer2) {}
 
   ngOnInit() {
     this.seo.loadMeta('resources/training-verification');
@@ -23,7 +23,7 @@ export class TrainingVerficationComponent implements OnInit {
       "@type": "Article",
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": "https://www.intercert.com/resources/training-verification"
+        "@id": globalThis.location.href
       },
       "headline": "Training Certificate Verification - INTERCERT",
       "description": "Verify and validate your INTERCERT training certificate online. Confirm authenticity and credibility with our authentic verification process.",

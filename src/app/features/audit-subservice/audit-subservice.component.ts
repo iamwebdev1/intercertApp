@@ -17,12 +17,12 @@ export class AuditSubserviceComponent {
   subId: any;
 
   constructor(
-    private titleService: Title,
-    private meta: Meta,
-    private http: HttpService,
-    private activatedRoute: ActivatedRoute,
-    private loader: LoaderService,
-    @Inject(DOCUMENT) private document: Document
+    private readonly titleService: Title,
+    private readonly meta: Meta,
+    private readonly http: HttpService,
+    private readonly activatedRoute: ActivatedRoute,
+    private readonly loader: LoaderService,
+    @Inject(DOCUMENT) private readonly document: Document
   ) { }
 
   ngOnInit() {

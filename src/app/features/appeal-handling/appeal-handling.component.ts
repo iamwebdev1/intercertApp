@@ -14,11 +14,13 @@ export class AppealHandlingComponent implements OnInit {
   appeal: any;
   heading: any;
 
+
   constructor(
-    private http: HttpService,
-    private renderer: Renderer2,
-    @Inject(DOCUMENT) private document: Document
+    private readonly http: HttpService,
+    private readonly renderer: Renderer2,
+    @Inject(DOCUMENT) private readonly document: Document
   ) {}
+
 
   ngOnInit(): void {
     this.onLoadSuspendedClients();

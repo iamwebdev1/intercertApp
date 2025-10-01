@@ -14,12 +14,12 @@ export class GrcComponent implements OnInit {
   grcUrl = '/GrcMainPage_api';
 
   constructor(
-    private titleService: Title,
-    private meta: Meta,
-    private http: HttpService,
-    private loader: LoaderService,
-    private renderer: Renderer2,
-    @Inject(DOCUMENT) private document: Document
+    private readonly titleService: Title,
+    private readonly meta: Meta,
+    private readonly http: HttpService,
+    private readonly loader: LoaderService,
+    private readonly renderer: Renderer2,
+    @Inject(DOCUMENT) private readonly document: Document
   ) { }
 
   ngOnInit() {

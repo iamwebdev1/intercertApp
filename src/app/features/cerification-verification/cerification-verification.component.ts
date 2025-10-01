@@ -10,9 +10,9 @@ import { DOCUMENT } from '@angular/common';
 export class CerificationVerificationComponent implements OnInit {
 
   constructor(
-    private seo: SeoService,
-    private renderer: Renderer2,
-    @Inject(DOCUMENT) private document: Document
+    private readonly seo: SeoService,
+    private readonly renderer: Renderer2,
+    @Inject(DOCUMENT) private readonly document: Document
   ) {}
 
   ngOnInit() {

@@ -15,12 +15,12 @@ export class ManagementSystemTrainingComponent {
   managementData: any;
 
   constructor(
-    private http: HttpService,
-    private loader: LoaderService,
-    private titleService: Title,
-    private meta: Meta,
-    private router: Router,
-    private location: Location
+    private readonly http: HttpService,
+    private readonly loader: LoaderService,
+    private readonly titleService: Title,
+    private readonly meta: Meta,
+    private readonly router: Router,
+    private readonly location: Location
   ) {}
 
   ngOnInit() {
@@ -66,7 +66,9 @@ export class ManagementSystemTrainingComponent {
   }
 
   addJsonLdScript(serviceData: any) {
-    const currentUrl = window.location.origin + this.router.url;
+    const currentUrl = typeof globalThis !== 'undefined'
+        ? globalThis.location.origin + this.router.url
+        : '';
 
     const jsonLd = {
       "@context": "https://schema.org",

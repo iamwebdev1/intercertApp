@@ -15,10 +15,10 @@ export class SuspendedClientsComponent implements OnInit {
   mobileData: any;
 
   constructor(
-    private http: HttpService,
-    private loader: LoaderService,
-    private renderer: Renderer2,
-    @Inject(DOCUMENT) private document: Document
+    private readonly http: HttpService,
+    private readonly loader: LoaderService,
+    private readonly renderer: Renderer2,
+    @Inject(DOCUMENT) private readonly document: Document
   ) {}
 
   ngOnInit() {
@@ -48,7 +48,7 @@ export class SuspendedClientsComponent implements OnInit {
       "@type": "Article",
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": "https://www.intercert.com/resources/suspended-clients"
+        "@id": globalThis.location.href
       },
       "headline": "Suspended Clients and Status Updates – INTERCERT",
       "description": "Check INTERCERT suspended clients list to know certification status, suspension reasons, and compliance transparency.",

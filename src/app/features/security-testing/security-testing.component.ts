@@ -14,12 +14,12 @@ export class SecurityTestingComponent implements OnInit {
   securityData: any;
 
   constructor(
-    private http: HttpService,
-    private loader: LoaderService,
-    private titleService: Title,
-    private meta: Meta,
-    private renderer: Renderer2,
-    @Inject(DOCUMENT) private document: Document
+    private readonly http: HttpService,
+    private readonly loader: LoaderService,
+    private readonly titleService: Title,
+    private readonly meta: Meta,
+    private readonly renderer: Renderer2,
+    @Inject(DOCUMENT) private readonly document: Document
   ) {}
 
   ngOnInit() {
@@ -69,7 +69,7 @@ export class SecurityTestingComponent implements OnInit {
       "@type": "Article",
       "mainEntityOfPage": {
         "@type": "WebPage",
-        "@id": "https://www.intercert.com/services/security-testing-compliance"
+        "@id": globalThis.location.href
       },
       "headline": "Security Assessment & Testing Services in India | INTERCERT",
       "description": "Protect your organization with INTERCERT’s expert security assessment and testing services in India. Identify vulnerabilities, ensure compliance, and strengthen cyber defense.",

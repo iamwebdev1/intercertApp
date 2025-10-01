@@ -1,9 +1,8 @@
-import { Component, Inject } from '@angular/core';
+import { Component, Inject , Renderer2} from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { HttpService } from 'src/app/service/http.service';
 import { LoaderService } from 'src/app/service/loader.service';
 import { Title, Meta } from '@angular/platform-browser';
-import { Renderer2 } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 
 @Component({
@@ -18,13 +17,13 @@ export class GrcSubserviceComponent {
   grcId: any;
 
   constructor(
-    private titleService: Title,
-    private meta: Meta,
-    private http: HttpService,
-    private activatedRoute: ActivatedRoute,
-    private loader: LoaderService,
-    private renderer: Renderer2,
-    @Inject(DOCUMENT) private document: Document
+    private readonly titleService: Title,
+    private readonly meta: Meta,
+    private readonly http: HttpService,
+    private readonly activatedRoute: ActivatedRoute,
+    private readonly loader: LoaderService,
+    private readonly renderer: Renderer2,
+    @Inject(DOCUMENT) private readonly document: Document
   ) { }
 
   ngOnInit() {

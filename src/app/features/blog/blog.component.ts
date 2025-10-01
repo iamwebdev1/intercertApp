@@ -10,7 +10,7 @@ export class BlogComponent implements OnInit {
   blogData: any;
   topBlogs: any;
 
-  constructor(private http: HttpClient, private renderer: Renderer2) { }
+  constructor(private http: HttpClient, private readonly renderer: Renderer2) { }
 
   ngOnInit(): void {
     const script = this.renderer.createElement('script');
