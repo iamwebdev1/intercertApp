@@ -3,7 +3,6 @@ import { HttpService } from 'src/app/service/http.service';
 import { LoaderService } from 'src/app/service/loader.service';
 import { Title, Meta } from '@angular/platform-browser';
 
-
 @Component({
   selector: 'app-professional-training',
   templateUrl: './professional-training.component.html',
@@ -14,11 +13,16 @@ export class ProfessionalTrainingComponent {
   professionalUrl = '/PtrnMainPage_api';
   professionalData: any;
 
-
-  constructor(private http: HttpService, private loader: LoaderService, private titleService: Title, private meta: Meta) { }
+  constructor(
+    private http: HttpService,
+    private loader: LoaderService,
+    private titleService: Title,
+    private meta: Meta
+  ) { }
 
   ngOnInit() {
-    this.onLoadProfessional()
+    this.onLoadProfessional();
+    this.addJsonLdScript();  // Add JSON-LD script dynamically
   }
 
   onLoadProfessional() {
@@ -29,7 +33,7 @@ export class ProfessionalTrainingComponent {
       if (this.professionalData) {
         this.updateMetaTags(this.professionalData[0].ptrnmain_meta);
       }
-    })
+    });
   }
 
   updateMetaTags(serviceData: any) {
@@ -54,6 +58,36 @@ export class ProfessionalTrainingComponent {
       { name: 'twitter:description', content: serviceData.twitter_description },
       { name: 'twitter:image', content: serviceData.twitter_image }
     ]);
+  }
+
+  addJsonLdScript() {
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.text = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.intercert.com/services/training/professional-training"
+      },
+      "headline": "Professional Training and Certification Programs - INTERCERT",
+      "description": "INTERCERT offers professional training and certification programs. Gain practical skills, enhance your knowledge, and get an internationally recognized certification.",
+      "author": {
+        "@type": "Organization",
+        "name": "Intercert"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Intercert",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.intercert.com/assets/images/logo.png"
+        }
+      },
+      "datePublished": "2025-09-18",
+      "dateModified": "2025-09-18"
+    });
+    document.head.appendChild(script);
   }
 
 }

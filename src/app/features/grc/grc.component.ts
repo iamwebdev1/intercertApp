@@ -1,25 +1,30 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, Renderer2, Inject } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
 import { HttpService } from 'src/app/service/http.service';
-import { LoaderService } from 'src/app/service/loader.service'
-import { Title, Meta } from '@angular/platform-browser'; 
-
+import { LoaderService } from 'src/app/service/loader.service';
+import { Title, Meta } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-grc',
   templateUrl: './grc.component.html',
   styleUrls: ['./grc.component.scss']
 })
-export class GrcComponent {
+export class GrcComponent implements OnInit {
   grcData: any;
   grcUrl = '/GrcMainPage_api';
 
-  constructor(private titleService: Title, private meta: Meta,private http: HttpService, private loader: LoaderService) { }
-
+  constructor(
+    private titleService: Title,
+    private meta: Meta,
+    private http: HttpService,
+    private loader: LoaderService,
+    private renderer: Renderer2,
+    @Inject(DOCUMENT) private document: Document
+  ) { }
 
   ngOnInit() {
     this.onLoadGrc();
   }
-
 
   onLoadGrc() {
     this.loader.show();
@@ -27,11 +32,11 @@ export class GrcComponent {
       this.grcData = response;
       this.loader.hide();
       if (this.grcData) {
-        this.updateMetaTags(this.grcData[0].grcmain_meta);  
+        this.updateMetaTags(this.grcData[0].grcmain_meta);
+        this.addJsonLdSchema();  // ✅ Inject JSON-LD here
       }
-    })
+    });
   }
-
 
   updateMetaTags(serviceData: any) {
     this.titleService.setTitle(serviceData.title);
@@ -55,5 +60,38 @@ export class GrcComponent {
       { name: 'twitter:description', content: serviceData.twitter_description },
       { name: 'twitter:image', content: serviceData.twitter_image }
     ]);
+  }
+
+  // ✅ Function to inject JSON-LD schema
+  addJsonLdSchema() {
+    const schema = {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://www.intercert.com/services/governance-risk-compliance"
+      },
+      "headline": "Governance, Risk and Compliance Services | GRC Solutions - INTERCERT",
+      "description": "Empower your business with tailored Governance, Risk, and Compliance (GRC) solutions that proactively safeguard assets, streamline controls, and drive sustainable success.",
+      "author": {
+        "@type": "Organization",
+        "name": "Intercert"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Intercert",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.intercert.com/assets/images/logo.png"
+        }
+      },
+      "datePublished": "2025-09-18",
+      "dateModified": "2025-09-18"
+    };
+
+    const script = this.renderer.createElement('script');
+    script.type = 'application/ld+json';
+    script.text = JSON.stringify(schema);
+    this.renderer.appendChild(this.document.head, script);
   }
 }

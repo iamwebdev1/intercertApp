@@ -11,24 +11,27 @@ import { Title, Meta } from '@angular/platform-browser';
   styleUrls: ['./security-subservice.component.scss']
 })
 export class SecuritySubserviceComponent {
-  securitySubServiceUrl = '/StcSubPage_api'
+  securitySubServiceUrl = '/StcSubPage_api';
   securityData: any;
   filterSubservice: any;
-  securityId:any;
+  securityId: any;
 
-  constructor(private titleService: Title, private meta: Meta
-,    private http: HttpService, private activatedRoute: ActivatedRoute, private loader: LoaderService) { }
+  constructor(
+    private titleService: Title,
+    private meta: Meta,
+    private http: HttpService,
+    private activatedRoute: ActivatedRoute,
+    private loader: LoaderService
+  ) { }
 
   ngOnInit() {
     this.activatedRoute.paramMap.subscribe((params: any) => {
-      params.get('id');
       this.securityId = params.get('id');
-      this.onLoadSecurityService(params.get('id'));
-    })
+      this.onLoadSecurityService(this.securityId);
+    });
   }
 
   onLoadSecurityService(id: any) {
-
     this.loader.show();
     this.http.get(this.securitySubServiceUrl).subscribe(response => {
       this.securityData = response;
@@ -37,7 +40,7 @@ export class SecuritySubserviceComponent {
       if (this.filterSubservice) {
         this.updateMetaTags(this.filterSubservice.stc_meta);  
       }
-    })
+    });
   }
 
   updateMetaTags(serviceData: any) {
@@ -62,6 +65,47 @@ export class SecuritySubserviceComponent {
       { name: 'twitter:description', content: serviceData.twitter_description },
       { name: 'twitter:image', content: serviceData.twitter_image }
     ]);
+
+    this.addJsonLdSchema(serviceData);
   }
 
+  addJsonLdSchema(serviceData: any) {
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+
+    const jsonLD = {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": window.location.href
+      },
+      "headline": serviceData.title,
+      "description": serviceData.description,
+      "author": {
+        "@type": "Organization",
+        "name": serviceData.author || "Intercert"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Intercert",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.intercert.com/assets/images/logo.png"
+        }
+      },
+      "datePublished": serviceData.datePublished || "2025-09-18",
+      "dateModified": serviceData.dateModified || "2025-09-18"
+    };
+
+    script.text = JSON.stringify(jsonLD);
+
+    // Remove existing ld+json script if present
+    const existingScript = document.querySelector('script[type="application/ld+json"]');
+    if (existingScript) {
+      existingScript.remove();
+    }
+
+    document.head.appendChild(script);
+  }
 }

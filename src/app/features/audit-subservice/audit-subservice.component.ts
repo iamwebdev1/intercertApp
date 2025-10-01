@@ -1,9 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, Inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { HttpService } from 'src/app/service/http.service';
 import { LoaderService } from 'src/app/service/loader.service';
 import { Title, Meta } from '@angular/platform-browser';
-
+import { DOCUMENT } from '@angular/common';
 
 @Component({
   selector: 'app-audit-subservice',
@@ -15,16 +15,21 @@ export class AuditSubserviceComponent {
   AuditSubServiceData: any;
   filterAuditSubservice: any;
   subId: any;
-  constructor(private titleService: Title, private meta: Meta, private http: HttpService, private activatedRoute: ActivatedRoute, private loader: LoaderService
-  ) { }
 
+  constructor(
+    private titleService: Title,
+    private meta: Meta,
+    private http: HttpService,
+    private activatedRoute: ActivatedRoute,
+    private loader: LoaderService,
+    @Inject(DOCUMENT) private document: Document
+  ) { }
 
   ngOnInit() {
     this.activatedRoute.paramMap.subscribe((params: any) => {
-      params.get('id');
       this.subId = params.get('id');
-      this.onLoadGrcSubService(params.get('id'))
-    })
+      this.onLoadGrcSubService(this.subId);
+    });
   }
 
   onLoadGrcSubService(id: any) {
@@ -33,12 +38,13 @@ export class AuditSubserviceComponent {
       this.AuditSubServiceData = response;
       this.filterAuditSubservice = this.AuditSubServiceData.find((p: any) => p.url_string === id);
       this.loader.hide();
+
       if (this.filterAuditSubservice) {
         this.updateMetaTags(this.filterAuditSubservice.audit_meta);
+        this.insertJsonLdSchema(this.filterAuditSubservice.audit_meta);
       }
-    })
+    });
   }
-
 
   updateMetaTags(serviceData: any) {
     this.titleService.setTitle(serviceData.title);
@@ -62,5 +68,44 @@ export class AuditSubserviceComponent {
       { name: 'twitter:description', content: serviceData.twitter_description },
       { name: 'twitter:image', content: serviceData.twitter_image }
     ]);
+  }
+
+  insertJsonLdSchema(metaData: any) {
+    // Remove existing JSON-LD schema if it exists
+    const existing = this.document.querySelector('script[type="application/ld+json"]#article-schema');
+    if (existing) {
+      existing.remove();
+    }
+
+    const schema = {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": metaData.og_url || "https://www.intercert.com" // fallback
+      },
+      "headline": metaData.title,
+      "description": metaData.description,
+      "author": {
+        "@type": "Organization",
+        "name": "Intercert"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Intercert",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.intercert.com/assets/images/logo.png"
+        }
+      },
+      "datePublished": "2025-09-18",
+      "dateModified": "2025-09-18"
+    };
+
+    const script = this.document.createElement('script');
+    script.type = 'application/ld+json';
+    script.id = 'article-schema';
+    script.text = JSON.stringify(schema);
+    this.document.head.appendChild(script);
   }
 }

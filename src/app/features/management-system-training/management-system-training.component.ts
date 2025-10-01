@@ -2,6 +2,8 @@ import { Component } from '@angular/core';
 import { HttpService } from 'src/app/service/http.service';
 import { LoaderService } from 'src/app/service/loader.service';
 import { Title, Meta } from '@angular/platform-browser';
+import { Router } from '@angular/router';
+import { Location } from '@angular/common';
 
 @Component({
   selector: 'app-management-system-training',
@@ -9,28 +11,35 @@ import { Title, Meta } from '@angular/platform-browser';
   styleUrls: ['./management-system-training.component.scss']
 })
 export class ManagementSystemTrainingComponent {
-managementUrl = '/MstMainPage_api';
-managementData:any;
+  managementUrl = '/MstMainPage_api';
+  managementData: any;
 
-  constructor(private http: HttpService, 
-    private loader: LoaderService, 
-    private titleService: Title, private meta: Meta) {}
+  constructor(
+    private http: HttpService,
+    private loader: LoaderService,
+    private titleService: Title,
+    private meta: Meta,
+    private router: Router,
+    private location: Location
+  ) {}
 
-  ngOnInit(){
-    this.onLoadManagement()
+  ngOnInit() {
+    this.onLoadManagement();
   }
 
-  onLoadManagement(){
+  onLoadManagement() {
     this.loader.show();
     this.http.get(this.managementUrl).subscribe(response => {
       this.managementData = response;
       this.loader.hide();
+
       if (this.managementData) {
-        this.updateMetaTags(this.managementData[0].mstmain_meta);  
+        const metaData = this.managementData[0].mstmain_meta;
+        this.updateMetaTags(metaData);
+        this.addJsonLdScript(metaData);
       }
-    })
+    });
   }
-  
 
   updateMetaTags(serviceData: any) {
     this.titleService.setTitle(serviceData.title);
@@ -54,5 +63,47 @@ managementData:any;
       { name: 'twitter:description', content: serviceData.twitter_description },
       { name: 'twitter:image', content: serviceData.twitter_image }
     ]);
+  }
+
+  addJsonLdScript(serviceData: any) {
+    const currentUrl = window.location.origin + this.router.url;
+
+    const jsonLd = {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": currentUrl
+      },
+      "headline": serviceData.title,
+      "description": serviceData.description,
+      "author": {
+        "@type": "Organization",
+        "name": "Intercert"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Intercert",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.intercert.com/assets/images/logo.png"
+        }
+      },
+      "datePublished": "2025-09-18",
+      "dateModified": "2025-09-18"
+    };
+
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+    script.text = JSON.stringify(jsonLd);
+    script.id = 'article-json-ld';
+
+    // Remove existing script if it exists
+    const existing = document.getElementById('article-json-ld');
+    if (existing) {
+      existing.remove();
+    }
+
+    document.head.appendChild(script);
   }
 }

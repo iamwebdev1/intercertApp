@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, Inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { HttpService } from 'src/app/service/http.service';
 import { LoaderService } from 'src/app/service/loader.service';
-import { Title, Meta } from '@angular/platform-browser'; 
-
+import { Title, Meta } from '@angular/platform-browser';
+import { Renderer2 } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
 
 @Component({
   selector: 'app-grc-subservice',
@@ -16,14 +17,21 @@ export class GrcSubserviceComponent {
   filterSubservice: any;
   grcId: any;
 
-  constructor(private titleService: Title, private meta: Meta, private http: HttpService, private activatedRoute: ActivatedRoute, private loader: LoaderService) { }
+  constructor(
+    private titleService: Title,
+    private meta: Meta,
+    private http: HttpService,
+    private activatedRoute: ActivatedRoute,
+    private loader: LoaderService,
+    private renderer: Renderer2,
+    @Inject(DOCUMENT) private document: Document
+  ) { }
 
   ngOnInit() {
     this.activatedRoute.paramMap.subscribe((params: any) => {
-      params.get('id');
       this.grcId = params.get('id');
-      this.onLoadGrcSubService(params.get('id'))
-    })
+      this.onLoadGrcSubService(this.grcId);
+    });
   }
 
   onLoadGrcSubService(id: any) {
@@ -32,10 +40,10 @@ export class GrcSubserviceComponent {
       this.grcSubServiceData = response;
       this.filterSubservice = this.grcSubServiceData.find((p: any) => p.url_string === id);
       if (this.filterSubservice) {
-        this.updateMetaTags(this.filterSubservice.grc_meta);  
+        this.updateMetaTags(this.filterSubservice.grc_meta);
       }
       this.loader.hide();
-    })
+    });
   }
 
   updateMetaTags(serviceData: any) {
@@ -60,5 +68,45 @@ export class GrcSubserviceComponent {
       { name: 'twitter:description', content: serviceData.twitter_description },
       { name: 'twitter:image', content: serviceData.twitter_image }
     ]);
+
+    this.insertJsonLdSchema(serviceData);
+  }
+
+  insertJsonLdSchema(serviceData: any) {
+    const jsonLd = {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": serviceData.og_url || this.document.URL
+      },
+      "headline": serviceData.title,
+      "description": serviceData.description,
+      "author": {
+        "@type": "Organization",
+        "name": "Intercert"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Intercert",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.intercert.com/assets/images/logo.png"
+        }
+      },
+      "datePublished": "2025-09-18",
+      "dateModified": "2025-09-18"
+    };
+
+    // Remove existing script if present
+    const existingScript = this.document.head.querySelector('script[type="application/ld+json"]');
+    if (existingScript) {
+      this.renderer.removeChild(this.document.head, existingScript);
+    }
+
+    const script = this.renderer.createElement('script');
+    script.type = 'application/ld+json';
+    script.text = JSON.stringify(jsonLd);
+    this.renderer.appendChild(this.document.head, script);
   }
 }
