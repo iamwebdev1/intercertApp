@@ -24,7 +24,7 @@ export class AppealHandlingComponent implements OnInit {
 
   ngOnInit(): void {
     this.onLoadSuspendedClients();
-    this.addJsondSchema();
+    this.addJsonLdSchema();
   }
 
   onLoadSuspendedClients(): void {
@@ -37,7 +37,7 @@ export class AppealHandlingComponent implements OnInit {
     });
   }
 
-  private addJsondSchema(): void {
+  private addJsonLdSchema(): void {
     const script = this.renderer.createElement('script');
     script.type = 'application/ld+json';
 
