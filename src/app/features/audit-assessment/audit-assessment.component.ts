@@ -32,7 +32,7 @@ export class AuditAssessmentComponent implements OnInit {
       this.loader.hide();
       if (this.auditData) {
         this.updateMetaTags(this.auditData[0].auditmain_meta);
-        this.addJsonLdSchema();  // <-- Use service to add structured data
+        this.addNewSchema();  // <-- Use service to add structured data
       }
     });
   }
@@ -61,7 +61,7 @@ export class AuditAssessmentComponent implements OnInit {
     ]);
   }
 
-  addJsonLdSchema() {
+  addNewSchema() {
     const overrides = {
       mainEntityOfPage: {
         "@type": "WebPage",
