@@ -1,24 +1,29 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { HttpService } from 'src/app/service/http.service';
 import { LoaderService } from 'src/app/service/loader.service';
 import { Title, Meta } from '@angular/platform-browser';
-
+import { StructuredDataService } from 'src/app/service/structured-data.service';  // <-- import service
 
 @Component({
   selector: 'app-professional-training',
   templateUrl: './professional-training.component.html',
   styleUrls: ['./professional-training.component.scss']
 })
-export class ProfessionalTrainingComponent {
+export class ProfessionalTrainingComponent implements OnInit {  // <-- implement OnInit
 
   professionalUrl = '/PtrnMainPage_api';
   professionalData: any;
 
-
-  constructor(private http: HttpService, private loader: LoaderService, private titleService: Title, private meta: Meta) { }
+  constructor(
+    private readonly http: HttpService,
+    private readonly loader: LoaderService,
+    private readonly titleService: Title,
+    private readonly meta: Meta,
+    private readonly structuredDataService: StructuredDataService  // <-- inject service
+  ) { }
 
   ngOnInit() {
-    this.onLoadProfessional()
+    this.onLoadProfessional();
   }
 
   onLoadProfessional() {
@@ -28,8 +33,9 @@ export class ProfessionalTrainingComponent {
       this.loader.hide();
       if (this.professionalData) {
         this.updateMetaTags(this.professionalData[0].ptrnmain_meta);
+        this.appProcess();  // <-- move here to ensure meta data ready
       }
-    })
+    });
   }
 
   updateMetaTags(serviceData: any) {
@@ -54,6 +60,26 @@ export class ProfessionalTrainingComponent {
       { name: 'twitter:description', content: serviceData.twitter_description },
       { name: 'twitter:image', content: serviceData.twitter_image }
     ]);
+  }
+
+  appProcess() {
+    // Prepare the overrides object with relevant data for the schema
+    const overrides = {
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": "https://www.intercert.com/services/training/professional-training"
+      },
+      headline: "Professional Training and Certification Programs - INTERCERT",
+      description: "INTERCERT offers professional training and certification programs. Gain practical skills, enhance your knowledge, and get an internationally recognized certification.",
+      datePublished: "2025-09-18",
+      dateModified: "2025-09-18"
+    };
+
+    // Get the schema object from the service
+    const modifyCode = this.structuredDataService.getCommonSchemaData(overrides);
+
+    // Add the JSON-LD script to document head via the service
+    this.structuredDataService.addStructuredData(modifyCode);
   }
 
 }

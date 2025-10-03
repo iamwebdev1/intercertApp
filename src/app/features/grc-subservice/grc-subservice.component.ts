@@ -1,29 +1,35 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { HttpService } from 'src/app/service/http.service';
 import { LoaderService } from 'src/app/service/loader.service';
-import { Title, Meta } from '@angular/platform-browser'; 
-
+import { Title, Meta } from '@angular/platform-browser';
+import { StructuredDataService } from 'src/app/service/structured-data.service'; // <-- Import the service
 
 @Component({
   selector: 'app-grc-subservice',
   templateUrl: './grc-subservice.component.html',
   styleUrls: ['./grc-subservice.component.scss']
 })
-export class GrcSubserviceComponent {
+export class GrcSubserviceComponent implements OnInit {
   grcSubServiceUrl = '/GrcSubPage_api';
   grcSubServiceData: any;
   filterSubservice: any;
   grcId: any;
 
-  constructor(private titleService: Title, private meta: Meta, private http: HttpService, private activatedRoute: ActivatedRoute, private loader: LoaderService) { }
+  constructor(
+    private readonly titleService: Title,
+    private readonly meta: Meta,
+    private readonly http: HttpService,
+    private readonly activatedRoute: ActivatedRoute,
+    private readonly loader: LoaderService,
+    private readonly structuredDataService: StructuredDataService // <-- Inject the service
+  ) { }
 
   ngOnInit() {
     this.activatedRoute.paramMap.subscribe((params: any) => {
-      params.get('id');
       this.grcId = params.get('id');
-      this.onLoadGrcSubService(params.get('id'))
-    })
+      this.onLoadGrcSubService(this.grcId);
+    });
   }
 
   onLoadGrcSubService(id: any) {
@@ -31,11 +37,14 @@ export class GrcSubserviceComponent {
     this.http.get(this.grcSubServiceUrl).subscribe(response => {
       this.grcSubServiceData = response;
       this.filterSubservice = this.grcSubServiceData.find((p: any) => p.url_string === id);
-      if (this.filterSubservice) {
-        this.updateMetaTags(this.filterSubservice.grc_meta);  
-      }
       this.loader.hide();
-    })
+
+      if (this.filterSubservice) {
+        const metaData = this.filterSubservice.grc_meta;
+        this.updateMetaTags(metaData);
+        this.sysApply(metaData); // ✅ Now handled via structuredDataService
+      }
+    });
   }
 
   updateMetaTags(serviceData: any) {
@@ -60,5 +69,21 @@ export class GrcSubserviceComponent {
       { name: 'twitter:description', content: serviceData.twitter_description },
       { name: 'twitter:image', content: serviceData.twitter_image }
     ]);
+  }
+
+  sysApply(serviceData: any) {
+    const overrides = {
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": serviceData.og_url || globalThis.location.href
+      },
+      headline: serviceData.title,
+      description: serviceData.description,
+      datePublished: "2025-09-18",
+      dateModified: "2025-09-18"
+    };
+
+    const systemUp = this.structuredDataService.getCommonSchemaData(overrides);
+    this.structuredDataService.addStructuredData(systemUp);
   }
 }

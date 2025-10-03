@@ -1,22 +1,25 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { HttpService } from 'src/app/service/http.service';
 import { LoaderService } from 'src/app/service/loader.service';
-import { Title, Meta } from '@angular/platform-browser'; 
-
+import { Title, Meta } from '@angular/platform-browser';
+import { StructuredDataService } from 'src/app/service/structured-data.service';  // <-- Import service
 
 @Component({
   selector: 'app-audit-assessment',
   templateUrl: './audit-assessment.component.html',
   styleUrls: ['./audit-assessment.component.scss']
 })
-export class AuditAssessmentComponent {
-
+export class AuditAssessmentComponent implements OnInit {
   auditUrl = '/AuditMainPage_api';
   auditData: any;
 
-
-  constructor(private titleService: Title, private meta: Meta,private http: HttpService, private loader: LoaderService) { }
-
+  constructor(
+    private readonly titleService: Title,
+    private readonly meta: Meta,
+    private readonly http: HttpService,
+    private readonly loader: LoaderService,
+    private readonly structuredDataService: StructuredDataService  // <-- Inject service
+  ) {}
 
   ngOnInit() {
     this.onLoadAuditData();
@@ -28,9 +31,10 @@ export class AuditAssessmentComponent {
       this.auditData = response;
       this.loader.hide();
       if (this.auditData) {
-        this.updateMetaTags(this.auditData[0].auditmain_meta);  
+        this.updateMetaTags(this.auditData[0].auditmain_meta);
+        this.addNewSchema();  // <-- Use service to add structured data
       }
-    })
+    });
   }
 
   updateMetaTags(serviceData: any) {
@@ -57,4 +61,19 @@ export class AuditAssessmentComponent {
     ]);
   }
 
+  addNewSchema() {
+    const overrides = {
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": "https://www.intercert.com/services/audit-and-assessment"
+      },
+      headline: "Expert Audit & Assessment Services in India - INTERCERT",
+      description: "Discover expert audit and assessment services in India with INTERCERT. Ensure compliance, improve quality, and meet global standards with our accredited solutions.",
+      datePublished: "2025-09-18",
+      dateModified: "2025-09-18"
+    };
+
+    const schema = this.structuredDataService.getCommonSchemaData(overrides);
+    this.structuredDataService.addStructuredData(schema);
+  }
 }

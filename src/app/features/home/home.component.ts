@@ -1,10 +1,10 @@
 import { Component, OnInit, Inject, Renderer2 } from '@angular/core';
 import * as AOS from 'aos';
-import gsap from 'gsap';
 import { Meta, Title } from '@angular/platform-browser';
 import { HttpService } from 'src/app/service/http.service';
 import { LoaderService } from 'src/app/service/loader.service';
 import { DOCUMENT } from '@angular/common';
+import { StructuredDataService } from 'src/app/service/structured-data.service'; // <-- import here
 
 @Component({
   selector: 'app-home',
@@ -16,11 +16,12 @@ export class HomeComponent implements OnInit {
 
   constructor(
     private meta: Meta,
-    private titleService: Title,
-    private http: HttpService,
-    private loader: LoaderService,
-    private renderer: Renderer2,
-    @Inject(DOCUMENT) private document: Document
+    private readonly titleService: Title,
+    private readonly http: HttpService,
+    private readonly loader: LoaderService,
+    private readonly renderer: Renderer2,
+    @Inject(DOCUMENT) private readonly document: Document,
+    private readonly structuredDataService: StructuredDataService // <-- inject service here
   ) {}
 
   ngOnInit() {
@@ -54,39 +55,28 @@ export class HomeComponent implements OnInit {
         { name: 'twitter:image', content: metaData.twitter_image }
       ]);
 
-      // Add JSON-LD Structured Data
-      this.addJSONLDScript();
+      // Use service to add JSON-LD Structured Data
+      this.addJSONLDScript(metaData);
     });
   }
 
-  private addJSONLDScript(): void {
-    const script = this.renderer.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = `
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "mainEntityOfPage": {
+  private addJSONLDScript(metaData: any): void {
+    // Prepare overrides for structured data
+    const overrides = {
+      mainEntityOfPage: {
         "@type": "WebPage",
         "@id": "https://www.intercert.com"
       },
-      "headline": "Trusted GRC, Security Testing, Training & Audit Services - INTERCERT",
-      "description": "INTERCERT offers GRC, audit and assessment, security testing and training services to help organizations manage risk, achieve compliance, and strengthen cybersecurity posture.",
-      "author": {
-        "@type": "Organization",
-        "name": "Intercert"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Intercert",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://www.intercert.com/assets/images/logo.png"
-        }
-      },
-      "datePublished": "2025-09-18",
-      "dateModified": "2025-09-18"
-    }`;
-    this.renderer.appendChild(this.document.head, script);
+      headline: "Trusted GRC, Security Testing, Training & Audit Services - INTERCERT",
+      description: "INTERCERT offers GRC, audit and assessment, security testing and training services to help organizations manage risk, achieve compliance, and strengthen cybersecurity posture.",
+      datePublished: "2025-09-18",
+      dateModified: "2025-09-18"
+    };
+
+    // Get complete JSON-LD schema from the service
+    const schema = this.structuredDataService.getCommonSchemaData(overrides);
+
+    // Add JSON-LD to document head using the service
+    this.structuredDataService.addStructuredData(schema);
   }
-}
+} 

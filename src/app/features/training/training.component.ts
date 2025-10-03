@@ -1,37 +1,42 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, Renderer2, Inject } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
 import { HttpService } from 'src/app/service/http.service';
 import { LoaderService } from 'src/app/service/loader.service';
-import { Title, Meta } from '@angular/platform-browser'; 
-
+import { Title, Meta } from '@angular/platform-browser';
 
 @Component({
   selector: 'app-training',
   templateUrl: './training.component.html',
   styleUrls: ['./training.component.scss']
 })
-export class TrainingComponent {
-  mainTrainingData:any;
-  mainTrainingUrl = '/TrnMainPage_api'
-  constructor(private http: HttpService, private loader: LoaderService,private titleService: Title, private meta: Meta
+export class TrainingComponent implements OnInit {
+  mainTrainingData: any;
+  mainTrainingUrl = '/TrnMainPage_api';
+
+  constructor(
+    private readonly http: HttpService,
+    private readonly loader: LoaderService,
+    private readonly titleService: Title,
+    private readonly meta: Meta,
+    private readonly renderer: Renderer2,
+    @Inject(DOCUMENT) private readonly document: Document
   ) {}
 
-
-  ngOnInit(){
+  ngOnInit() {
     this.onLoadTrainigData();
   }
 
-  onLoadTrainigData(){
+  onLoadTrainigData() {
     this.loader.show();
-    this.http.get(this.mainTrainingUrl).subscribe(response =>{
+    this.http.get(this.mainTrainingUrl).subscribe(response => {
       this.mainTrainingData = response;
       this.loader.hide();
       if (this.mainTrainingData) {
-        this.updateMetaTags(this.mainTrainingData[0].trnmain_meta);  
+        this.updateMetaTags(this.mainTrainingData[0].trnmain_meta);
+        this.addJsonLdSchema(); // ✅ Add JSON-LD Schema
       }
-    })
+    });
   }
-
-
 
   updateMetaTags(serviceData: any) {
     this.titleService.setTitle(serviceData.title);
@@ -57,4 +62,36 @@ export class TrainingComponent {
     ]);
   }
 
+  // ✅ Add JSON-LD Article Schema to <head>
+  addJsonLdSchema() {
+    const schema = {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": globalThis.location.href
+      },
+      "headline": "Management System Certification & Professional Training in India",
+      "description": "INTERCERT offers accredited management system certification and professional training services across India. Enhance compliance, improve performance, and build global credibility.",
+      "author": {
+        "@type": "Organization",
+        "name": "Intercert"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Intercert",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.intercert.com/assets/images/logo.png"
+        }
+      },
+      "datePublished": "2025-09-18",
+      "dateModified": "2025-09-18"
+    };
+
+    const script = this.renderer.createElement('script');
+    script.type = 'application/ld+json';
+    script.text = JSON.stringify(schema);
+    this.renderer.appendChild(this.document.head, script);
+  }
 }

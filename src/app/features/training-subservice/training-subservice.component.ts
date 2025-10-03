@@ -1,9 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, Inject, Renderer2 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { HttpService } from 'src/app/service/http.service';
 import { LoaderService } from 'src/app/service/loader.service';
-import { Title, Meta } from '@angular/platform-browser'; 
-
+import { Title, Meta } from '@angular/platform-browser';
+import { DOCUMENT } from '@angular/common';
 
 @Component({
   selector: 'app-training-subservice',
@@ -14,16 +14,23 @@ export class TrainingSubserviceComponent {
   ManagementTrainingSubServiceUrl = '/ManagementTrnSubPage_api';
   ManagementTrainingSubServiceData: any;
   filterManagementSubservice: any;
-  managementId:any;
+  managementId: any;
+
   constructor(
-    private titleService: Title, private meta: Meta,private http: HttpService, private activatedRoute: ActivatedRoute, private loader: LoaderService) { }
+    private readonly titleService: Title,
+    private readonly meta: Meta,
+    private readonly http: HttpService,
+    private readonly activatedRoute: ActivatedRoute,
+    private readonly loader: LoaderService,
+    private readonly renderer: Renderer2,
+    @Inject(DOCUMENT) private readonly document: Document
+  ) {}
 
   ngOnInit() {
     this.activatedRoute.paramMap.subscribe((params: any) => {
-      params.get('id');
       this.managementId = params.get('id');
-      this.onLoadGrcSubService(params.get('id'))
-    })
+      this.onLoadGrcSubService(this.managementId);
+    });
   }
 
   onLoadGrcSubService(id: any) {
@@ -32,15 +39,15 @@ export class TrainingSubserviceComponent {
       this.ManagementTrainingSubServiceData = response;
       this.filterManagementSubservice = this.ManagementTrainingSubServiceData.find((p: any) => p.url_string === id);
       this.loader.hide();
-      
-    if (this.filterManagementSubservice) {
-      this.updateMetaTags(this.filterManagementSubservice.trn_meta);  
-    }
 
-    })
+      if (this.filterManagementSubservice) {
+        this.updateMetaTags(this.filterManagementSubservice.trn_meta);
+      }
+    });
   }
 
   updateMetaTags(serviceData: any) {
+    // Set dynamic meta tags
     this.titleService.setTitle(serviceData.title);
     this.meta.addTags([
       { name: 'description', content: serviceData.description },
@@ -62,5 +69,36 @@ export class TrainingSubserviceComponent {
       { name: 'twitter:description', content: serviceData.twitter_description },
       { name: 'twitter:image', content: serviceData.twitter_image }
     ]);
+
+    // Inject JSON-LD Article schema
+    const jsonLd = {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": globalThis.location.href
+      },
+      "headline": serviceData.title,
+      "description": serviceData.description,
+      "author": {
+        "@type": "Organization",
+        "name": "Intercert"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Intercert",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.intercert.com/assets/images/logo.png"
+        }
+      },
+      "datePublished": "2025-09-18",
+      "dateModified": "2025-09-18"
+    };
+
+    const script = this.renderer.createElement('script');
+    script.type = 'application/ld+json';
+    script.text = JSON.stringify(jsonLd);
+    this.renderer.appendChild(this.document.head, script);
   }
 }

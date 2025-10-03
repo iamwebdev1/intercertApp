@@ -1,23 +1,29 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, Renderer2, Inject } from '@angular/core';
 import { HttpService } from 'src/app/service/http.service';
 import { LoaderService } from 'src/app/service/loader.service';
-
+import { DOCUMENT } from '@angular/common';
 
 @Component({
   selector: 'app-suspended-clients',
   templateUrl: './suspended-clients.component.html',
   styleUrls: ['./suspended-clients.component.scss']
 })
-export class SuspendedClientsComponent {
+export class SuspendedClientsComponent implements OnInit {
   suspendClients = '/SuspendedClients_api';
-  suspendedMobileClients = '/SuspendedClientsPage_api'
+  suspendedMobileClients = '/SuspendedClientsPage_api';
   client: any;
-  mobileData:any;
-  
-  constructor(private http: HttpService, private loader: LoaderService) { }
+  mobileData: any;
+
+  constructor(
+    private readonly http: HttpService,
+    private readonly loader: LoaderService,
+    private readonly renderer: Renderer2,
+    @Inject(DOCUMENT) private readonly document: Document
+  ) {}
 
   ngOnInit() {
     this.onLoadSuspendedClients();
+    this.addJsonLdSchema();
   }
 
   onLoadSuspendedClients() {
@@ -26,10 +32,42 @@ export class SuspendedClientsComponent {
       this.client = response;
       this.loader.hide();
     });
+
     this.http.get(this.suspendedMobileClients).subscribe(response => {
       this.mobileData = response;
       this.loader.hide();
     });
   }
 
+  private addJsonLdSchema(): void {
+    const script = this.renderer.createElement('script');
+    script.type = 'application/ld+json';
+
+    script.text = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": globalThis.location.href
+      },
+      "headline": "Suspended Clients and Status Updates – INTERCERT",
+      "description": "Check INTERCERT suspended clients list to know certification status, suspension reasons, and compliance transparency.",
+      "author": {
+        "@type": "Organization",
+        "name": "Intercert"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Intercert",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.intercert.com/assets/images/logo.png"
+        }
+      },
+      "datePublished": "2025-09-18",
+      "dateModified": "2025-09-18"
+    });
+
+    this.renderer.appendChild(this.document.head, script);
+  }
 }

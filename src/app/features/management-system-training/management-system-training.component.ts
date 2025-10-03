@@ -1,36 +1,47 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { HttpService } from 'src/app/service/http.service';
 import { LoaderService } from 'src/app/service/loader.service';
 import { Title, Meta } from '@angular/platform-browser';
+import { Router } from '@angular/router';
+import { Location } from '@angular/common';
+import { StructuredDataService } from 'src/app/service/structured-data.service'; // ✅ Import service
 
 @Component({
   selector: 'app-management-system-training',
   templateUrl: './management-system-training.component.html',
   styleUrls: ['./management-system-training.component.scss']
 })
-export class ManagementSystemTrainingComponent {
-managementUrl = '/MstMainPage_api';
-managementData:any;
+export class ManagementSystemTrainingComponent implements OnInit {
+  managementUrl = '/MstMainPage_api';
+  managementData: any;
 
-  constructor(private http: HttpService, 
-    private loader: LoaderService, 
-    private titleService: Title, private meta: Meta) {}
+  constructor(
+    private readonly http: HttpService,
+    private readonly loader: LoaderService,
+    private readonly titleService: Title,
+    private readonly meta: Meta,
+    private readonly router: Router,
+    private readonly location: Location,
+    private readonly structuredDataService: StructuredDataService // ✅ Inject service
+  ) {}
 
-  ngOnInit(){
-    this.onLoadManagement()
+  ngOnInit() {
+    this.onLoadManagement();
   }
 
-  onLoadManagement(){
+  onLoadManagement() {
     this.loader.show();
     this.http.get(this.managementUrl).subscribe(response => {
       this.managementData = response;
       this.loader.hide();
+
       if (this.managementData) {
-        this.updateMetaTags(this.managementData[0].mstmain_meta);  
+        const metaData = this.managementData[0].mstmain_meta;
+        this.updateMetaTags(metaData);
+        this.addJsonLdSchema(metaData); // ✅ Generate and inject structured data
       }
-    })
+    });
   }
-  
 
   updateMetaTags(serviceData: any) {
     this.titleService.setTitle(serviceData.title);
@@ -54,5 +65,21 @@ managementData:any;
       { name: 'twitter:description', content: serviceData.twitter_description },
       { name: 'twitter:image', content: serviceData.twitter_image }
     ]);
+  }
+
+  addJsonLdSchema(serviceData: any) {
+    const overrides = {
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": serviceData.og_url || globalThis.location.href
+      },
+      headline: serviceData.title,
+      description: serviceData.description,
+      datePublished: "2025-09-18",
+      dateModified: "2025-09-18"
+    };
+
+    const schema = this.structuredDataService.getCommonSchemaData(overrides);
+    this.structuredDataService.addStructuredData(schema);
   }
 }

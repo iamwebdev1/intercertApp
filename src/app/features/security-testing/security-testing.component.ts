@@ -1,35 +1,42 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { HttpService } from 'src/app/service/http.service';
 import { LoaderService } from 'src/app/service/loader.service';
-import { Title, Meta } from '@angular/platform-browser'; 
-
+import { Title, Meta } from '@angular/platform-browser';
+import { StructuredDataService } from 'src/app/service/structured-data.service';  // <-- import service
 
 @Component({
   selector: 'app-security-testing',
   templateUrl: './security-testing.component.html',
   styleUrls: ['./security-testing.component.scss']
 })
-export class SecurityTestingComponent {
+export class SecurityTestingComponent implements OnInit {
+
   securityUrl = '/StcMainPage_api';
-  securityData:any;
+  securityData: any;
 
-  constructor(private http: HttpService, private loader: LoaderService, private titleService: Title, private meta: Meta) {}
+  constructor(
+    private readonly http: HttpService,
+    private readonly loader: LoaderService,
+    private readonly titleService: Title,
+    private readonly meta: Meta,
+    private readonly structuredDataService: StructuredDataService  // <-- inject service
+  ) { }
 
-  ngOnInit(){
-    this.onLoadSecurity()
+  ngOnInit() {
+    this.onLoadSecurity();
   }
 
-  onLoadSecurity(){
+  onLoadSecurity() {
     this.loader.show();
     this.http.get(this.securityUrl).subscribe(response => {
       this.securityData = response;
       this.loader.hide();
       if (this.securityData) {
-        this.updateMetaTags(this.securityData[0].stcmain_meta);  
+        this.updateMetaTags(this.securityData[0].stcmain_meta);
+        this.addJsonLdScript();  // <-- add JSON-LD script
       }
-    })
+    });
   }
-
 
   updateMetaTags(serviceData: any) {
     this.titleService.setTitle(serviceData.title);
@@ -54,4 +61,21 @@ export class SecurityTestingComponent {
       { name: 'twitter:image', content: serviceData.twitter_image }
     ]);
   }
+
+  addJsonLdScript() {
+    const overrides = {
+      mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": "https://www.intercert.com/services/security-testing-compliance"
+      },
+      headline: "Security Assessment & Testing Services in India | INTERCERT",
+      description: "Protect your organization with INTERCERT’s expert security assessment and testing services in India. Identify vulnerabilities, ensure compliance, and strengthen cyber defense.",
+      datePublished: "2025-09-18",
+      dateModified: "2025-09-18"
+    };
+
+    const schema = this.structuredDataService.getCommonSchemaData(overrides);
+    this.structuredDataService.addStructuredData(schema);
+  }
+
 }
