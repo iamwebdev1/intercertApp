@@ -35,7 +35,7 @@ export class GrcComponent implements OnInit {
       this.loader.hide();
       if (this.grcData) {
         this.updateMetaTags(this.grcData[0].grcmain_meta);
-        this.addJsonLdSchema();
+        this.applyCode();
       }
     });
   }
@@ -64,7 +64,7 @@ export class GrcComponent implements OnInit {
     ]);
   }
 
-  addJsonLdSchema() {
+  applyCode() {
     const overrides = {
       mainEntityOfPage: {
         "@type": "WebPage",
@@ -76,7 +76,7 @@ export class GrcComponent implements OnInit {
       dateModified: "2025-09-18"
     };
 
-    const schema = this.structuredDataService.getCommonSchemaData(overrides);
-    this.structuredDataService.addStructuredData(schema);
+    const data = this.structuredDataService.getCommonSchemaData(overrides);
+    this.structuredDataService.addStructuredData(data);
   }
 }
