@@ -16,12 +16,12 @@ export class HomeComponent implements OnInit {
 
   constructor(
     private meta: Meta,
-    private titleService: Title,
-    private http: HttpService,
-    private loader: LoaderService,
-    private renderer: Renderer2,
-    @Inject(DOCUMENT) private document: Document,
-    private structuredDataService: StructuredDataService // <-- inject service here
+    private readonly titleService: Title,
+    private readonly http: HttpService,
+    private readonly loader: LoaderService,
+    private readonly renderer: Renderer2,
+    @Inject(DOCUMENT) private readonly document: Document,
+    private readonly structuredDataService: StructuredDataService // <-- inject service here
   ) {}
 
   ngOnInit() {

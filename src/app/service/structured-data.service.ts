@@ -5,11 +5,11 @@ import { DOCUMENT } from '@angular/common';
   providedIn: 'root'
 })
 export class StructuredDataService {
-  private renderer: Renderer2;
+  private readonly renderer: Renderer2;
 
   constructor(
-    private rendererFactory: RendererFactory2,
-    @Inject(DOCUMENT) private document: Document
+    private readonly rendererFactory: RendererFactory2,
+    @Inject(DOCUMENT) private readonly document: Document
   ) {
     this.renderer = rendererFactory.createRenderer(null, null);
   }

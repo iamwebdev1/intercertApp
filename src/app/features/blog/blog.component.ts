@@ -12,7 +12,7 @@ export class BlogComponent implements OnInit {
   topBlogs: any;
 
   constructor(
-    private http: HttpClient,
+    private readonly http: HttpClient,
     private readonly structuredDataService: StructuredDataService
   ) {}
 
