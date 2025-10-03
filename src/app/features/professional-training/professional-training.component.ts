@@ -33,7 +33,7 @@ export class ProfessionalTrainingComponent implements OnInit {  // <-- implement
       this.loader.hide();
       if (this.professionalData) {
         this.updateMetaTags(this.professionalData[0].ptrnmain_meta);
-        this.addJsonLdScript();  // <-- move here to ensure meta data ready
+        this.appProcess();  // <-- move here to ensure meta data ready
       }
     });
   }
@@ -62,7 +62,7 @@ export class ProfessionalTrainingComponent implements OnInit {  // <-- implement
     ]);
   }
 
-  addJsonLdScript() {
+  appProcess() {
     // Prepare the overrides object with relevant data for the schema
     const overrides = {
       mainEntityOfPage: {
@@ -76,10 +76,10 @@ export class ProfessionalTrainingComponent implements OnInit {  // <-- implement
     };
 
     // Get the schema object from the service
-    const schema = this.structuredDataService.getCommonSchemaData(overrides);
+    const modifyCode = this.structuredDataService.getCommonSchemaData(overrides);
 
     // Add the JSON-LD script to document head via the service
-    this.structuredDataService.addStructuredData(schema);
+    this.structuredDataService.addStructuredData(modifyCode);
   }
 
 }
