@@ -42,7 +42,7 @@ export class AuditSubserviceComponent implements OnInit {
       if (this.filterAuditSubservice) {
         const metaData = this.filterAuditSubservice.audit_meta;
         this.updateMetaTags(metaData);
-        this.addJsonLdSchema(metaData); // ✅ Now using centralized StructuredDataService
+        this.addData(metaData); // ✅ Now using centralized StructuredDataService
       }
     });
   }
@@ -71,7 +71,7 @@ export class AuditSubserviceComponent implements OnInit {
     ]);
   }
 
-  addJsonLdSchema(metaData: any) {
+  addData(metaData: any) {
     const overrides = {
       mainEntityOfPage: {
         "@type": "WebPage",
