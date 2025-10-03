@@ -1,16 +1,16 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { HttpService } from 'src/app/service/http.service';
 import { LoaderService } from 'src/app/service/loader.service';
-import { Title, Meta } from '@angular/platform-browser';
-import { StructuredDataService } from 'src/app/service/structured-data.service';
+import { Title, Meta } from '@angular/platform-browser'; 
+
 
 @Component({
   selector: 'app-security-subservice',
   templateUrl: './security-subservice.component.html',
   styleUrls: ['./security-subservice.component.scss']
 })
-export class SecuritySubserviceComponent implements OnInit {
+export class SecuritySubserviceComponent {
   securitySubServiceUrl = '/StcSubPage_api';
   securityData: any;
   filterSubservice: any;
@@ -21,35 +21,31 @@ export class SecuritySubserviceComponent implements OnInit {
     private readonly meta: Meta,
     private readonly http: HttpService,
     private readonly activatedRoute: ActivatedRoute,
-    private readonly loader: LoaderService,
-    private readonly structuredDataService: StructuredDataService
+    private readonly loader: LoaderService
   ) { }
 
-  ngOnInit(): void {
+  ngOnInit() {
     this.activatedRoute.paramMap.subscribe((params: any) => {
       this.securityId = params.get('id');
-      this.loadSecurityService(this.securityId);
+      this.onLoadSecurityService(this.securityId);
     });
   }
 
-  loadSecurityService(id: any): void {
+  onLoadSecurityService(id: any) {
     this.loader.show();
-    this.http.get(this.securitySubServiceUrl).subscribe((response: any) => {
+    this.http.get(this.securitySubServiceUrl).subscribe(response => {
       this.securityData = response;
       this.filterSubservice = this.securityData.find((p: any) => p.url_string === id);
       this.loader.hide();
-
       if (this.filterSubservice) {
-        this.updateMetaTags(this.filterSubservice.stc_meta);
-        this.addStructuredData(this.filterSubservice.stc_meta);
+        this.updateMetaTags(this.filterSubservice.stc_meta);  
       }
     });
   }
 
-  updateMetaTags(serviceData: any): void {
+  updateMetaTags(serviceData: any) {
     this.titleService.setTitle(serviceData.title);
-
-    const tags = [
+    this.meta.addTags([
       { name: 'description', content: serviceData.description },
       { name: 'keywords', content: serviceData.keywords },
       { name: 'author', content: serviceData.author },
@@ -68,30 +64,48 @@ export class SecuritySubserviceComponent implements OnInit {
       { name: 'twitter:title', content: serviceData.twitter_title },
       { name: 'twitter:description', content: serviceData.twitter_description },
       { name: 'twitter:image', content: serviceData.twitter_image }
-    ];
+    ]);
 
-    tags.forEach(tag => {
-      if (tag.name) this.meta.updateTag({ name: tag.name, content: tag.content });
-      if (tag.property) this.meta.updateTag({ property: tag.property, content: tag.content });
-    });
+    this.addJsonLdSchema(serviceData);
   }
 
-  addStructuredData(serviceData: any): void {
-    const jsonLd = this.structuredDataService.getCommonSchemaData({
-      mainEntityOfPage: {
+  addJsonLdSchema(serviceData: any) {
+    const script = document.createElement('script');
+    script.type = 'application/ld+json';
+
+    const jsonLD = {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": globalThis.location.href
       },
-      headline: serviceData.title,
-      description: serviceData.description,
-      author: {
+      "headline": serviceData.title,
+      "description": serviceData.description,
+      "author": {
         "@type": "Organization",
         "name": serviceData.author || "Intercert"
       },
-      datePublished: "2025-09-18",
-      dateModified: "2025-09-18"
-    });
+      "publisher": {
+        "@type": "Organization",
+        "name": "Intercert",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.intercert.com/assets/images/logo.png"
+        }
+      },
+      "datePublished": serviceData.datePublished || "2025-09-18",
+      "dateModified": serviceData.dateModified || "2025-09-18"
+    };
 
-    this.structuredDataService.addStructuredData(jsonLd);
+    script.text = JSON.stringify(jsonLD);
+
+    // Remove existing ld+json script if present
+    const existingScript = document.querySelector('script[type="application/ld+json"]');
+    if (existingScript) {
+      existingScript.remove();
+    }
+
+    document.head.appendChild(script);
   }
 }
