@@ -1,8 +1,8 @@
-import { Component, OnInit, Renderer2, Inject } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { HttpService } from 'src/app/service/http.service';
 import { LoaderService } from 'src/app/service/loader.service';
 import { SeoService } from '../../service/seo.service';
-import { DOCUMENT } from '@angular/common';
+import { StructuredDataService } from '../../service/structured-data.service';
 
 @Component({
   selector: 'app-certification-guideline',
@@ -18,11 +18,10 @@ export class CertificationGuidelineComponent implements OnInit {
     private readonly http: HttpService,
     private readonly loader: LoaderService,
     private readonly seo: SeoService,
-    private readonly renderer: Renderer2,
-    @Inject(DOCUMENT) private readonly document: Document
+    private readonly structuredDataService: StructuredDataService
   ) {}
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.seo.loadMeta('resources/certification-guideline');
     this.loader.show();
 
@@ -32,38 +31,15 @@ export class CertificationGuidelineComponent implements OnInit {
       this.loader.hide();
     });
 
-    this.addJsonLdSchema();
-  }
-
-  private addJsonLdSchema(): void {
-    const script = this.renderer.createElement('script');
-    script.type = 'application/ld+json';
-
-    script.text = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://www.intercert.com/resources/certification-guideline"
-      },
-      "headline": "Certification Marks Compliance and Guidelines – INTERCERT",
-      "description": "Understand INTERCERT’s certification marks compliance and guidelines. Ensure correct usage, maintain credibility, and strengthen global recognition.",
-      "author": {
-        "@type": "Organization",
-        "name": "Intercert"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Intercert",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://www.intercert.com/assets/images/logo.png"
-        }
-      },
-      "datePublished": "2025-09-18",
-      "dateModified": "2025-09-18"
-    });
-
-    this.renderer.appendChild(this.document.head, script);
+    this.structuredDataService.addStructuredData(
+      this.structuredDataService.getCommonSchemaData({
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": "https://www.intercert.com/resources/certification-guideline"
+        },
+        headline: "Certification Marks Compliance and Guidelines – INTERCERT",
+        description: "Understand INTERCERT’s certification marks compliance and guidelines. Ensure correct usage, maintain credibility, and strengthen global recognition."
+      })
+    );
   }
 }

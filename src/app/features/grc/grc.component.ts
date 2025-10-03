@@ -3,6 +3,7 @@ import { DOCUMENT } from '@angular/common';
 import { HttpService } from 'src/app/service/http.service';
 import { LoaderService } from 'src/app/service/loader.service';
 import { Title, Meta } from '@angular/platform-browser';
+import { StructuredDataService } from 'src/app/service/structured-data.service';
 
 @Component({
   selector: 'app-grc',
@@ -19,7 +20,8 @@ export class GrcComponent implements OnInit {
     private readonly http: HttpService,
     private readonly loader: LoaderService,
     private readonly renderer: Renderer2,
-    @Inject(DOCUMENT) private readonly document: Document
+    @Inject(DOCUMENT) private readonly document: Document,
+    private readonly structuredDataService: StructuredDataService
   ) { }
 
   ngOnInit() {
@@ -33,7 +35,7 @@ export class GrcComponent implements OnInit {
       this.loader.hide();
       if (this.grcData) {
         this.updateMetaTags(this.grcData[0].grcmain_meta);
-        this.addJsonLdSchema();  // ✅ Inject JSON-LD here
+        this.addJsonLdSchema();
       }
     });
   }
@@ -62,36 +64,19 @@ export class GrcComponent implements OnInit {
     ]);
   }
 
-  // ✅ Function to inject JSON-LD schema
   addJsonLdSchema() {
-    const schema = {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "mainEntityOfPage": {
+    const overrides = {
+      mainEntityOfPage: {
         "@type": "WebPage",
         "@id": "https://www.intercert.com/services/governance-risk-compliance"
       },
-      "headline": "Governance, Risk and Compliance Services | GRC Solutions - INTERCERT",
-      "description": "Empower your business with tailored Governance, Risk, and Compliance (GRC) solutions that proactively safeguard assets, streamline controls, and drive sustainable success.",
-      "author": {
-        "@type": "Organization",
-        "name": "Intercert"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Intercert",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://www.intercert.com/assets/images/logo.png"
-        }
-      },
-      "datePublished": "2025-09-18",
-      "dateModified": "2025-09-18"
+      headline: "Governance, Risk and Compliance Services | GRC Solutions - INTERCERT",
+      description: "Empower your business with tailored Governance, Risk, and Compliance (GRC) solutions that proactively safeguard assets, streamline controls, and drive sustainable success.",
+      datePublished: "2025-09-18",
+      dateModified: "2025-09-18"
     };
 
-    const script = this.renderer.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify(schema);
-    this.renderer.appendChild(this.document.head, script);
+    const schema = this.structuredDataService.getCommonSchemaData(overrides);
+    this.structuredDataService.addStructuredData(schema);
   }
 }

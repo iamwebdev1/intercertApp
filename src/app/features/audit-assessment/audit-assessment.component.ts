@@ -1,8 +1,8 @@
-import { Component, OnInit, Renderer2, Inject } from '@angular/core';
-import { DOCUMENT } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
 import { HttpService } from 'src/app/service/http.service';
 import { LoaderService } from 'src/app/service/loader.service';
 import { Title, Meta } from '@angular/platform-browser';
+import { StructuredDataService } from 'src/app/service/structured-data.service';  // <-- Import service
 
 @Component({
   selector: 'app-audit-assessment',
@@ -15,11 +15,10 @@ export class AuditAssessmentComponent implements OnInit {
 
   constructor(
     private readonly titleService: Title,
-    private meta: Meta,
+    private readonly meta: Meta,
     private readonly http: HttpService,
     private readonly loader: LoaderService,
-    private readonly renderer: Renderer2,
-    @Inject(DOCUMENT) private readonly document: Document
+    private readonly structuredDataService: StructuredDataService  // <-- Inject service
   ) {}
 
   ngOnInit() {
@@ -33,7 +32,7 @@ export class AuditAssessmentComponent implements OnInit {
       this.loader.hide();
       if (this.auditData) {
         this.updateMetaTags(this.auditData[0].auditmain_meta);
-        this.addJsonLdSchema(); // ✅ Add JSON-LD script
+        this.addJsonLdSchema();  // <-- Use service to add structured data
       }
     });
   }
@@ -62,36 +61,19 @@ export class AuditAssessmentComponent implements OnInit {
     ]);
   }
 
-  // ✅ Add Article Schema JSON-LD to <head>
   addJsonLdSchema() {
-    const schema = {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "mainEntityOfPage": {
+    const overrides = {
+      mainEntityOfPage: {
         "@type": "WebPage",
         "@id": "https://www.intercert.com/services/audit-and-assessment"
       },
-      "headline": "Expert Audit & Assessment Services in India - INTERCERT",
-      "description": "Discover expert audit and assessment services in India with INTERCERT. Ensure compliance, improve quality, and meet global standards with our accredited solutions.",
-      "author": {
-        "@type": "Organization",
-        "name": "Intercert"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Intercert",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://www.intercert.com/assets/images/logo.png"
-        }
-      },
-      "datePublished": "2025-09-18",
-      "dateModified": "2025-09-18"
+      headline: "Expert Audit & Assessment Services in India - INTERCERT",
+      description: "Discover expert audit and assessment services in India with INTERCERT. Ensure compliance, improve quality, and meet global standards with our accredited solutions.",
+      datePublished: "2025-09-18",
+      dateModified: "2025-09-18"
     };
 
-    const script = this.renderer.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify(schema);
-    this.renderer.appendChild(this.document.head, script);
+    const schema = this.structuredDataService.getCommonSchemaData(overrides);
+    this.structuredDataService.addStructuredData(schema);
   }
 }

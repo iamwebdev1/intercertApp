@@ -1,8 +1,8 @@
-import { Component, OnInit, Renderer2, Inject } from '@angular/core';
-import { DOCUMENT } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
 import { HttpService } from 'src/app/service/http.service';
 import { LoaderService } from 'src/app/service/loader.service';
 import { Title, Meta } from '@angular/platform-browser';
+import { StructuredDataService } from 'src/app/service/structured-data.service';  // <-- import service
 
 @Component({
   selector: 'app-security-testing',
@@ -10,6 +10,7 @@ import { Title, Meta } from '@angular/platform-browser';
   styleUrls: ['./security-testing.component.scss']
 })
 export class SecurityTestingComponent implements OnInit {
+
   securityUrl = '/StcMainPage_api';
   securityData: any;
 
@@ -18,9 +19,8 @@ export class SecurityTestingComponent implements OnInit {
     private readonly loader: LoaderService,
     private readonly titleService: Title,
     private readonly meta: Meta,
-    private readonly renderer: Renderer2,
-    @Inject(DOCUMENT) private readonly document: Document
-  ) {}
+    private readonly structuredDataService: StructuredDataService  // <-- inject service
+  ) { }
 
   ngOnInit() {
     this.onLoadSecurity();
@@ -33,7 +33,7 @@ export class SecurityTestingComponent implements OnInit {
       this.loader.hide();
       if (this.securityData) {
         this.updateMetaTags(this.securityData[0].stcmain_meta);
-        this.addJsonLdSchema(); // ✅ Inject JSON-LD Schema here
+        this.addJsonLdScript();  // <-- add JSON-LD script
       }
     });
   }
@@ -62,36 +62,20 @@ export class SecurityTestingComponent implements OnInit {
     ]);
   }
 
-  // ✅ Inject Article Schema (JSON-LD) dynamically
-  addJsonLdSchema() {
-    const schema = {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "mainEntityOfPage": {
+  addJsonLdScript() {
+    const overrides = {
+      mainEntityOfPage: {
         "@type": "WebPage",
-        "@id": globalThis.location.href
+        "@id": "https://www.intercert.com/services/security-testing-compliance"
       },
-      "headline": "Security Assessment & Testing Services in India | INTERCERT",
-      "description": "Protect your organization with INTERCERT’s expert security assessment and testing services in India. Identify vulnerabilities, ensure compliance, and strengthen cyber defense.",
-      "author": {
-        "@type": "Organization",
-        "name": "Intercert"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Intercert",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://www.intercert.com/assets/images/logo.png"
-        }
-      },
-      "datePublished": "2025-09-18",
-      "dateModified": "2025-09-18"
+      headline: "Security Assessment & Testing Services in India | INTERCERT",
+      description: "Protect your organization with INTERCERT’s expert security assessment and testing services in India. Identify vulnerabilities, ensure compliance, and strengthen cyber defense.",
+      datePublished: "2025-09-18",
+      dateModified: "2025-09-18"
     };
 
-    const script = this.renderer.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify(schema);
-    this.renderer.appendChild(this.document.head, script);
+    const schema = this.structuredDataService.getCommonSchemaData(overrides);
+    this.structuredDataService.addStructuredData(schema);
   }
+
 }

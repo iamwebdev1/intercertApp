@@ -1,16 +1,16 @@
-import { Component, Inject } from '@angular/core';
+import { Component, Inject, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { HttpService } from 'src/app/service/http.service';
 import { LoaderService } from 'src/app/service/loader.service';
 import { Title, Meta } from '@angular/platform-browser';
-import { DOCUMENT } from '@angular/common';
+import { StructuredDataService } from 'src/app/service/structured-data.service'; // <-- Import service
 
 @Component({
   selector: 'app-audit-subservice',
   templateUrl: './audit-subservice.component.html',
   styleUrls: ['./audit-subservice.component.scss']
 })
-export class AuditSubserviceComponent {
+export class AuditSubserviceComponent implements OnInit {
   AuditSubServiceUrl = '/AuditSubPage_api';
   AuditSubServiceData: any;
   filterAuditSubservice: any;
@@ -22,7 +22,7 @@ export class AuditSubserviceComponent {
     private readonly http: HttpService,
     private readonly activatedRoute: ActivatedRoute,
     private readonly loader: LoaderService,
-    @Inject(DOCUMENT) private readonly document: Document
+    private readonly structuredDataService: StructuredDataService // <-- Inject service
   ) { }
 
   ngOnInit() {
@@ -40,8 +40,9 @@ export class AuditSubserviceComponent {
       this.loader.hide();
 
       if (this.filterAuditSubservice) {
-        this.updateMetaTags(this.filterAuditSubservice.audit_meta);
-        this.insertJsonLdSchema(this.filterAuditSubservice.audit_meta);
+        const metaData = this.filterAuditSubservice.audit_meta;
+        this.updateMetaTags(metaData);
+        this.addJsonLdSchema(metaData); // ✅ Now using centralized StructuredDataService
       }
     });
   }
@@ -70,42 +71,19 @@ export class AuditSubserviceComponent {
     ]);
   }
 
-  insertJsonLdSchema(metaData: any) {
-    // Remove existing JSON-LD schema if it exists
-    const existing = this.document.querySelector('script[type="application/ld+json"]#article-schema');
-    if (existing) {
-      existing.remove();
-    }
-
-    const schema = {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "mainEntityOfPage": {
+  addJsonLdSchema(metaData: any) {
+    const overrides = {
+      mainEntityOfPage: {
         "@type": "WebPage",
-        "@id": metaData.og_url || "https://www.intercert.com" // fallback
+        "@id": globalThis.location.href
       },
-      "headline": metaData.title,
-      "description": metaData.description,
-      "author": {
-        "@type": "Organization",
-        "name": "Intercert"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Intercert",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://www.intercert.com/assets/images/logo.png"
-        }
-      },
-      "datePublished": "2025-09-18",
-      "dateModified": "2025-09-18"
+      headline: metaData.title,
+      description: metaData.description,
+      datePublished: "2025-09-18",
+      dateModified: "2025-09-18"
     };
 
-    const script = this.document.createElement('script');
-    script.type = 'application/ld+json';
-    script.id = 'article-schema';
-    script.text = JSON.stringify(schema);
-    this.document.head.appendChild(script);
+    const schema = this.structuredDataService.getCommonSchemaData(overrides);
+    this.structuredDataService.addStructuredData(schema);
   }
 }

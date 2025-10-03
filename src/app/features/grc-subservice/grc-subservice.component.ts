@@ -1,16 +1,16 @@
-import { Component, Inject , Renderer2} from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { HttpService } from 'src/app/service/http.service';
 import { LoaderService } from 'src/app/service/loader.service';
 import { Title, Meta } from '@angular/platform-browser';
-import { DOCUMENT } from '@angular/common';
+import { StructuredDataService } from 'src/app/service/structured-data.service'; // <-- Import the service
 
 @Component({
   selector: 'app-grc-subservice',
   templateUrl: './grc-subservice.component.html',
   styleUrls: ['./grc-subservice.component.scss']
 })
-export class GrcSubserviceComponent {
+export class GrcSubserviceComponent implements OnInit {
   grcSubServiceUrl = '/GrcSubPage_api';
   grcSubServiceData: any;
   filterSubservice: any;
@@ -22,8 +22,7 @@ export class GrcSubserviceComponent {
     private readonly http: HttpService,
     private readonly activatedRoute: ActivatedRoute,
     private readonly loader: LoaderService,
-    private readonly renderer: Renderer2,
-    @Inject(DOCUMENT) private readonly document: Document
+    private readonly structuredDataService: StructuredDataService // <-- Inject the service
   ) { }
 
   ngOnInit() {
@@ -38,10 +37,13 @@ export class GrcSubserviceComponent {
     this.http.get(this.grcSubServiceUrl).subscribe(response => {
       this.grcSubServiceData = response;
       this.filterSubservice = this.grcSubServiceData.find((p: any) => p.url_string === id);
-      if (this.filterSubservice) {
-        this.updateMetaTags(this.filterSubservice.grc_meta);
-      }
       this.loader.hide();
+
+      if (this.filterSubservice) {
+        const metaData = this.filterSubservice.grc_meta;
+        this.updateMetaTags(metaData);
+        this.addJsonLdSchema(metaData); // ✅ Now handled via structuredDataService
+      }
     });
   }
 
@@ -67,45 +69,21 @@ export class GrcSubserviceComponent {
       { name: 'twitter:description', content: serviceData.twitter_description },
       { name: 'twitter:image', content: serviceData.twitter_image }
     ]);
-
-    this.insertJsonLdSchema(serviceData);
   }
 
-  insertJsonLdSchema(serviceData: any) {
-    const jsonLd = {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "mainEntityOfPage": {
+  addJsonLdSchema(serviceData: any) {
+    const overrides = {
+      mainEntityOfPage: {
         "@type": "WebPage",
-        "@id": serviceData.og_url || this.document.URL
+        "@id": serviceData.og_url || globalThis.location.href
       },
-      "headline": serviceData.title,
-      "description": serviceData.description,
-      "author": {
-        "@type": "Organization",
-        "name": "Intercert"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Intercert",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://www.intercert.com/assets/images/logo.png"
-        }
-      },
-      "datePublished": "2025-09-18",
-      "dateModified": "2025-09-18"
+      headline: serviceData.title,
+      description: serviceData.description,
+      datePublished: "2025-09-18",
+      dateModified: "2025-09-18"
     };
 
-    // Remove existing script if present
-    const existingScript = this.document.head.querySelector('script[type="application/ld+json"]');
-    if (existingScript) {
-      this.renderer.removeChild(this.document.head, existingScript);
-    }
-
-    const script = this.renderer.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify(jsonLd);
-    this.renderer.appendChild(this.document.head, script);
+    const schema = this.structuredDataService.getCommonSchemaData(overrides);
+    this.structuredDataService.addStructuredData(schema);
   }
 }

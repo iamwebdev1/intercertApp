@@ -1,16 +1,17 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { HttpService } from 'src/app/service/http.service';
 import { LoaderService } from 'src/app/service/loader.service';
 import { Title, Meta } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
+import { StructuredDataService } from 'src/app/service/structured-data.service'; // ✅ Import service
 
 @Component({
   selector: 'app-management-system-training',
   templateUrl: './management-system-training.component.html',
   styleUrls: ['./management-system-training.component.scss']
 })
-export class ManagementSystemTrainingComponent {
+export class ManagementSystemTrainingComponent implements OnInit {
   managementUrl = '/MstMainPage_api';
   managementData: any;
 
@@ -20,7 +21,8 @@ export class ManagementSystemTrainingComponent {
     private readonly titleService: Title,
     private readonly meta: Meta,
     private readonly router: Router,
-    private readonly location: Location
+    private readonly location: Location,
+    private readonly structuredDataService: StructuredDataService // ✅ Inject service
   ) {}
 
   ngOnInit() {
@@ -36,7 +38,7 @@ export class ManagementSystemTrainingComponent {
       if (this.managementData) {
         const metaData = this.managementData[0].mstmain_meta;
         this.updateMetaTags(metaData);
-        this.addJsonLdScript(metaData);
+        this.addJsonLdSchema(metaData); // ✅ Generate and inject structured data
       }
     });
   }
@@ -65,44 +67,19 @@ export class ManagementSystemTrainingComponent {
     ]);
   }
 
-  addJsonLdScript(serviceData: any) {
-
-    const jsonLd = {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "mainEntityOfPage": {
+  addJsonLdSchema(serviceData: any) {
+    const overrides = {
+      mainEntityOfPage: {
         "@type": "WebPage",
-        "@id": globalThis.location.href
+        "@id": serviceData.og_url || globalThis.location.href
       },
-      "headline": serviceData.title,
-      "description": serviceData.description,
-      "author": {
-        "@type": "Organization",
-        "name": "Intercert"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Intercert",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://www.intercert.com/assets/images/logo.png"
-        }
-      },
-      "datePublished": "2025-09-18",
-      "dateModified": "2025-09-18"
+      headline: serviceData.title,
+      description: serviceData.description,
+      datePublished: "2025-09-18",
+      dateModified: "2025-09-18"
     };
 
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify(jsonLd);
-    script.id = 'article-json-ld';
-
-    // Remove existing script if it exists
-    const existing = document.getElementById('article-json-ld');
-    if (existing) {
-      existing.remove();
-    }
-
-    document.head.appendChild(script);
+    const schema = this.structuredDataService.getCommonSchemaData(overrides);
+    this.structuredDataService.addStructuredData(schema);
   }
 }

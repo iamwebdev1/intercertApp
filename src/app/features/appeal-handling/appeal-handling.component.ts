@@ -1,6 +1,6 @@
-import { Component, OnInit, Renderer2, Inject } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { HttpService } from 'src/app/service/http.service';
-import { DOCUMENT } from '@angular/common';
+import { StructuredDataService } from 'src/app/service/structured-data.service';
 
 @Component({
   selector: 'app-appeal-handling',
@@ -14,17 +14,24 @@ export class AppealHandlingComponent implements OnInit {
   appeal: any;
   heading: any;
 
-
   constructor(
     private readonly http: HttpService,
-    private readonly renderer: Renderer2,
-    @Inject(DOCUMENT) private readonly document: Document
+    private readonly structuredDataService: StructuredDataService
   ) {}
-
 
   ngOnInit(): void {
     this.onLoadSuspendedClients();
-    this.addJsonLdSchema();
+
+    this.structuredDataService.addStructuredData(
+      this.structuredDataService.getCommonSchemaData({
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": "https://www.intercert.com/resources/appeal-handling-and-grievances"
+        },
+        headline: "Appeal Handling Process and Grievances – INTERCERT",
+        description: "Explore how INTERCERT handles client appeals and grievances with impartiality. Our clear process ensures transparency, fairness, and client trust."
+      })
+    );
   }
 
   onLoadSuspendedClients(): void {
@@ -35,37 +42,5 @@ export class AppealHandlingComponent implements OnInit {
     this.http.get(this.appealHeading).subscribe(response => {
       this.heading = response;
     });
-  }
-
-  private addJsonLdSchema(): void {
-    const script = this.renderer.createElement('script');
-    script.type = 'application/ld+json';
-
-    script.text = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://www.intercert.com/resources/appeal-handling-and-grievances"
-      },
-      "headline": "Appeal Handling Process and Grievances – INTERCERT",
-      "description": "Explore how INTERCERT handles client appeals and grievances with impartiality. Our clear process ensures transparency, fairness, and client trust.",
-      "author": {
-        "@type": "Organization",
-        "name": "Intercert"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Intercert",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://www.intercert.com/assets/images/logo.png"
-        }
-      },
-      "datePublished": "2025-09-18",
-      "dateModified": "2025-09-18"
-    });
-
-    this.renderer.appendChild(this.document.head, script);
   }
 }
