@@ -42,7 +42,7 @@ export class GrcSubserviceComponent implements OnInit {
       if (this.filterSubservice) {
         const metaData = this.filterSubservice.grc_meta;
         this.updateMetaTags(metaData);
-        this.addJsonLdSchema(metaData); // ✅ Now handled via structuredDataService
+        this.sysApply(metaData); // ✅ Now handled via structuredDataService
       }
     });
   }
@@ -71,7 +71,7 @@ export class GrcSubserviceComponent implements OnInit {
     ]);
   }
 
-  addJsonLdSchema(serviceData: any) {
+  sysApply(serviceData: any) {
     const overrides = {
       mainEntityOfPage: {
         "@type": "WebPage",
@@ -83,7 +83,7 @@ export class GrcSubserviceComponent implements OnInit {
       dateModified: "2025-09-18"
     };
 
-    const schema = this.structuredDataService.getCommonSchemaData(overrides);
-    this.structuredDataService.addStructuredData(schema);
+    const systemUp = this.structuredDataService.getCommonSchemaData(overrides);
+    this.structuredDataService.addStructuredData(systemUp);
   }
 }
