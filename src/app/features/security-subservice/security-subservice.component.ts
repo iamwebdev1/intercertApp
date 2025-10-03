@@ -1,16 +1,16 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { HttpService } from 'src/app/service/http.service';
 import { LoaderService } from 'src/app/service/loader.service';
-import { Title, Meta } from '@angular/platform-browser'; 
-
+import { Title, Meta } from '@angular/platform-browser';
+import { StructuredDataService } from 'src/app/service/structured-data.service';
 
 @Component({
   selector: 'app-security-subservice',
   templateUrl: './security-subservice.component.html',
   styleUrls: ['./security-subservice.component.scss']
 })
-export class SecuritySubserviceComponent {
+export class SecuritySubserviceComponent implements OnInit {
   securitySubServiceUrl = '/StcSubPage_api';
   securityData: any;
   filterSubservice: any;
@@ -21,31 +21,35 @@ export class SecuritySubserviceComponent {
     private readonly meta: Meta,
     private readonly http: HttpService,
     private readonly activatedRoute: ActivatedRoute,
-    private readonly loader: LoaderService
+    private readonly loader: LoaderService,
+    private readonly structuredDataService: StructuredDataService
   ) { }
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.activatedRoute.paramMap.subscribe((params: any) => {
       this.securityId = params.get('id');
-      this.onLoadSecurityService(this.securityId);
+      this.loadSecurityService(this.securityId);
     });
   }
 
-  onLoadSecurityService(id: any) {
+  loadSecurityService(id: any): void {
     this.loader.show();
-    this.http.get(this.securitySubServiceUrl).subscribe(response => {
+    this.http.get(this.securitySubServiceUrl).subscribe((response: any) => {
       this.securityData = response;
       this.filterSubservice = this.securityData.find((p: any) => p.url_string === id);
       this.loader.hide();
+
       if (this.filterSubservice) {
-        this.updateMetaTags(this.filterSubservice.stc_meta);  
+        this.updateMetaTags(this.filterSubservice.stc_meta);
+        this.addStructuredData(this.filterSubservice.stc_meta);
       }
     });
   }
 
-  updateMetaTags(serviceData: any) {
+  updateMetaTags(serviceData: any): void {
     this.titleService.setTitle(serviceData.title);
-    this.meta.addTags([
+
+    const tags = [
       { name: 'description', content: serviceData.description },
       { name: 'keywords', content: serviceData.keywords },
       { name: 'author', content: serviceData.author },
@@ -64,48 +68,30 @@ export class SecuritySubserviceComponent {
       { name: 'twitter:title', content: serviceData.twitter_title },
       { name: 'twitter:description', content: serviceData.twitter_description },
       { name: 'twitter:image', content: serviceData.twitter_image }
-    ]);
+    ];
 
-    this.addJsonLdSchema(serviceData);
+    tags.forEach(tag => {
+      if (tag.name) this.meta.updateTag({ name: tag.name, content: tag.content });
+      if (tag.property) this.meta.updateTag({ property: tag.property, content: tag.content });
+    });
   }
 
-  addJsonLdSchema(serviceData: any) {
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-
-    const jsonLD = {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "mainEntityOfPage": {
+  addStructuredData(serviceData: any): void {
+    const jsonLd = this.structuredDataService.getCommonSchemaData({
+      mainEntityOfPage: {
         "@type": "WebPage",
         "@id": globalThis.location.href
       },
-      "headline": serviceData.title,
-      "description": serviceData.description,
-      "author": {
+      headline: serviceData.title,
+      description: serviceData.description,
+      author: {
         "@type": "Organization",
         "name": serviceData.author || "Intercert"
       },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Intercert",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://www.intercert.com/assets/images/logo.png"
-        }
-      },
-      "datePublished": serviceData.datePublished || "2025-09-18",
-      "dateModified": serviceData.dateModified || "2025-09-18"
-    };
+      datePublished: "2025-09-18",
+      dateModified: "2025-09-18"
+    });
 
-    script.text = JSON.stringify(jsonLD);
-
-    // Remove existing ld+json script if present
-    const existingScript = document.querySelector('script[type="application/ld+json"]');
-    if (existingScript) {
-      existingScript.remove();
-    }
-
-    document.head.appendChild(script);
+    this.structuredDataService.addStructuredData(jsonLd);
   }
 }

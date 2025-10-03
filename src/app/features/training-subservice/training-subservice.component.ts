@@ -1,16 +1,16 @@
-import { Component, Inject, Renderer2 } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { HttpService } from 'src/app/service/http.service';
 import { LoaderService } from 'src/app/service/loader.service';
 import { Title, Meta } from '@angular/platform-browser';
-import { DOCUMENT } from '@angular/common';
+import { StructuredDataService } from 'src/app/service/structured-data.service';
 
 @Component({
   selector: 'app-training-subservice',
   templateUrl: './training-subservice.component.html',
   styleUrls: ['./training-subservice.component.scss']
 })
-export class TrainingSubserviceComponent {
+export class TrainingSubserviceComponent implements OnInit {
   ManagementTrainingSubServiceUrl = '/ManagementTrnSubPage_api';
   ManagementTrainingSubServiceData: any;
   filterManagementSubservice: any;
@@ -22,34 +22,34 @@ export class TrainingSubserviceComponent {
     private readonly http: HttpService,
     private readonly activatedRoute: ActivatedRoute,
     private readonly loader: LoaderService,
-    private readonly renderer: Renderer2,
-    @Inject(DOCUMENT) private readonly document: Document
+    private readonly structuredDataService: StructuredDataService
   ) {}
 
-  ngOnInit() {
+  ngOnInit(): void {
     this.activatedRoute.paramMap.subscribe((params: any) => {
       this.managementId = params.get('id');
-      this.onLoadGrcSubService(this.managementId);
+      this.loadTrainingSubService(this.managementId);
     });
   }
 
-  onLoadGrcSubService(id: any) {
+  loadTrainingSubService(id: any): void {
     this.loader.show();
-    this.http.get(this.ManagementTrainingSubServiceUrl).subscribe(response => {
+    this.http.get(this.ManagementTrainingSubServiceUrl).subscribe((response: any) => {
       this.ManagementTrainingSubServiceData = response;
       this.filterManagementSubservice = this.ManagementTrainingSubServiceData.find((p: any) => p.url_string === id);
       this.loader.hide();
 
       if (this.filterManagementSubservice) {
         this.updateMetaTags(this.filterManagementSubservice.trn_meta);
+        this.addStructuredData(this.filterManagementSubservice.trn_meta);
       }
     });
   }
 
-  updateMetaTags(serviceData: any) {
-    // Set dynamic meta tags
+  updateMetaTags(serviceData: any): void {
     this.titleService.setTitle(serviceData.title);
-    this.meta.addTags([
+
+    const tags = [
       { name: 'description', content: serviceData.description },
       { name: 'keywords', content: serviceData.keywords },
       { name: 'author', content: serviceData.author },
@@ -68,37 +68,30 @@ export class TrainingSubserviceComponent {
       { name: 'twitter:title', content: serviceData.twitter_title },
       { name: 'twitter:description', content: serviceData.twitter_description },
       { name: 'twitter:image', content: serviceData.twitter_image }
-    ]);
+    ];
 
-    // Inject JSON-LD Article schema
-    const jsonLd = {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "mainEntityOfPage": {
+    tags.forEach(tag => {
+      if (tag.name) this.meta.updateTag({ name: tag.name, content: tag.content });
+      if (tag.property) this.meta.updateTag({ property: tag.property, content: tag.content });
+    });
+  }
+
+  addStructuredData(serviceData: any): void {
+    const jsonLd = this.structuredDataService.getCommonSchemaData({
+      mainEntityOfPage: {
         "@type": "WebPage",
-        "@id": `https://www.intercert.com/services/training/${this.managementId}`
+        "@id": globalThis.location.href
       },
-      "headline": serviceData.title,
-      "description": serviceData.description,
-      "author": {
+      headline: serviceData.title,
+      description: serviceData.description,
+      author: {
         "@type": "Organization",
-        "name": "Intercert"
+        "name": serviceData.author || "Intercert"
       },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Intercert",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://www.intercert.com/assets/images/logo.png"
-        }
-      },
-      "datePublished": "2025-09-18",
-      "dateModified": "2025-09-18"
-    };
+      datePublished: "2025-09-18",
+      dateModified: "2025-09-18"
+    });
 
-    const script = this.renderer.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify(jsonLd);
-    this.renderer.appendChild(this.document.head, script);
+    this.structuredDataService.addStructuredData(jsonLd);
   }
 }

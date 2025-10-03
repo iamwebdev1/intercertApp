@@ -1,5 +1,6 @@
-import { Component, OnInit, Renderer2 } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { SeoService } from '../../service/seo.service';
+import { StructuredDataService } from '../../service/structured-data.service';
 
 @Component({
   selector: 'app-training-verfication',
@@ -7,42 +8,35 @@ import { SeoService } from '../../service/seo.service';
   styleUrls: ['./training-verfication.component.scss']
 })
 export class TrainingVerficationComponent implements OnInit {
-  constructor(private readonly seo: SeoService, private readonly renderer: Renderer2) {}
+  constructor(
+    private readonly seo: SeoService,
+    private readonly structuredDataService: StructuredDataService
+  ) {}
 
-  ngOnInit() {
+  ngOnInit(): void {
+    // Load SEO meta data
     this.seo.loadMeta('resources/training-verification');
-    this.addJsonLdScript();
+
+    // Add JSON-LD structured data
+    this.addStructuredData();
   }
 
-  addJsonLdScript() {
-    const script = this.renderer.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = `
-    {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "mainEntityOfPage": {
+  private addStructuredData(): void {
+    const jsonLd = this.structuredDataService.getCommonSchemaData({
+      mainEntityOfPage: {
         "@type": "WebPage",
         "@id": globalThis.location.href
       },
-      "headline": "Training Certificate Verification - INTERCERT",
-      "description": "Verify and validate your INTERCERT training certificate online. Confirm authenticity and credibility with our authentic verification process.",
-      "author": {
+      headline: "Training Certificate Verification - INTERCERT",
+      description: "Verify and validate your INTERCERT training certificate online. Confirm authenticity and credibility with our authentic verification process.",
+      author: {
         "@type": "Organization",
         "name": "Intercert"
       },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Intercert",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://www.intercert.com/assets/images/logo.png"
-        }
-      },
-      "datePublished": "2025-09-18",
-      "dateModified": "2025-09-18"
-    }
-    `;
-    this.renderer.appendChild(document.head, script);
+      datePublished: "2025-09-18",
+      dateModified: "2025-09-18"
+    });
+
+    this.structuredDataService.addStructuredData(jsonLd);
   }
 }
