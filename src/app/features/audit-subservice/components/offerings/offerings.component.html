@@ -11,12 +11,12 @@
                 </div>
                 <ngx-slick-carousel class="carousel2 pt-3" #slickModal="slick-carousel" [config]="slideconfig">
                     <div ngxSlickItem class="item"  *ngFor="let item of filteredData">
-                        <div (click)="onSubMenuClick(item.url)">
+                         <a [href]="currentUrl + '/' + item.url" class="text-decoration-none">
                             <img  class="main-img img-fluid"[src]=" item.img" alt="">
                             <div class="text">
                                 <h5><a class="text-white text-decoration-none" >{{item.title}}</a></h5>
                             </div>
-                        </div>
+                        </a>
                     </div>
                 </ngx-slick-carousel>
             </div>

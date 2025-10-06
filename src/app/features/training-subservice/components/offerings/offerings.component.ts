@@ -15,6 +15,7 @@ export class OfferingsComponent implements OnChanges {
   @Input() subServiceId:any;
   @ViewChild('slickModal') slickModal!: SlickCarouselComponent;
   filteredData:any;
+  currentUrl: string = '';
   constructor(private router: Router) {}
 
 
@@ -22,6 +23,13 @@ export class OfferingsComponent implements OnChanges {
     if (changes['subServiceId']) {
       this.onRemoveCurrentSerive(this.subServiceId);
     }
+  }
+
+  ngOnInit() {
+    const origin = window.location.origin; // or environment-based base URL
+    const path = this.router.url; // gives current path (e.g., /offers/list)
+    const fullUrl = origin + path;
+    this.currentUrl = fullUrl.substring(0, fullUrl.lastIndexOf('/'));
   }
 
   slideconfig = {

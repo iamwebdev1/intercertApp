@@ -16,11 +16,15 @@ export class OfferingsComponent implements OnChanges {
   @ViewChild('slickModal') slickModal!: SlickCarouselComponent;
   filteredData:any;
   baseUrl = environment.baseUrl;
+  currentUrl: string = '';
   constructor(private router: Router) {}
 
 
   ngOnInit() {
-
+    const origin = window.location.origin; // or environment-based base URL
+    const path = this.router.url; // gives current path (e.g., /offers/list)
+    const fullUrl = origin + path;
+    this.currentUrl = fullUrl.substring(0, fullUrl.lastIndexOf('/'));
   }
 
   ngOnChanges(changes: SimpleChanges) {
