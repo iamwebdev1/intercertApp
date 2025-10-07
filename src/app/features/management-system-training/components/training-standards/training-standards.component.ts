@@ -22,7 +22,7 @@ export class TrainingStandardsComponent {
   ngOnInit() {
     this.onLoadNavCategory();
     this.onLoadNav();
-    this.currentBaseUrl = window.location.pathname;
+    this.currentBaseUrl = globalThis.location.pathname;
   }
 
   onLoadNavCategory() {

@@ -32,7 +32,7 @@ export class OfferingsComponent implements OnInit, OnChanges {
   constructor(private router: Router) {}
 
   ngOnInit(): void {
-    const origin = window.location.origin;
+    const origin = globalThis.location.origin;
     const path = this.router.url;
     const fullUrl = origin + path;
 
