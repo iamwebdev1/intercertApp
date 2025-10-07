@@ -1,18 +1,20 @@
-
 <div class="main-container pb-4" *ngIf="filterdData">
     <div class="container">
         <div class="row">
             <div class="mt-3">
                 <h2 class="pb-3">Security Assessment and Testing Services</h2>
                 <div class="content">
-                    <div class="text d-flex align-items-start" *ngFor="let item of filterdData">
+                    <div class="text d-flex align-items-start testAtag" *ngFor="let item of filterdData">
                         <img class="me-2 mt-2" src="assets/images/icons/right.svg" alt="checkmark">
-                        <p class="lists" (click)="onClickData(item.url_string)">{{item.title_text}}</p>
+                        <a 
+                            class="lists" 
+                            [href]="currentBaseUrl + '/' + item.url_string">
+                            {{ item.title_text }}
+                        </a>
+
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
-
-

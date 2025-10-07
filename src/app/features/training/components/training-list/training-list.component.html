@@ -8,7 +8,22 @@
             <div class="row">
                 <div class="col-md-6 border-right text-center my-3 hoveringEffect" *ngFor="let data of secOne[0].trnmain_sec_two.trnmain_sec_two_list">
                     <img class="img-fluid" [src]=" data.img" />
-                    <h3 class="mt-2 lists" (click)="onClick(data.list_text)"><strong>{{data.list_title}}</strong></h3>
+                    
+                    <h3 class="mt-2 lists">
+                        <strong class="testData">
+                            <!-- External Link -->
+                            <a *ngIf="data.url?.startsWith('http'); else internalLink" [href]="data.url" target="_blank" >
+                            {{data.list_title}}
+                            </a>
+
+                            <!-- Internal Link -->
+                            <ng-template #internalLink>
+                            <a [href]="currentOrigin + '/' + data.list_text">
+                                {{data.list_title}}
+                            </a>
+                            </ng-template>
+                        </strong>
+                    </h3>
                 </div>
             </div>
         </div>
@@ -17,7 +32,10 @@
             <div class="row">
                 <div class="my-2" *ngFor="let value of secOne[0].trnmain_sec_three.trnmain_sec_three_list">
                     <h4><strong>{{value.list_title}}</strong></h4>
-                    <p class="onhover" (click)="onClickUrl(item.url)" *ngFor="let item of value.trnmain_sec_three_list_list">{{item.list_text}}</p>
+                     <a class="onhover d-block" *ngFor="let item of value.trnmain_sec_three_list_list" [href]="item.url" target="_blank" rel="noopener noreferrer">
+                        {{item.list_text}}
+                    </a>
+
                 </div>
             </div>
         </div>

@@ -16,11 +16,13 @@ export class TrainingStandardsComponent {
   navData: any;
   filterdData: any;
   baseUrl = environment.baseUrl;
+  currentBaseUrl: string = '';
   constructor(private http: HttpService, private router: Router) { }
 
   ngOnInit() {
     this.onLoadNavCategory();
     this.onLoadNav();
+    this.currentBaseUrl = globalThis.location.pathname;
   }
 
   onLoadNavCategory() {

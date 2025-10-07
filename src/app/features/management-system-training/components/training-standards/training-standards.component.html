@@ -1,15 +1,20 @@
 <div class="main-container" *ngIf="filterdData">
-    <div class="container">
-        <div class="row">
-            <div class="mt-3">
-                <h1 class="pb-3">Our Management System Training Standards</h1>
-                <div class="content">
-                    <div class="text d-flex align-items-start" *ngFor="let item of filterdData">
-                        <img class="me-2 mt-2" src="assets/images/icons/right.svg" alt="checkmark">
-                        <p class="lists" (click)="onClickData(item.url_string)">{{item.title_text}} - {{item.subtext}}</p>
-                    </div>
-                </div>
-            </div>
+  <div class="container">
+    <div class="row">
+      <div class="mt-3">
+        <h1 class="pb-3">Our Management System Training Standards</h1>
+        <div class="content">
+          <div class="text d-flex align-items-start addfont" *ngFor="let item of filterdData">
+            <img class="me-2 mt-2" src="assets/images/icons/right.svg" alt="checkmark">
+            <a 
+              class="lists"
+              [href]="currentBaseUrl + '/' + item.url_string"
+              style="text-decoration: none; cursor: pointer;">
+              {{ item.title_text }} - {{ item.subtext }}
+            </a>
+          </div>
         </div>
+      </div>
     </div>
+  </div>
 </div>

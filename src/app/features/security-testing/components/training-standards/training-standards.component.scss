@@ -8,6 +8,17 @@ h2 {
     font-size: 28px !important;
 }
 
+.testAtag a{
+    text-decoration: none;
+    color: black;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.testAtag a:hover{
+    color: rgba(9, 28, 105, 1);
+}
+
 h5 {
     color: var(--ic-tertiary-font-color);
     font-weight: 600;
