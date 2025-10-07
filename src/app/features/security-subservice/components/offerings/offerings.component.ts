@@ -14,7 +14,7 @@ export class OfferingsComponent implements OnChanges {
   @Input() offer: any;
   @Input() subServiceId:any;
   filteredData:any;
-  currentUrl: string = '';
+  newPath: string = '';
   baseUrl = environment.baseUrl;
 
   constructor(private router: Router) {}
@@ -30,7 +30,7 @@ export class OfferingsComponent implements OnChanges {
     const origin = globalThis.location.origin; // or environment-based base URL
     const path = this.router.url; // gives current path (e.g., /offers/list)
     const fullUrl = origin + path;
-    this.currentUrl = fullUrl.substring(0, fullUrl.lastIndexOf('/'));
+    this.newPath = fullUrl.substring(0, fullUrl.lastIndexOf('/'));
   }
 
   slideconfig = {
