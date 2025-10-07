@@ -10,7 +10,7 @@ import { environment } from 'src/environment/environment';
 export class TrainingListComponent {
   @Input() secOne:any;
   baseUrl = environment.baseUrl;
-  currentOrigin = window.location.origin;
+  currentOrigin = globalThis.location.origin;
   constructor(private router: Router) {}
 
   ngOnInit(){

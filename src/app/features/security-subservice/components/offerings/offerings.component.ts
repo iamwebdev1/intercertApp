@@ -27,7 +27,7 @@ export class OfferingsComponent implements OnChanges {
   }
 
   ngOnInit() {
-    const origin = window.location.origin; // or environment-based base URL
+    const origin = globalThis.location.origin; // or environment-based base URL
     const path = this.router.url; // gives current path (e.g., /offers/list)
     const fullUrl = origin + path;
     this.currentUrl = fullUrl.substring(0, fullUrl.lastIndexOf('/'));
