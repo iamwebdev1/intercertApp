@@ -11,7 +11,7 @@
                 </div>
                 <ngx-slick-carousel class="carousel2 pt-3" #slickModal="slick-carousel" [config]="slideconfig">
                     <div ngxSlickItem class="item" *ngFor="let item of filteredData">
-                        <a [href]="currentUrl + '/' + item.url" class="text-decoration-none">
+                        <a [href]="createPath + '/' + item.url" class="text-decoration-none">
                             <img  class="main-img img-fluid" [src]=" item.img" alt="">
                             <div class="text">
                                 <h5><a class="text-white text-decoration-none" >{{item.title}}</a></h5>
