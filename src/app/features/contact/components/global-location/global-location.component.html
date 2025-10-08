@@ -1,12 +1,12 @@
 <div class="main-container pb-4" *ngIf="contactData">
     <div class="container">
         <div class="row">
-            <h1 class="text-center data">Our Global Locations</h1>
+            <h2 class="text-center data">Our Global Locations</h2>
             <div class="col-lg-6 col-xl-6 col-sm-12 col-md-6 location">
                 <div class="location_details ">
                     <div *ngFor="let data of contactData" class="hover-eff">
                         <div (click)="onClickLocation(data.id)">
-                            <h2>{{data.branch_name}}</h2>
+                            <h2 class="test">{{data.branch_name}}</h2>
                             <h3>{{data.company_name}}</h3>
                             <p class="d-flex align-items-center"><img class="img-fluid me-2"
                                     src="assets/images/icons/location.svg" alt="">
