@@ -9,5 +9,6 @@ import { environment } from 'src/environment/environment';
 })
 export class BannerComponent {
   @Input() banner: any;
+  @Input() secOne: any;
   baseUrl = environment.baseUrl;
 }

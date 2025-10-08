@@ -1,7 +1,7 @@
 <div class="main-container">
     <div class="container py-5">
         <div class="row">
-            <h1 class="text-center">Industries We Serve</h1>
+            <h2 class="text-center">Industries We Serve</h2>
             <section class="section web">
                 <div class="carousel-container mt-5">
                     <div class="item" *ngFor="let image of industryData; let i = index; trackBy: trackByFn"
@@ -43,7 +43,7 @@
 <div class="mob-content py-5">
     <div class="container">
         <div class="row">
-            <h1 class="text-center">Industries We Serve</h1>
+            <h2 class="text-center">Industries We Serve</h2>
             <div class="mobile-container">
                 <div class="mob-item" *ngFor="let image of industryData; let i = index;" 
                      (mouseenter)="hoveredIndex = i" (mouseleave)="hoveredIndex = null">

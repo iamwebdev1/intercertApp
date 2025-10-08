@@ -8,5 +8,6 @@ import { environment } from 'src/environment/environment';
 })
 export class BannerComponent {
   @Input() banner: any;
+  @Input() about: any;
   baseUrl = environment.baseUrl;
 }
