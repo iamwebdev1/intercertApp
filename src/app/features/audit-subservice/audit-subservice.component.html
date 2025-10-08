@@ -1,5 +1,5 @@
 <div class="component-wrapper">
-    <app-banner *ngIf="filterAuditSubservice" [banner]="filterAuditSubservice"></app-banner>
+    <app-banner *ngIf="filterAuditSubservice" [banner]="filterAuditSubservice" [secOne]="filterAuditSubservice.audit_sec_one"></app-banner>
     <app-quality-managment *ngIf="filterAuditSubservice" [secOne]="filterAuditSubservice.audit_sec_one"></app-quality-managment>
     <app-principles *ngIf="filterAuditSubservice" [secTwo]="filterAuditSubservice.audit_sec_two"></app-principles>
     <app-key-element-one *ngIf="filterAuditSubservice" [secThree]="filterAuditSubservice.audit_sec_three"></app-key-element-one>

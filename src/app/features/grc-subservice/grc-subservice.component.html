@@ -1,5 +1,5 @@
 <div class="component-wrapper">
-    <app-banner *ngIf="filterSubservice" [banner]="filterSubservice"></app-banner>
+    <app-banner *ngIf="filterSubservice" [banner]="filterSubservice" [secOne]="filterSubservice.grc_sec_one"></app-banner>
     <app-information-security *ngIf="filterSubservice"
         [secOne]="filterSubservice.grc_sec_one"></app-information-security>
     <app-principles *ngIf="filterSubservice" [secTwo]="filterSubservice.grc_sec_two"></app-principles>

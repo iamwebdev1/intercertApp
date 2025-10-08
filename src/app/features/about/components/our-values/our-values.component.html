@@ -1,7 +1,7 @@
 <div class="main-container pt-4 pb-1" *ngIf="data">
     <div class="container">
         <div class="row">
-            <h1 class="pb-2">{{data[0].title}}</h1>
+            <h2 class="pb-2">{{data[0].title}}</h2>
             <p>{{data[0].desc}}</p>
             <div class="text d-flex align-items-start text-white" *ngFor="let vv of data[0].ourvalue_lists">
                 <img class="me-3" src="assets/images/icons/o-checkmark.svg" alt="checkmark">
