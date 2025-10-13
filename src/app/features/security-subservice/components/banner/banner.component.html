@@ -10,7 +10,9 @@
             </ul>
         </div>
         <div class="content py-5">
-            <h1>{{about.section_title}}</h1>
+            <h1>
+                {{ isVAPTPage ? 'Vulnerability Assessment and Penetration Testing (VAPT)' : about.section_title }}
+            </h1>
         </div>
     </div>
 </div>
