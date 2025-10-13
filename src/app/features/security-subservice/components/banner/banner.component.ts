@@ -14,15 +14,15 @@ export class BannerComponent implements OnInit {
   @Input() about: any;
 
   baseUrl = environment.baseUrl;
-  isVAPTPage: boolean = false;
+  isVAPTPage = false;
 
-  constructor(private router: Router) {}
+  constructor(private readonly router: Router) {}
 
   ngOnInit(): void {
-    // Check on init
+    // Initial check
     this.updateBasedOnUrl(this.router.url);
 
-    // Also update when navigation ends
+    // Subscribe to route changes
     this.router.events
       .pipe(filter((event): event is NavigationEnd => event instanceof NavigationEnd))
       .subscribe((event) => {
@@ -31,7 +31,18 @@ export class BannerComponent implements OnInit {
   }
 
   private updateBasedOnUrl(url: string): void {
-    const lastSegment = url.split('/').filter(Boolean).pop(); // removes any empty parts
+    const segments = url.split('/');
+    const lastSegment = this.getLastNonEmptySegment(segments);
     this.isVAPTPage = lastSegment === 'vulnerability-assessment-and-penetration-testing';
+  }
+
+  private getLastNonEmptySegment(segments: string[]): string | undefined {
+    for (let i = segments.length - 1; i >= 0; i--) {
+      const segment = segments[i].trim();
+      if (segment) {
+        return segment;
+      }
+    }
+    return undefined;
   }
 }
