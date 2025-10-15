@@ -18,7 +18,7 @@ h1 {
     color: var(--ic-secondary-font-color);
     font-weight: 600;
     font-size: 34px;
-    font-family: 'poppins' !important;
+    font-family: 'Poppins', sans-serif !important;
 }
 
 .body-container {
@@ -37,7 +37,7 @@ h1 {
         overflow: hidden;
         -webkit-text-fill-color: transparent;
         -webkit-text-stroke: 1.2px #FF800C;
-        font-family: "poppins" !important;
+        font-family: "Poppins", sans-serif !important;
     }
 }
 
@@ -60,12 +60,11 @@ h1 {
 
             h2 {
                 font-size: 48px;
-                // height: 42px;
                 white-space: nowrap;
                 -webkit-text-fill-color: #FFF;
                 -webkit-text-stroke: 1.2px #FFF;
                 position: relative;
-                font-family: "poppins" !important;
+                font-family: "Poppins", sans-serif !important;
                 animation: scroll-left 9s linear infinite;
             }
         }

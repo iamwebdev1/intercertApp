@@ -3,9 +3,10 @@
 }
 
 h2 {
-    font-family: 'poppins' !important;
+    font-family: 'Poppins', sans-serif !important;
     color: var(--ic-secondary-font-color);
 }
+
 
 .discover {
     position: relative;
@@ -74,7 +75,7 @@ h5 a {
 }
 
 .slick-next3:before {
-    font-family: "slick";
+    font-family: "slick", sans-serif;
     font-size: 26px !important;
     line-height: 1;
     color: white !important;
@@ -97,7 +98,7 @@ h5 a {
 }
 
 .slick-prev3:before {
-    font-family: "slick" !important;
+    font-family: "slick", sans-serif !important;
     font-size: 26px !important;
     line-height: 1 !important;
     color: white !important;

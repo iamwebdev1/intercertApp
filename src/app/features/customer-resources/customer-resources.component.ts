@@ -9,6 +9,6 @@ export class CustomerResourcesComponent {
   baseUrl: string;
 
   constructor() {
-    this.baseUrl = window.location.origin; // http://localhost:4200
+    this.baseUrl = globalThis.location.origin; // http://localhost:4200
   }
 }

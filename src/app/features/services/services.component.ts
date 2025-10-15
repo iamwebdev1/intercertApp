@@ -1,4 +1,4 @@
-import { Component,Input } from '@angular/core';
+import { Component,Input,OnInit } from '@angular/core';
 import { HttpService } from 'src/app/service/http.service';
 import { Router } from '@angular/router';
 import { environment } from 'src/environment/environment';
@@ -8,7 +8,7 @@ import { environment } from 'src/environment/environment';
   templateUrl: './services.component.html',
   styleUrls: ['./services.component.scss']
 })
-export class ServicesComponent {
+export class ServicesComponent implements OnInit {
 
   serviceUrl = '/ServiceCarousel_api';
   serviceData: any;
@@ -18,7 +18,7 @@ export class ServicesComponent {
   statValue:any;
   baseUrl = environment.baseUrl;
 
-  constructor(private http: HttpService, private router: Router) { }
+  constructor(private readonly http: HttpService, private readonly router: Router) { }
 
   ngOnInit() {
     this.onLoadServices();
