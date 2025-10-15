@@ -8,13 +8,13 @@
         <ul class="nav-links">
             <li><a href="/about">About Us</a></li>
             <li (mouseenter)="showSubnav = true" (mouseleave)="showSubnav = true">
-                <a>Services <img class="img-fluid chevron-img ms-2" src="assets/images/icons/Vector 165.svg" alt=""></a>
+                <a href="/services">Services<img class="img-fluid chevron-img ms-2" src="assets/images/icons/Vector 165.svg" alt=""></a>
                 <div *ngIf="showSubnav">
                     <app-header-subnav (productClicked)="showSubnav = false"></app-header-subnav>
                 </div>
             </li>
             <li (mouseenter)="resSubnav = true" (mouseleave)="resSubnav = true">
-                <a>Customer Resources
+                <a href="/resources">Customer Resources
                     <img class="img-fluid chevron-img ms-2" src="assets/images/icons/Vector 165.svg"
                         alt=""></a>
                 <div *ngIf="resSubnav">

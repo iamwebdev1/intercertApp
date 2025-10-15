@@ -3,6 +3,9 @@ import { RouterModule, Routes } from '@angular/router';
 import { BlogInnerComponent } from './features/blog/components/blog-inner/blog-inner.component';
 import { CareerFormComponent } from './features/career/components/career-form/career-form.component';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component'
+import { ServicesComponent } from './features/services/services.component'
+import { CustomerResourcesComponent } from './features/customer-resources/customer-resources.component';
+
 
 const routes: Routes = [
   {
@@ -145,6 +148,8 @@ const routes: Routes = [
   loadComponent: () =>
     import('./features/home/components/newsletter/newsletter.component').then(m => m.NewsletterComponent)
 },
+{ path: 'services', component: ServicesComponent },
+{ path: 'resources', component: CustomerResourcesComponent },
   {
     path: 'home',
     redirectTo: '/',
