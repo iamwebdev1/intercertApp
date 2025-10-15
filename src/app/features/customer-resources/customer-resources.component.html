@@ -1,8 +1,14 @@
 <div class="main-container py-4">
+    <div class="container-fluid">
+        <div class="row mb-5">
+            <div class="testing">
+                <h1 class="text-center w-100 mb-4">Customer Resources</h1>
+            </div>
+        </div>
+    </div>
     <div class="container">
         <div class="row">
-            <h2 class="text-center w-100 mb-4">Customer Resources</h2>
-
+            
             <!-- Box 1 -->
             <div class="col-md-4 mb-4" *ngFor="let data of resourcesMenu">
                 <a [href]="data.path" (click)="onClickResource($event, data.path)" class="service-link d-block position-relative">
