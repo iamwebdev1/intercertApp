@@ -21,10 +21,10 @@ export class ServicesComponent implements OnInit {
   constructor(private readonly http: HttpService, private readonly router: Router) { }
 
   ngOnInit() {
-    this.onLoadServices();
+    this.onLoadProcess();
   }
 
-  onLoadServices() {
+  onLoadProcess() {
     this.http.get(this.serviceUrl).subscribe(response => {
       this.serviceData = response;
     })
