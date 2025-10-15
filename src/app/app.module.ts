@@ -18,6 +18,8 @@ import { ResourceSubnavComponent } from './common/resource-subnav/resource-subna
 import { AutocompleteLibModule } from 'angular-ng-autocomplete';
 import { AutoCompleteModule } from 'primeng/autocomplete';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
+import { ServicesComponent } from './features/services/services.component';
+import { CustomerResourcesComponent } from './features/customer-resources/customer-resources.component';
 
 
 
@@ -33,6 +35,8 @@ import { PageNotFoundComponent } from './page-not-found/page-not-found.component
     SidenavSubmenuComponent,
     ResourceSubnavComponent,
     PageNotFoundComponent,
+    ServicesComponent,
+    CustomerResourcesComponent,
   ],
   imports: [
     BrowserModule,
