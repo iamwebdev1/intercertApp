@@ -49,7 +49,7 @@ export class CustomerResourcesComponent {
     }
   ]
 
-  constructor(private loader: LoaderService,private router: Router) {
+  constructor(private readonly loader: LoaderService,private readonly router: Router) {
     this.baseUrl = globalThis.location.origin; // http://localhost:4200
   }
 
