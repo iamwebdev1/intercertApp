@@ -31,25 +31,6 @@ export class ServicesComponent implements OnInit {
   }
 
 
-  onMouseOver(id: any) {
-    clearTimeout(this.hoverTimeout);
-    this.hoverTimeout = setTimeout(() => {
-      const productHover = this.serviceData.find((item: any) => item.id === id);
-      if (productHover) {
-        productHover.hover = true;
-      }
-    }, 300); // Adjust to a reasonable delay
-  }
-  
-  onMouseOut(id: any) {
-    clearTimeout(this.hoverTimeout);
-    this.hoverTimeout = setTimeout(() => {
-      const productHover = this.serviceData.find((item: any) => item.id === id);
-      if (productHover) {
-        productHover.hover = false;
-      }
-    }, 300); 
-  }
 
 
   // Updated onClickArrow method to handle the event and URL
