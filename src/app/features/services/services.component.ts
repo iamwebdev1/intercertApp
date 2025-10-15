@@ -53,7 +53,7 @@ export class ServicesComponent implements OnInit {
 
 
   // Updated onClickArrow method to handle the event and URL
-  onClickArrow(event: Event, path: string) {
+  onArrow(event: Event, path: string) {
     // Prevent default anchor behavior
     event.preventDefault();
     
