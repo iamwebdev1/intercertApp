@@ -1,6 +1,8 @@
 import { Component,Output,EventEmitter } from '@angular/core';
 import { LoaderService } from 'src/app/service/loader.service';
 import { Router } from '@angular/router';
+import { RESOURCES_MENU } from 'src/app/constants/resources-menu.constant';
+
 
 @Component({
   selector: 'app-customer-resources',
@@ -10,44 +12,7 @@ import { Router } from '@angular/router';
 export class CustomerResourcesComponent {
   baseUrl: string;
   @Output() resourceClicked: EventEmitter<void> = new EventEmitter<void>();
-  resourcesMenu = [
-    {
-      name: 'Certification Process',
-      path: 'resources/certification-process'
-    },
-    {
-      name: 'Certification Verification',
-      path: 'resources/certification-verification'
-    },
-    {
-      name: 'Training Certification Verification',
-      path: 'resources/training-verification'
-    },
-    {
-      name: 'Suspended Clients',
-      path: 'resources/suspended-clients'
-    },
-    {
-      name: 'Certification Marks & Guidelines',
-      path: 'resources/certification-guideline'
-    },
-    {
-      name: 'Customer Feedback',
-      path: 'resources/customer-feedback'
-    },
-    {
-      name: 'Appeal Handling & Grievances',
-      path: 'resources/appeal-handling-and-grievances'
-    },
-    {
-      name: 'Complaint Handling Process',
-      path: 'resources/complaint-handling-process'
-    },
-    {
-      name: "News and Blogs",
-      path: 'blogs'
-    }
-  ]
+  resourcesMenu = RESOURCES_MENU;
 
   constructor(private readonly loader: LoaderService,private readonly router: Router) {
     this.baseUrl = globalThis.location.origin; // http://localhost:4200
