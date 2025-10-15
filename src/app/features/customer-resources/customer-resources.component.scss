@@ -2,9 +2,23 @@
     background-color: white;
 }
 
-h2 {
+.testing{
+    background-image: url(https://d1bpvsbqm8qheq.cloudfront.net/media/images/GRC_Q28PKkH.jpg);
+    height: 260px;
+    width: 100%;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+    color: #fff;
+}
+
+h1 {
     font-family: 'Poppins', sans-serif !important;
     color: var(--ic-secondary-font-color);
+    margin-top: 100px;
 }
 
 
