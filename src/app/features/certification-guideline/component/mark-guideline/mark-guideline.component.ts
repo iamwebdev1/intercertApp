@@ -9,8 +9,10 @@ import { environment } from 'src/environment/environment';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class MarkGuidelineComponent {
+
   @Input() about: any;
   @Input() image: any;
+
   listOne: any;
   listTwo: any;
   baseUrl = environment.baseUrl;
@@ -33,37 +35,28 @@ export class MarkGuidelineComponent {
     return this.baseUrl + path;
   }
 
-  private downloadFromBlob(blob: Blob, filename: string) {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const base64data = reader.result as string;
-      const anchor = document.createElement('a');
-      anchor.href = base64data; // data: URL instead of blob:
-      anchor.download = filename || 'downloaded-image';
-      document.body.appendChild(anchor);
-      anchor.click();
-      document.body.removeChild(anchor);
-    };
-    reader.readAsDataURL(blob);
+  onClickDownload(list: any[], dataId: any) {
+    const url = list.find((pid: any) => pid.id == dataId);
+    if (url) {
+      const imageUrl = this.getImageUrl(url.downloadImage);
+      this.imageService.downloadImage(imageUrl).subscribe(blob => {
+        const anchor = document.createElement('a');
+        const objectUrl = URL.createObjectURL(blob);
+        anchor.href = objectUrl;
+        anchor.download = url.title || 'downloaded-image';
+        document.body.appendChild(anchor);
+        anchor.click();
+        document.body.removeChild(anchor);
+        URL.revokeObjectURL(objectUrl);
+      });
+    }
   }
 
   onClickDataOneDownload(dataId: any) {
-    const url = this.listOne.find((pid: any) => pid.id == dataId);
-    if (url) {
-      const imageUrl = this.getImageUrl(url.downloadImage);
-      this.imageService.downloadImage(imageUrl).subscribe(blob => {
-        this.downloadFromBlob(blob, url.title);
-      });
-    }
+    this.onClickDownload(this.listOne, dataId);
   }
 
   onClickDataTwoDownload(dataId: any) {
-    const url = this.listTwo.find((pid: any) => pid.id == dataId);
-    if (url) {
-      const imageUrl = this.getImageUrl(url.downloadImage);
-      this.imageService.downloadImage(imageUrl).subscribe(blob => {
-        this.downloadFromBlob(blob, url.title);
-      });
-    }
+    this.onClickDownload(this.listTwo, dataId);
   }
 }
