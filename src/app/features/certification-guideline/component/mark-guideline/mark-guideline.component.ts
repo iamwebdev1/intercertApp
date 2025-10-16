@@ -9,8 +9,10 @@ import { environment } from 'src/environment/environment';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class MarkGuidelineComponent {
+
   @Input() about: any;
   @Input() image: any;
+
   listOne: any;
   listTwo: any;
   baseUrl = environment.baseUrl;
@@ -23,49 +25,38 @@ export class MarkGuidelineComponent {
       this.listTwo = this.image.cmg_sec_two_list_sec_two;
     }
   }
-getImageUrl(path: string): string {
-  // If it's an absolute URL (starts with http/https), use it directly
-  if (path.startsWith('http://') || path.startsWith('https://')) {
-    return path;
-  }
-  // Else, it's a relative path — prefix with baseUrl
-  return this.baseUrl + path;
-}
 
+  getImageUrl(path: string): string {
+    // If it's an absolute URL (starts with http/https), use it directly
+    if (path.startsWith('http://') || path.startsWith('https://')) {
+      return path;
+    }
+    // Else, it's a relative path — prefix with baseUrl
+    return this.baseUrl + path;
+  }
+
+  onClickDownload(list: any[], dataId: any) {
+    const url = list.find((pid: any) => pid.id == dataId);
+    if (url) {
+      const imageUrl = this.getImageUrl(url.downloadImage);
+      this.imageService.downloadImage(imageUrl).subscribe(blob => {
+        const anchor = document.createElement('a');
+        const objectUrl = URL.createObjectURL(blob);
+        anchor.href = objectUrl;
+        anchor.download = url.title || 'downloaded-image';
+        document.body.appendChild(anchor);
+        anchor.click();
+        document.body.removeChild(anchor);
+        URL.revokeObjectURL(objectUrl);
+      });
+    }
+  }
 
   onClickDataOneDownload(dataId: any) {
-    const url = this.listOne.find((pid: any) => pid.id == dataId);
-    if (url) {
-      const imageUrl = this.getImageUrl(url.downloadImage);
-      this.imageService.downloadImage(imageUrl).subscribe(blob => {
-        const anchor = document.createElement('a');
-        const objectUrl = URL.createObjectURL(blob);
-        anchor.href = objectUrl;
-        anchor.download = url.title || 'downloaded-image';
-        document.body.appendChild(anchor);
-        anchor.click();
-        document.body.removeChild(anchor);
-        URL.revokeObjectURL(objectUrl);
-      });
-    }
+    this.onClickDownload(this.listOne, dataId);
   }
-
 
   onClickDataTwoDownload(dataId: any) {
-    const url = this.listTwo.find((pid: any) => pid.id == dataId);
-    if (url) {
-      const imageUrl = this.getImageUrl(url.downloadImage);
-      this.imageService.downloadImage(imageUrl).subscribe(blob => {
-        const anchor = document.createElement('a');
-        const objectUrl = URL.createObjectURL(blob);
-        anchor.href = objectUrl;
-        anchor.download = url.title || 'downloaded-image';
-        document.body.appendChild(anchor);
-        anchor.click();
-        document.body.removeChild(anchor);
-        URL.revokeObjectURL(objectUrl);
-      });
-    }
+    this.onClickDownload(this.listTwo, dataId);
   }
-
 }
