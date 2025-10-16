@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { StructuredDataService } from '../../service/structured-data.service';
+import { SeoService } from '../../service/seo.service';
 
 @Component({
   selector: 'app-complaint-handling',
@@ -7,9 +8,14 @@ import { StructuredDataService } from '../../service/structured-data.service';
   styleUrls: ['./complaint-handling.component.scss']
 })
 export class ComplaintHandlingComponent implements OnInit {
-  constructor(private readonly structuredDataService: StructuredDataService) {}
+
+  constructor(
+    private readonly structuredDataService: StructuredDataService,
+    private readonly seo: SeoService // ✅ Inject SeoService here
+  ) {}
 
   ngOnInit(): void {
+    // ✅ Load structured data
     this.structuredDataService.addStructuredData(
       this.structuredDataService.getCommonSchemaData({
         mainEntityOfPage: {
@@ -20,5 +26,8 @@ export class ComplaintHandlingComponent implements OnInit {
         description: "INTERCERT handles client complaints and feedback with transparency and fairness. Effective processes build trust, provide timely resolution, and drive continuous improvement."
       })
     );
+
+    // ✅ Load meta tags
+    this.seo.loadMeta('resources/complaint-handling-process');
   }
 }
