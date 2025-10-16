@@ -2,6 +2,7 @@ import { Component, OnInit, Renderer2, Inject } from '@angular/core';
 import { HttpService } from 'src/app/service/http.service';
 import { LoaderService } from 'src/app/service/loader.service';
 import { DOCUMENT } from '@angular/common';
+import { SeoService } from '../../service/seo.service'; // ✅ Import SeoService
 
 @Component({
   selector: 'app-suspended-clients',
@@ -18,16 +19,19 @@ export class SuspendedClientsComponent implements OnInit {
     private readonly http: HttpService,
     private readonly loader: LoaderService,
     private readonly renderer: Renderer2,
+    private readonly seo: SeoService, // ✅ Inject SeoService
     @Inject(DOCUMENT) private readonly document: Document
   ) {}
 
-  ngOnInit() {
+  ngOnInit(): void {
+    this.seo.loadMeta('resources/suspended-clients'); // ✅ Apply SEO metadata
     this.onLoadSuspendedClients();
     this.addJsonLdSchema();
   }
 
-  onLoadSuspendedClients() {
+  onLoadSuspendedClients(): void {
     this.loader.show();
+
     this.http.get(this.suspendClients).subscribe(response => {
       this.client = response;
       this.loader.hide();
