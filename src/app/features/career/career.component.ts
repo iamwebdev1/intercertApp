@@ -13,9 +13,9 @@ export class CareerComponent implements OnInit {
   careerData: any;
 
   constructor(
-    private http: HttpService,
-    private loader: LoaderService,
-    private seo: SeoService // ✅ Injected properly here
+    private readonly http: HttpService,
+    private readonly loader: LoaderService,
+    private readonly seo: SeoService // ✅ Injected properly here
   ) {}
 
   ngOnInit(): void {
