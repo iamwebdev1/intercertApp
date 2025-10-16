@@ -23,47 +23,49 @@ export class MarkGuidelineComponent {
       this.listTwo = this.image.cmg_sec_two_list_sec_two;
     }
   }
-
-  getImageUrl(path: string): string {
-    // If it's an absolute URL (starts with http/https), use it directly
-    if (path.startsWith('http://') || path.startsWith('https://')) {
-      return path;
-    }
-    // Else, it's a relative path — prefix with baseUrl
-    return this.baseUrl + path;
+getImageUrl(path: string): string {
+  // If it's an absolute URL (starts with http/https), use it directly
+  if (path.startsWith('http://') || path.startsWith('https://')) {
+    return path;
   }
+  // Else, it's a relative path — prefix with baseUrl
+  return this.baseUrl + path;
+}
 
-  private downloadFromBlob(blob: Blob, filename: string) {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const base64data = reader.result as string;
-      const anchor = document.createElement('a');
-      anchor.href = base64data; // data: URL instead of blob:
-      anchor.download = filename || 'downloaded-image';
-      document.body.appendChild(anchor);
-      anchor.click();
-      document.body.removeChild(anchor);
-    };
-    reader.readAsDataURL(blob);
-  }
 
   onClickDataOneDownload(dataId: any) {
     const url = this.listOne.find((pid: any) => pid.id == dataId);
     if (url) {
       const imageUrl = this.getImageUrl(url.downloadImage);
       this.imageService.downloadImage(imageUrl).subscribe(blob => {
-        this.downloadFromBlob(blob, url.title);
+        const anchor = document.createElement('a');
+        const objectUrl = URL.createObjectURL(blob);
+        anchor.href = objectUrl;
+        anchor.download = url.title || 'downloaded-image';
+        document.body.appendChild(anchor);
+        anchor.click();
+        document.body.removeChild(anchor);
+        URL.revokeObjectURL(objectUrl);
       });
     }
   }
+
 
   onClickDataTwoDownload(dataId: any) {
     const url = this.listTwo.find((pid: any) => pid.id == dataId);
     if (url) {
       const imageUrl = this.getImageUrl(url.downloadImage);
       this.imageService.downloadImage(imageUrl).subscribe(blob => {
-        this.downloadFromBlob(blob, url.title);
+        const anchor = document.createElement('a');
+        const objectUrl = URL.createObjectURL(blob);
+        anchor.href = objectUrl;
+        anchor.download = url.title || 'downloaded-image';
+        document.body.appendChild(anchor);
+        anchor.click();
+        document.body.removeChild(anchor);
+        URL.revokeObjectURL(objectUrl);
       });
     }
   }
+
 }
