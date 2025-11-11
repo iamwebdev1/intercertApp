@@ -1,38 +1,41 @@
-<section>
-    <div class="row">
-        <div class="col-xl-3 col-lg-3 content1">
-            <div class="sec1 py-5 px-3">
-                <h2 class="me-3">Services</h2>
-                <p class="me-3 pt-3">Discover our Services – constantly evolving to keep pace with the ever-changing
-                    needs of our
-                    clients.</p>
-            </div>
-        </div>
-        <div class="col-xl-3 col-lg-3 ">
-            <div class="sec2">
-                <ul>
-                    <li *ngFor="let item of navCategoryData; let i = index" (mouseenter)="onMouseEnter(item.id, i)"
-                        [ngClass]="{'hovered': hoveredIndex === i || selectedIndex === i}">
-                        <a [href]="item.url" (click)="onSubMenuClick($event, item.url)">
-                            {{ item.title_text }}
-                            <img class="mt-2 qa" src="assets/images/icons/right-arrow.svg" />
-                        </a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-        <div class="col-xl-3 col-lg-3 subData">
-            <ul *ngFor="let data of filteredData; let i = index">
-                <li [ngClass]="{'selected': selectedIndex === i}">
-                    <a [href]="getDataUrl(data)" (click)="onClickHoveredData($event, data, i)">
-                    {{ data.title_text }}
-                    </a>
-                </li>
-            </ul>
-        </div>
-        <div class="col-xl-3 col-lg-3 p-4">
-            <img class="img-fluid" src="assets/images/home/image.png" alt="Services" title="Services">
-        </div>
-    </div>
-</section>
+<div class="services-container">
 
+  <div class="services-left">
+    <div *ngFor="let cat of categories; let i = index" class="category" [class.active]="i === activeCategoryIndex"
+      (mouseenter)="setActive(i)" (click)="onSubMenuClick($event, cat.baseUrl)">
+      <a [href]="cat.baseUrl">
+
+        <div class="icon-placeholder">
+          <img [src]="cat.image" alt="{{ cat.name }}" />
+        </div>
+
+        <div class="category-info">
+          <h4>{{ cat.name }}</h4>
+        </div>
+
+        <span class="arrow">
+          <img src="assets/images/icons/chevron_forward.png" alt="arrow" />
+        </span>
+
+      </a>
+
+    </div>
+  </div>
+
+  
+  <div class="services-right" *ngIf="categories.length > 0">
+    <div class="services-grid">
+      <div *ngFor="let srv of categories[activeCategoryIndex]?.services" class="service-card"
+        (click)="onClickHoveredData($event, srv, activeCategoryIndex)">
+        <div class="service-icon">
+          <img src="assets/images/icons/arming_countdown.png" alt="{{ srv.title }}" />
+        </div>
+
+        <div class="service-info">
+          <a [href]="srv.fullUrl">{{srv.title}}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

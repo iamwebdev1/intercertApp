@@ -1,31 +1,57 @@
 <header>
     <div class="res">
-        <a href="/home"><img src="assets/images/home/image 20.png" class="logo" title="Intercert Logo" alt="INTERCERT Logo"></a>
-        <a class="menu"><img (click)="openSidenav()" src="assets/images/icons/hamberger-menu.svg" title="Menu" alt="Menu" /></a>
+        <a href="/home"><img src="assets/images/home/image 20.png" class="logo" title="Intercert Logo"
+                alt="INTERCERT Logo"></a>
+        <a class="menu"><img (click)="openSidenav()" src="assets/images/icons/hamberger-menu.svg" title="Menu"
+                alt="Menu" /></a>
     </div>
     <nav class="second-nav">
         <a href="/home"><img class="logo" src="assets/images/home/image 20.png" alt="intercert logo" /></a>
         <ul class="nav-links">
-            <li><a href="/about">About Us</a></li>
             <li (mouseenter)="showSubnav = true" (mouseleave)="showSubnav = true">
-                <a >Services<img class="img-fluid chevron-img ms-2" src="assets/images/icons/Vector 165.svg" alt=""></a>
+                <a>Services<img class="img-fluid chevron-img ms-2" src="assets/images/icons/Vector 165.svg" alt=""></a>
                 <div *ngIf="showSubnav">
                     <app-header-subnav (productClicked)="showSubnav = false"></app-header-subnav>
                 </div>
             </li>
-            <li (mouseenter)="resSubnav = true" (mouseleave)="resSubnav = true">
+            <li (mouseenter)="showSubnav = true" (mouseleave)="showSubnav = false">
+                <a routerLink="/about" (click)="$event.preventDefault()">
+                    About Us <img class="img-fluid chevron-img ms-2" src="assets/images/icons/Vector 165.svg"
+                        alt="image">
+                </a>
+                <div *ngIf="showSubnav" class="submenu-container" (mouseenter)="showSubnav = true"
+                    (mouseleave)="showSubnav = false">
+                    <app-about-menu (productClicked)="showSubnav = false"></app-about-menu>
+                </div>
+            </li>
+            <li class="nav-item dropdown" (mouseenter)="resSubnav = true" (mouseleave)="resSubnav = false">
+                <a class="nav-link">
+                    Customer Resources
+                    <img class="img-fluid chevron-img ms-2" src="assets/images/icons/Vector 165.svg" alt="Chevron" />
+                </a>
+
+                <!-- Submenu -->
+                <div class="subnav-dropdown" *ngIf="resSubnav">
+                    <app-resource-subnav (resourceClicked)="resSubnav = false">
+                    </app-resource-subnav>
+                </div>
+            </li>
+
+            <!-- <li (mouseenter)="resSubnav = true" (mouseleave)="resSubnav = true">
                 <a >Customer Resources
                     <img class="img-fluid chevron-img ms-2" src="assets/images/icons/Vector 165.svg"
                         alt=""></a>
                 <div *ngIf="resSubnav">
                     <app-resource-subnav (resourceClicked)="resSubnav = false"></app-resource-subnav>
                 </div>
-            </li>
-            <li ><a href="/contactus">Contact Us</a></li>
+            </li> -->
+
+
+            <li><a href="/contactus">Contact Us</a></li>
             <div *ngIf="hideSearchBar" class="searchbar">
-                <p-autoComplete class="custom-autocomplete search" [suggestions]="filteredLists" (completeMethod)="searchService($event)"
-                    field="title_text" [(ngModel)]="selectedService" (onSelect)="onServiceSelect($event)"
-                    placeholder="Search Service">
+                <p-autoComplete class="custom-autocomplete search" [suggestions]="filteredLists"
+                    (completeMethod)="searchService($event)" field="title_text" [(ngModel)]="selectedService"
+                    (onSelect)="onServiceSelect($event)" placeholder="Search Service">
                     <ng-template let-service pTemplate="item">
                         <div class="autocomplete-item">{{ service.title_text }}</div>
                     </ng-template>

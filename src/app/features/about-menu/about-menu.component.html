@@ -1,0 +1,16 @@
+<div class="about-menu">
+  <div class="about-menu-container">
+    <div class="about-grid">
+      <div
+        class="about-item"
+        *ngFor="let item of aboutItems"
+        (click)="navigateToSection(item.id)">
+        <img [src]="item.icon" alt="icon" class="about-icon" />
+        <div class="about-text">
+          <h4>{{ item.title }}</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+

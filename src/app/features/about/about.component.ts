@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
+import { ActivatedRoute } from '@angular/router';
 import { HttpService } from 'src/app/service/http.service';
 import { LoaderService } from 'src/app/service/loader.service';
 
@@ -11,7 +12,7 @@ import { LoaderService } from 'src/app/service/loader.service';
 })
 export class AboutComponent {
   url = '/AboutUsMeta_api';
-  constructor(private meta: Meta, private titleService: Title, private http: HttpService, private loader: LoaderService) {}
+  constructor(private meta: Meta,private route: ActivatedRoute, private titleService: Title, private http: HttpService, private loader: LoaderService) {}
 
   ngOnInit(): void {
     this.loader.show();
@@ -39,6 +40,17 @@ export class AboutComponent {
         { name: 'twitter:description', content: metaData.twitter_desc },
         { name: 'twitter:image', content: metaData.twitter_image }
       ]);
+    });
+    this.route.fragment.subscribe(fragment => {
+      if (fragment) {
+        const element = document.getElementById(fragment);
+        if (element) {
+          // Delay ensures the section is rendered before scrolling
+          setTimeout(() => {
+            element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 100);
+        }
+      }
     });
   }
 }

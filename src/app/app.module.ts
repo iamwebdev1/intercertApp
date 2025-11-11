@@ -20,6 +20,7 @@ import { AutoCompleteModule } from 'primeng/autocomplete';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 import { ServicesComponent } from './features/services/services.component';
 import { CustomerResourcesComponent } from './features/customer-resources/customer-resources.component';
+import { AboutMenuComponent } from './features/about-menu/about-menu.component';
 
 
 
@@ -45,7 +46,8 @@ import { CustomerResourcesComponent } from './features/customer-resources/custom
     HttpClientModule,
     BrowserAnimationsModule,
     AutoCompleteModule,
-    AutocompleteLibModule
+    AutocompleteLibModule,
+    AboutMenuComponent,
   ],
   providers: [],
   bootstrap: [AppComponent]

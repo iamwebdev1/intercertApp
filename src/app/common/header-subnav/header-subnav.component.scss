@@ -1,148 +1,170 @@
-section {
-    height: 320px;
-    overflow: hidden;
-    margin-top: 4px;
+.services-container {
+  display: flex;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  overflow: hidden;
+  min-width: 850px;
+  margin: 20px auto;
+  height: 280px;
 }
 
-.row {
-    display: flex;
-    justify-content: space-between;
+/* Left panel */
+.services-left {
+  width: 35%;
+  background: #f7f9fc;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.category {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.category.active {
+  background-color: #001e6c;
+  color: white;
+}
+
+.category h4 {
+  font-size: 15px;
+  margin: 0;
+}
+
+/* Make anchor act as full flex container inside category */
+.category a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: inherit;
+  width: 100%;
+  height: 100%;
+}
+
+/* Ensure hover works correctly even with <a> wrapping */
+.category:hover a {
+  text-decoration: none;
+}
+
+/* Active state styling fix */
+.category.active a {
+  color: white;
+}
+
+/* Keep arrow aligned */
+.category .arrow {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+}
+
+/* Optional: ensure image doesn’t shrink oddly */
+.category img {
+  max-width: 36px;
+  height: auto;
+  object-fit: contain;
+}
+
+
+.arrow {
+  margin-left: auto;
+  font-size: 18px;
+}
+
+.icon-placeholder {
+  font-size: 20px;
+}
+
+/* Right panel */
+.services-right {
+  flex: 1;
+  background: #fff;
+  padding: 1.5rem;
+  overflow-y: auto;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.service-card {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid #e5e8ef;
+  border-radius: 8px;
+  background: #fafbff;
+  transition: box-shadow 0.3s;
+  cursor: pointer;
+}
+
+.service-card:hover {
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+
+.service-info a {
+  display: inline-block;
+  text-decoration: none;
+  color: inherit;         
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.service-card:hover .service-info a {
+  color: #001e6c;             
+}
+
+.service-info {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+.icon {
+  font-size: 20px;
+}
+
+/* Scrollbars */
+.services-left::-webkit-scrollbar,
+.services-right::-webkit-scrollbar {
+  width: 6px;
+}
+.services-left::-webkit-scrollbar-thumb,
+.services-right::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 6px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .services-container {
+    flex-direction: column;
+    height: auto;
+  }
+  .services-left {
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .category {
+    flex-direction: column;
     align-items: flex-start;
-    height: 100%;
-}
-
-.hide-img {
-    display: none;
-}
-
-
-.content1 {
-    height: 100%;
-    background-color: var(--ic-primary-font-color);
-    color: var(--ic-accent-font-color1);
-}
-
-
-.sec2 ul li {
-    list-style: none;
-    padding: 10px 0;
-}
-
-
-
-.sec2 ul li:hover a {
-    color: white; /* Change text color to white */
-}
-
-// .sec2 {
-//     cursor: pointer;
-// }
-
-.sec2 ul li a {
-    cursor: pointer;
-}
-
-.subData {
-    height: 320px;
-    overflow-y: auto;
-    padding: 0 0;
-}
-
-
-
-
-.subData ul li:hover {
-    font-weight: 600;
-}
-
-
-
-a img {
-    float: right;
-}
-
-
-.sec2 ul li a {
-    text-decoration: none;
-    color: black;
-    font-weight: 600;
-}
-
-.subData::-webkit-scrollbar-track {
-    background: #f1f1f1;
-}
-
-.subData::-webkit-scrollbar-thumb {
-    background: var(--ic-primary-font-color);
-}
-
-.subData::-webkit-scrollbar {
-    margin: 10px 0;
-    width: 6px;
-    border-radius: 20px !important;
-}
-
-.hovered {
-    background-color: var(--ic-primary-font-color) !important;
-    cursor: pointer;
-    font-weight: 600;
-}
-
-.subData li:hover {
-    background-color: var(--ic-primary-font-color) !important;
-    cursor: pointer;
-    color: #FFF !important
-}
-
-
-.hovered {
-    background-color: var(--ic-primary-font-color);
-    color: #ffffff;
-    transition: background-color 0.3s ease, color 0.3s ease;
-    padding-left: 10px !important;
-    padding-right: 10px !important;
-
-    .qa {
-        filter: brightness(0) invert(1) !important;
-    }
-}
-
-
-
-
-.subData ul li a{
-    text-decoration: none;
-    color:#052c65;
-}
-
-
-
-.subData ul li:hover a {
-    color: white; /* Change text color to white */
-}
-
-
-
-.subData ul li {
-    color: var( --ic-primary-font-color);
-    font-weight: 600;
-    background-color: white;
-    list-style: none;
-    padding: 10px 0 !important;
-    cursor: pointer;
-    margin: 0 auto;
-}
-
-
-ul li.hovered a {
-    color: #ffffff;
-}
-
-
-@media (min-width: 1441px) and (max-width: 1920px){
-    section {
-        height: 400px;
-        overflow: hidden;
-        margin-top: 4px;
-    }
+    min-width: 200px;
+  }
 }
